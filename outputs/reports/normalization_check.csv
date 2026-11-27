@@ -1,0 +1,4 @@
+,min_before,max_before,mean_before,min_after,max_after,mean_after
+tenure,0.0,72.0,32.371,0.0,1.0,0.45
+MonthlyCharges,18.25,118.75,64.762,0.0,1.0,0.463
+TotalCharges,18.8,8684.8,2281.917,0.0,1.0,0.261

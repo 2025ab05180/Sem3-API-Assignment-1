@@ -1,0 +1,1113 @@
+{
+  "request": {
+    "method": "POST",
+    "endpoint": "/task_runs/filter",
+    "body": {
+      "flow_runs": {
+        "id": {
+          "any_": [
+            "01a21c73-a597-7b8d-a755-f8dda9a39ff9"
+          ]
+        }
+      },
+      "sort": "EXPECTED_START_TIME_ASC",
+      "limit": 50
+    }
+  },
+  "status_code": 200,
+  "elapsed_ms": 90,
+  "response": [
+    {
+      "id": "01a21c78-87c0-7b3a-b3ca-e7783676f37b",
+      "created": "2026-11-27T10:06:33.133950Z",
+      "updated": "2026-11-27T10:06:33.588341Z",
+      "name": "ingest-data-154",
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_key": "ingest_data-e92d977c",
+      "dynamic_key": "154113f6-d518-4b65-9b67-c9c3fbf1447a",
+      "cache_key": null,
+      "cache_expiration": null,
+      "task_version": null,
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 2,
+        "retry_delay": 15,
+        "retry_jitter_factor": null
+      },
+      "tags": [],
+      "labels": {},
+      "state_id": "01a21c78-9269-72af-83a4-6b3db3b29a70",
+      "task_inputs": {
+        "source_url": []
+      },
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "flow_run_run_count": 1,
+      "expected_start_time": "2026-11-27T10:06:30.848631Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:06:30.851707Z",
+      "end_time": "2026-11-27T10:06:33.577943Z",
+      "total_run_time": 2.726236,
+      "estimated_run_time": 2.726236,
+      "estimated_start_time_delta": 0.003076,
+      "state": {
+        "id": "01a21c78-9269-72af-83a4-6b3db3b29a70",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:06:33.577943Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+          "task_run_id": "01a21c78-87c0-7b3a-b3ca-e7783676f37b",
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": false,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      }
+    },
+    {
+      "id": "01a21c78-9275-7455-83ea-9b73ebfa909d",
+      "created": "2026-11-27T10:06:33.612366Z",
+      "updated": "2026-11-27T10:06:33.754037Z",
+      "name": "validate-data-2a5",
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_key": "validate_data-13712743",
+      "dynamic_key": "2a50f03a-f8f9-44e4-9cf0-132db58cdb6f",
+      "cache_key": null,
+      "cache_expiration": null,
+      "task_version": null,
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "retry_jitter_factor": null
+      },
+      "tags": [],
+      "labels": {},
+      "state_id": "01a21c78-9295-7ffa-9458-308b949a6e79",
+      "task_inputs": {
+        "df": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-87c0-7b3a-b3ca-e7783676f37b"
+          }
+        ]
+      },
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "flow_run_run_count": 1,
+      "expected_start_time": "2026-11-27T10:06:33.591277Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:06:33.594537Z",
+      "end_time": "2026-11-27T10:06:33.621735Z",
+      "total_run_time": 0.027198,
+      "estimated_run_time": 0.027198,
+      "estimated_start_time_delta": 0.00326,
+      "state": {
+        "id": "01a21c78-9295-7ffa-9458-308b949a6e79",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:06:33.621735Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+          "task_run_id": "01a21c78-9275-7455-83ea-9b73ebfa909d",
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": false,
+          "untrackable_result": true,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      }
+    },
+    {
+      "id": "01a21c78-92a0-706f-b64c-72ce7944abec",
+      "created": "2026-11-27T10:06:33.815158Z",
+      "updated": "2026-11-27T10:06:33.946300Z",
+      "name": "clean-raw-data-ceb",
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_key": "clean_data-56844a52",
+      "dynamic_key": "ceb5e1bf-d51b-45ff-86ee-ab451673378b",
+      "cache_key": null,
+      "cache_expiration": null,
+      "task_version": null,
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "retry_jitter_factor": null
+      },
+      "tags": [],
+      "labels": {},
+      "state_id": "01a21c78-93ce-7631-82c8-45c2fe401906",
+      "task_inputs": {
+        "df": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-87c0-7b3a-b3ca-e7783676f37b"
+          }
+        ]
+      },
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "flow_run_run_count": 1,
+      "expected_start_time": "2026-11-27T10:06:33.632897Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:06:33.635192Z",
+      "end_time": "2026-11-27T10:06:33.934204Z",
+      "total_run_time": 0.299012,
+      "estimated_run_time": 0.299012,
+      "estimated_start_time_delta": 0.002295,
+      "state": {
+        "id": "01a21c78-93ce-7631-82c8-45c2fe401906",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:06:33.934204Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+          "task_run_id": "01a21c78-92a0-706f-b64c-72ce7944abec",
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": false,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      }
+    },
+    {
+      "id": "01a21c78-93d8-75db-8245-91b2ad01a593",
+      "created": "2026-11-27T10:06:33.960046Z",
+      "updated": "2026-11-27T10:06:34.249290Z",
+      "name": "summary-statistics-2c6",
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_key": "summary_stats-8d288877",
+      "dynamic_key": "2c60bf55-a759-4940-8d4e-35e73c549bc1",
+      "cache_key": null,
+      "cache_expiration": null,
+      "task_version": null,
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "retry_jitter_factor": null
+      },
+      "tags": [],
+      "labels": {},
+      "state_id": "01a21c78-94e9-7bc5-826a-20cf24abb443",
+      "task_inputs": {
+        "df": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-92a0-706f-b64c-72ce7944abec"
+          }
+        ]
+      },
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "flow_run_run_count": 1,
+      "expected_start_time": "2026-11-27T10:06:33.944690Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:06:33.946768Z",
+      "end_time": "2026-11-27T10:06:34.217472Z",
+      "total_run_time": 0.270704,
+      "estimated_run_time": 0.270704,
+      "estimated_start_time_delta": 0.002078,
+      "state": {
+        "id": "01a21c78-94e9-7bc5-826a-20cf24abb443",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:06:34.217472Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+          "task_run_id": "01a21c78-93d8-75db-8245-91b2ad01a593",
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": false,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      }
+    },
+    {
+      "id": "01a21c78-94f3-7531-bb16-17d4a1995220",
+      "created": "2026-11-27T10:06:34.276577Z",
+      "updated": "2026-11-27T10:06:34.650809Z",
+      "name": "check-missing-values-437",
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_key": "check_missing-a57acbe1",
+      "dynamic_key": "43748629-ed5e-4efe-99fb-7c100ac56b28",
+      "cache_key": null,
+      "cache_expiration": null,
+      "task_version": null,
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "retry_jitter_factor": null
+      },
+      "tags": [],
+      "labels": {},
+      "state_id": "01a21c78-95c2-7785-a026-8757f503c695",
+      "task_inputs": {
+        "df": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-92a0-706f-b64c-72ce7944abec"
+          }
+        ]
+      },
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "flow_run_run_count": 1,
+      "expected_start_time": "2026-11-27T10:06:34.227914Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:06:34.230437Z",
+      "end_time": "2026-11-27T10:06:34.434645Z",
+      "total_run_time": 0.204208,
+      "estimated_run_time": 0.204208,
+      "estimated_start_time_delta": 0.002523,
+      "state": {
+        "id": "01a21c78-95c2-7785-a026-8757f503c695",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:06:34.434645Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+          "task_run_id": "01a21c78-94f3-7531-bb16-17d4a1995220",
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": false,
+          "untrackable_result": true,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      }
+    },
+    {
+      "id": "01a21c78-95cc-7e26-a5b9-30fea2f6152f",
+      "created": "2026-11-27T10:06:34.714068Z",
+      "updated": "2026-11-27T10:06:34.899582Z",
+      "name": "impute-numeric-b45",
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_key": "impute-618dfaa7",
+      "dynamic_key": "b4566fb0-30ce-4d6e-b7eb-8c75305a44b2",
+      "cache_key": null,
+      "cache_expiration": null,
+      "task_version": null,
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "retry_jitter_factor": null
+      },
+      "tags": [],
+      "labels": {},
+      "state_id": "01a21c78-9606-703d-88f5-7e14b86407ab",
+      "task_inputs": {
+        "df": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-92a0-706f-b64c-72ce7944abec"
+          }
+        ]
+      },
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "flow_run_run_count": 1,
+      "expected_start_time": "2026-11-27T10:06:34.444849Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:06:34.446916Z",
+      "end_time": "2026-11-27T10:06:34.503033Z",
+      "total_run_time": 0.056117,
+      "estimated_run_time": 0.056117,
+      "estimated_start_time_delta": 0.002067,
+      "state": {
+        "id": "01a21c78-9606-703d-88f5-7e14b86407ab",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:06:34.503033Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+          "task_run_id": "01a21c78-95cc-7e26-a5b9-30fea2f6152f",
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": false,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      }
+    },
+    {
+      "id": "01a21c78-9615-730f-88ce-69235bd62519",
+      "created": "2026-11-27T10:06:34.956482Z",
+      "updated": "2026-11-27T10:06:35.059841Z",
+      "name": "data-types-83a",
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_key": "data_types-d7196f98",
+      "dynamic_key": "83a8c1a0-dc9d-43c5-a9e0-25bcec79236c",
+      "cache_key": null,
+      "cache_expiration": null,
+      "task_version": null,
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "retry_jitter_factor": null
+      },
+      "tags": [],
+      "labels": {},
+      "state_id": "01a21c78-9659-7772-8246-353a608e126f",
+      "task_inputs": {
+        "df": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-95cc-7e26-a5b9-30fea2f6152f"
+          }
+        ]
+      },
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "flow_run_run_count": 1,
+      "expected_start_time": "2026-11-27T10:06:34.517660Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:06:34.519683Z",
+      "end_time": "2026-11-27T10:06:34.585604Z",
+      "total_run_time": 0.065921,
+      "estimated_run_time": 0.065921,
+      "estimated_start_time_delta": 0.002023,
+      "state": {
+        "id": "01a21c78-9659-7772-8246-353a608e126f",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:06:34.585604Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+          "task_run_id": "01a21c78-9615-730f-88ce-69235bd62519",
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": false,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      }
+    },
+    {
+      "id": "01a21c78-9661-7ed2-9fc3-f40a78a216c1",
+      "created": "2026-11-27T10:06:35.116532Z",
+      "updated": "2026-11-27T10:06:35.299336Z",
+      "name": "normalize-numeric-50e",
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_key": "normalize-8a1fa92e",
+      "dynamic_key": "50e4ebfc-303e-4bc6-98dc-b73d07af696c",
+      "cache_key": null,
+      "cache_expiration": null,
+      "task_version": null,
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "retry_jitter_factor": null
+      },
+      "tags": [],
+      "labels": {},
+      "state_id": "01a21c78-9883-71fe-ba27-80d416082c0b",
+      "task_inputs": {
+        "df": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-95cc-7e26-a5b9-30fea2f6152f"
+          }
+        ]
+      },
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "flow_run_run_count": 1,
+      "expected_start_time": "2026-11-27T10:06:34.594142Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:06:34.596280Z",
+      "end_time": "2026-11-27T10:06:35.139118Z",
+      "total_run_time": 0.542838,
+      "estimated_run_time": 0.542838,
+      "estimated_start_time_delta": 0.002138,
+      "state": {
+        "id": "01a21c78-9883-71fe-ba27-80d416082c0b",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:06:35.139118Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+          "task_run_id": "01a21c78-9661-7ed2-9fc3-f40a78a216c1",
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": false,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      }
+    },
+    {
+      "id": "01a21c78-988f-7c7b-869b-814b441304ec",
+      "created": "2026-11-27T10:06:35.325017Z",
+      "updated": "2026-11-27T10:06:35.427682Z",
+      "name": "correlation-analysis-9f2",
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_key": "correlation-43d7ded6",
+      "dynamic_key": "9f2663ab-b37c-4b5c-878c-6350ab37e982",
+      "cache_key": null,
+      "cache_expiration": null,
+      "task_version": null,
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "retry_jitter_factor": null
+      },
+      "tags": [],
+      "labels": {},
+      "state_id": "01a21c78-98de-7c66-8024-d4c7a946e20e",
+      "task_inputs": {
+        "df": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-95cc-7e26-a5b9-30fea2f6152f"
+          }
+        ]
+      },
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "flow_run_run_count": 1,
+      "expected_start_time": "2026-11-27T10:06:35.151226Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:06:35.153949Z",
+      "end_time": "2026-11-27T10:06:35.230924Z",
+      "total_run_time": 0.076975,
+      "estimated_run_time": 0.076975,
+      "estimated_start_time_delta": 0.002723,
+      "state": {
+        "id": "01a21c78-98de-7c66-8024-d4c7a946e20e",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:06:35.230924Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+          "task_run_id": "01a21c78-988f-7c7b-869b-814b441304ec",
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": false,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      }
+    },
+    {
+      "id": "01a21c78-98ea-782f-84a2-cb433e97166f",
+      "created": "2026-11-27T10:06:35.483904Z",
+      "updated": "2026-11-27T10:06:36.117605Z",
+      "name": "categorical-association-8c0",
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_key": "categorical_assoc-54181a75",
+      "dynamic_key": "8c0b5109-8976-4e33-8ea1-15bc74c7a87b",
+      "cache_key": null,
+      "cache_expiration": null,
+      "task_version": null,
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "retry_jitter_factor": null
+      },
+      "tags": [],
+      "labels": {},
+      "state_id": "01a21c78-9c3d-71dc-a6c2-bd6b4759f2a3",
+      "task_inputs": {
+        "df": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-95cc-7e26-a5b9-30fea2f6152f"
+          }
+        ]
+      },
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "flow_run_run_count": 1,
+      "expected_start_time": "2026-11-27T10:06:35.243194Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:06:35.245328Z",
+      "end_time": "2026-11-27T10:06:36.093654Z",
+      "total_run_time": 0.848326,
+      "estimated_run_time": 0.848326,
+      "estimated_start_time_delta": 0.002134,
+      "state": {
+        "id": "01a21c78-9c3d-71dc-a6c2-bd6b4759f2a3",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:06:36.093654Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+          "task_run_id": "01a21c78-98ea-782f-84a2-cb433e97166f",
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": false,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      }
+    },
+    {
+      "id": "01a21c78-9c47-7ad6-8d23-6f5b2bfc5fab",
+      "created": "2026-11-27T10:06:36.131338Z",
+      "updated": "2026-11-27T10:06:36.352397Z",
+      "name": "binning-7f3",
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_key": "binning-ed4d5707",
+      "dynamic_key": "7f33febf-d44c-4ff6-8f04-07f563bd1380",
+      "cache_key": null,
+      "cache_expiration": null,
+      "task_version": null,
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "retry_jitter_factor": null
+      },
+      "tags": [],
+      "labels": {},
+      "state_id": "01a21c78-9c91-7afd-b02a-fc9c94e082ce",
+      "task_inputs": {
+        "df": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-95cc-7e26-a5b9-30fea2f6152f"
+          }
+        ]
+      },
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "flow_run_run_count": 1,
+      "expected_start_time": "2026-11-27T10:06:36.104147Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:06:36.107473Z",
+      "end_time": "2026-11-27T10:06:36.177780Z",
+      "total_run_time": 0.070307,
+      "estimated_run_time": 0.070307,
+      "estimated_start_time_delta": 0.003326,
+      "state": {
+        "id": "01a21c78-9c91-7afd-b02a-fc9c94e082ce",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:06:36.177780Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+          "task_run_id": "01a21c78-9c47-7ad6-8d23-6f5b2bfc5fab",
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": false,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      }
+    },
+    {
+      "id": "01a21c78-9c9b-775b-9648-efce810bbdb1",
+      "created": "2026-11-27T10:06:36.446763Z",
+      "updated": "2026-11-27T10:06:36.580850Z",
+      "name": "encoding-6a3",
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_key": "encoding-cc835fb8",
+      "dynamic_key": "6a3c1fe2-cebf-4d23-b103-7741e68016ac",
+      "cache_key": null,
+      "cache_expiration": null,
+      "task_version": null,
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "retry_jitter_factor": null
+      },
+      "tags": [],
+      "labels": {},
+      "state_id": "01a21c78-9e17-72f8-9093-8a324fb802f3",
+      "task_inputs": {
+        "binned": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-9c47-7ad6-8d23-6f5b2bfc5fab"
+          }
+        ]
+      },
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "flow_run_run_count": 1,
+      "expected_start_time": "2026-11-27T10:06:36.187980Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:06:36.189836Z",
+      "end_time": "2026-11-27T10:06:36.568133Z",
+      "total_run_time": 0.378297,
+      "estimated_run_time": 0.378297,
+      "estimated_start_time_delta": 0.001856,
+      "state": {
+        "id": "01a21c78-9e17-72f8-9093-8a324fb802f3",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:06:36.568133Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+          "task_run_id": "01a21c78-9c9b-775b-9648-efce810bbdb1",
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": false,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      }
+    },
+    {
+      "id": "01a21c78-9e23-7afa-be2c-ab925f68f8ea",
+      "created": "2026-11-27T10:06:36.646117Z",
+      "updated": "2026-11-27T10:06:44.130479Z",
+      "name": "feature-importance-917",
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_key": "importance-e1af6a3f",
+      "dynamic_key": "91716160-74be-43ce-866d-9857659a43d2",
+      "cache_key": null,
+      "cache_expiration": null,
+      "task_version": null,
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "retry_jitter_factor": null
+      },
+      "tags": [],
+      "labels": {},
+      "state_id": "01a21c78-bb97-7192-b06a-a73c6a0944ef",
+      "task_inputs": {
+        "encoded": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-9c9b-775b-9648-efce810bbdb1"
+          }
+        ]
+      },
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "flow_run_run_count": 1,
+      "expected_start_time": "2026-11-27T10:06:36.579685Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:06:36.581872Z",
+      "end_time": "2026-11-27T10:06:44.119530Z",
+      "total_run_time": 7.537658,
+      "estimated_run_time": 7.537658,
+      "estimated_start_time_delta": 0.002187,
+      "state": {
+        "id": "01a21c78-bb97-7192-b06a-a73c6a0944ef",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:06:44.119530Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+          "task_run_id": "01a21c78-9e23-7afa-be2c-ab925f68f8ea",
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": false,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      }
+    },
+    {
+      "id": "01a21c78-bba1-7d3f-bfc6-e339294ecbc1",
+      "created": "2026-11-27T10:06:44.139027Z",
+      "updated": "2026-11-27T10:07:04.682679Z",
+      "name": "visualisations-b1d",
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_key": "charts-c344dcc3",
+      "dynamic_key": "b1dc822b-2961-4ae5-97f9-e5a3df109bac",
+      "cache_key": null,
+      "cache_expiration": null,
+      "task_version": null,
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "retry_jitter_factor": null
+      },
+      "tags": [],
+      "labels": {},
+      "state_id": "01a21c79-0bdc-7d6f-9081-e57d15a69abc",
+      "task_inputs": {
+        "df": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-95cc-7e26-a5b9-30fea2f6152f"
+          }
+        ],
+        "pearson": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-988f-7c7b-869b-814b441304ec"
+          }
+        ],
+        "tenure_rate": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-9c47-7ad6-8d23-6f5b2bfc5fab"
+          }
+        ],
+        "assoc": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-98ea-782f-84a2-cb433e97166f"
+          }
+        ],
+        "top": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-9e23-7afa-be2c-ab925f68f8ea"
+          }
+        ]
+      },
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "flow_run_run_count": 1,
+      "expected_start_time": "2026-11-27T10:06:44.129208Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:06:44.131495Z",
+      "end_time": "2026-11-27T10:07:04.668379Z",
+      "total_run_time": 20.536884,
+      "estimated_run_time": 20.536884,
+      "estimated_start_time_delta": 0.002287,
+      "state": {
+        "id": "01a21c79-0bdc-7d6f-9081-e57d15a69abc",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:07:04.668379Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+          "task_run_id": "01a21c78-bba1-7d3f-bfc6-e339294ecbc1",
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": false,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      }
+    },
+    {
+      "id": "01a21c79-0bea-7955-8a20-84286e9cd169",
+      "created": "2026-11-27T10:07:04.699086Z",
+      "updated": "2026-11-27T10:07:04.906419Z",
+      "name": "publish-run-summary-539",
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_key": "publish_summary-97feac11",
+      "dynamic_key": "5393a920-3dfe-4b5c-b619-47d5d79893a0",
+      "cache_key": null,
+      "cache_expiration": null,
+      "task_version": null,
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "retry_jitter_factor": null
+      },
+      "tags": [],
+      "labels": {},
+      "state_id": "01a21c79-0cbb-7790-89f9-2c84a73e863d",
+      "task_inputs": {
+        "info": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-9275-7455-83ea-9b73ebfa909d"
+          }
+        ],
+        "n_missing": [],
+        "filled": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-95cc-7e26-a5b9-30fea2f6152f"
+          }
+        ],
+        "metrics": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-9e23-7afa-be2c-ab925f68f8ea"
+          }
+        ],
+        "tenure_rate": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-9c47-7ad6-8d23-6f5b2bfc5fab"
+          }
+        ],
+        "assoc": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-98ea-782f-84a2-cb433e97166f"
+          }
+        ],
+        "top": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-9e23-7afa-be2c-ab925f68f8ea"
+          }
+        ],
+        "chart_files": [
+          {
+            "input_type": "task_run",
+            "id": "01a21c78-bba1-7d3f-bfc6-e339294ecbc1"
+          }
+        ],
+        "started": []
+      },
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "flow_run_run_count": 1,
+      "expected_start_time": "2026-11-27T10:07:04.682479Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:07:04.687008Z",
+      "end_time": "2026-11-27T10:07:04.891830Z",
+      "total_run_time": 0.204822,
+      "estimated_run_time": 0.204822,
+      "estimated_start_time_delta": 0.004529,
+      "state": {
+        "id": "01a21c79-0cbb-7790-89f9-2c84a73e863d",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:07:04.891830Z",
+        "message": "",
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+          "task_run_id": "01a21c79-0bea-7955-8a20-84286e9cd169",
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": false,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": null,
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      }
+    }
+  ]
+}

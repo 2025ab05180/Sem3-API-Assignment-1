@@ -1,0 +1,94 @@
+{
+  "request": {
+    "method": "GET",
+    "endpoint": "/flow_runs/01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+    "body": null
+  },
+  "status_code": 200,
+  "elapsed_ms": 22,
+  "response": {
+    "id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+    "created": "2026-11-27T10:01:10.842254Z",
+    "updated": "2026-11-27T10:07:05.210000Z",
+    "name": "popular-frog",
+    "flow_id": "215ae148-6ff4-4845-8b60-d9d575114ec9",
+    "state_id": "01a21c79-0cf0-75c1-8d3d-1b2b7dc6f19c",
+    "deployment_id": "ffe809d2-8305-40fc-90da-409d7c34d835",
+    "deployment_version": "1.0",
+    "work_queue_id": null,
+    "work_queue_name": null,
+    "flow_version": "a2c19ce3407b11609006ae87dffff4da",
+    "parameters": {},
+    "idempotency_key": "scheduled ffe809d2-8305-40fc-90da-409d7c34d835 7259da6e-522d-4fc8-8258-e1d7c645cd82 2026-11-27 10:06:00+00:00",
+    "context": {},
+    "empirical_policy": {
+      "max_retries": 0,
+      "retry_delay_seconds": 0.0,
+      "retries": 0,
+      "retry_delay": 0,
+      "pause_keys": [],
+      "resuming": false,
+      "retry_type": null
+    },
+    "tags": [
+      "auto-scheduled",
+      "group-107",
+      "telco-churn",
+      "dataops"
+    ],
+    "labels": {
+      "prefect.flow.id": "215ae148-6ff4-4845-8b60-d9d575114ec9",
+      "prefect.deployment.id": "ffe809d2-8305-40fc-90da-409d7c34d835"
+    },
+    "parent_task_run_id": null,
+    "state_type": "COMPLETED",
+    "state_name": "Completed",
+    "run_count": 1,
+    "expected_start_time": "2026-11-27T10:06:00Z",
+    "next_scheduled_start_time": null,
+    "start_time": "2026-11-27T10:06:28.473114Z",
+    "end_time": "2026-11-27T10:07:04.945121Z",
+    "total_run_time": 36.472007,
+    "estimated_run_time": 36.472007,
+    "estimated_start_time_delta": 28.473114,
+    "auto_scheduled": true,
+    "infrastructure_document_id": null,
+    "infrastructure_pid": null,
+    "created_by": {
+      "id": "7259da6e-522d-4fc8-8258-e1d7c645cd82",
+      "type": "SCHEDULE",
+      "display_value": "CronSchedule"
+    },
+    "work_pool_id": null,
+    "work_pool_name": null,
+    "state": {
+      "id": "01a21c79-0cf0-75c1-8d3d-1b2b7dc6f19c",
+      "type": "COMPLETED",
+      "name": "Completed",
+      "timestamp": "2026-11-27T10:07:04.945121Z",
+      "message": null,
+      "data": null,
+      "state_details": {
+        "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+        "task_run_id": null,
+        "child_flow_run_id": null,
+        "scheduled_time": null,
+        "cache_key": null,
+        "cache_expiration": null,
+        "deferred": null,
+        "untrackable_result": true,
+        "pause_timeout": null,
+        "pause_reschedule": false,
+        "pause_key": null,
+        "run_input_keyset": null,
+        "refresh_cache": null,
+        "retriable": null,
+        "transition_id": "fe06bb26-b295-4144-ab2d-3772d57941e6",
+        "task_parameters_id": null,
+        "traceparent": null,
+        "deployment_concurrency_lease_id": null
+      }
+    },
+    "job_variables": {}
+  }
+}

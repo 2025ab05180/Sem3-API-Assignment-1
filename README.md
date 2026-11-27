@@ -1,0 +1,214 @@
+# Telco Customer Churn - Cloud Data Pipeline with Prefect
+
+AIMLCZG549 - API-driven Cloud Native Solutions, Assignment 1
+Group 107
+
+| Name | ID |
+|---|---|
+| Aswathy H | 2025ab05203 |
+| Srineveda R S | 2025ab05206 |
+| Arthika G | 2025ab05180 |
+| Rudresh R | 2025aa05787 |
+
+The full write-up (business problem, screenshots, results, contributions) is in `Group107.docx`.
+This file only explains how to set up and run the code.
+
+---
+
+## Folder structure
+
+```
+.
+├── Group107.docx                  report
+├── README.md
+├── requirements.txt
+├── data/
+│   ├── raw/                       Telco-Customer-Churn.csv (Kaggle dataset)
+│   └── processed/                 clean, normalised and encoded files written by the pipeline
+├── pipeline/
+│   ├── config.py                  paths, dataset URL, Prefect flow/deployment names
+│   ├── ingestion.py               1.2  download + validation
+│   ├── preprocessing.py           1.3  summary stats, missing values, imputation, dtypes, normalisation
+│   ├── eda.py                     1.4  correlation, chi-square / Cramer's V, binning, encoding,
+│   │                                   feature importance, charts
+│   ├── flow.py                    1.5  Prefect flow - every step above is a task
+│   └── deploy.py                  1.5  deployment with the 2 minute schedule
+├── api_access/
+│   ├── prefect_api_client.py      2    reads flow / deployment / runs / tasks / logs via REST API
+│   ├── postman/                   Postman collection + environment for API testing
+│   └── sample_responses/          JSON responses saved by the API client
+├── outputs/
+│   ├── figures/                   12 charts (univariate + bivariate)
+│   ├── reports/                   CSV outputs of every pre-processing / EDA step
+│   └── logs/                      pipeline.log and run_history.csv
+├── docs/                          architecture diagram
+└── screenshots/                   Prefect Cloud / Postman screenshots used in the report
+```
+
+---
+
+## 1. Prerequisites
+
+- Python 3.10 or newer (developed and tested on Python 3.14)
+- A free Prefect Cloud account - https://app.prefect.cloud
+- Postman (desktop or web) for the API testing part
+- Internet access (the dataset is pulled from GitHub on every run, with a local fallback)
+
+## 2. Setup
+
+Windows (PowerShell):
+
+```powershell
+cd Sem3-API-Assignment-1
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+macOS / Linux:
+
+```bash
+cd Sem3-API-Assignment-1
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+> If PowerShell blocks the activate script, run
+> `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once and try again.
+
+All commands below are run from the project root with the virtual environment active.
+
+## 3. Connect to Prefect Cloud
+
+1. Sign in to https://app.prefect.cloud and create a workspace (we used `group107`).
+2. Create an API key: click your profile picture > **API keys** > **Create API key**. Copy it.
+3. Log in from the terminal:
+
+   ```bash
+   prefect cloud login -k <YOUR_API_KEY>
+   ```
+
+   Pick the workspace when asked. Check it worked:
+
+   ```bash
+   prefect config view
+   ```
+
+   `PREFECT_API_URL` should look like
+   `https://api.prefect.cloud/api/accounts/<account-id>/workspaces/<workspace-id>`.
+   Note it down - it is also the `base_url` for Postman.
+
+## 4. Run the pipeline once (manual run)
+
+```bash
+python -m pipeline.flow
+```
+
+This runs ingestion, pre-processing and EDA in one go (10-40 seconds depending on the machine) and:
+
+- writes charts to `outputs/figures/`
+- writes CSV results to `outputs/reports/`
+- writes cleaned / normalised / encoded data to `data/processed/`
+- appends to `outputs/logs/pipeline.log` and `outputs/logs/run_history.csv`
+- shows the run, its 15 tasks, logs and 4 artifacts in Prefect Cloud (**Runs** page)
+
+## 5. Schedule it every 2 minutes (DataOps)
+
+```bash
+python -m pipeline.deploy
+```
+
+This creates the deployment `telco-churn-data-pipeline/telco-churn-every-2-min` in Prefect Cloud
+with the cron schedule `*/2 * * * *` and keeps polling for scheduled runs. **Leave this terminal open**;
+a new run starts every 2 minutes. Press `Ctrl+C` to stop (the schedule is paused on exit).
+
+Where to look in Prefect Cloud:
+
+| What | Where |
+|---|---|
+| Run history (every 2 min) | Dashboard, **Runs** |
+| Deployment and schedule | **Deployments** > `telco-churn-every-2-min` |
+| Task graph of a run | open any run > graph / task runs |
+| Logs of a run | open any run > **Logs** tab |
+| Summary tables published by the pipeline | **Artifacts** (`telco-pipeline-run-summary`, `telco-summary-statistics`, `telco-missing-values`, `telco-feature-importance`) |
+
+To start an extra run manually while the deployment is being served:
+
+```bash
+prefect deployment run "telco-churn-data-pipeline/telco-churn-every-2-min"
+```
+
+## 6. API access - Python client
+
+Open a **second terminal** (activate the venv again) while the deployment is running and at least one run has completed:
+
+```bash
+python -m api_access.prefect_api_client
+```
+
+It uses the URL and key saved by `prefect cloud login` and prints:
+
+- flow details, deployment details, schedule, run counts by state, recent flow runs,
+  task runs and log count of the latest run, and the artifacts
+- a PASS/FAIL table of the expected vs actual HTTP status codes (200, 404, 422, 401)
+
+To also create a new flow run through the API (expects `201 Created`):
+
+```bash
+python -m api_access.prefect_api_client --trigger
+```
+
+Every response is saved as JSON in `api_access/sample_responses/`, and the status code
+checks go to `api_access/sample_responses/api_test_summary.csv`.
+
+## 7. API testing with Postman
+
+1. In Postman, **Import** both files from `api_access/postman/`:
+   - `Group107_Prefect_API.postman_collection.json`
+   - `Group107_Prefect_Cloud.postman_environment.json`
+2. Select the environment **Group107 - Prefect Cloud** and fill in:
+   - `base_url` - the `PREFECT_API_URL` value from step 3
+   - `api_key` - your Prefect Cloud API key
+3. Run the requests in order (01 to 14), or use **Run collection**. Requests 01, 03 and 05
+   save `flow_id`, `deployment_id` and `flow_run_id` into the environment, so the later
+   requests work without copying IDs by hand.
+4. Each request has tests that check the status code (and a couple of fields in the body);
+   results are in the **Test Results** tab.
+
+| # | Request | Expected |
+|---|---|---|
+| 01 | GET `/flows/name/{flow_name}` | 200 |
+| 02 | POST `/flows/filter` | 200 |
+| 03 | GET `/deployments/name/{flow_name}/{deployment_name}` | 200 |
+| 04 | GET `/deployments/{id}/schedules` | 200 |
+| 05 | POST `/flow_runs/filter` | 200 |
+| 06 | POST `/flow_runs/count` | 200 |
+| 07 | GET `/flow_runs/{id}` | 200 |
+| 08 | POST `/task_runs/filter` | 200 |
+| 09 | POST `/logs/filter` | 200 |
+| 10 | POST `/artifacts/latest/filter` | 200 |
+| 11 | POST `/deployments/{id}/create_flow_run` | 201 |
+| 12 | GET `/flows/<all-zero uuid>` | 404 |
+| 13 | POST `/flow_runs/filter` with a bad body | 422 |
+| 14 | GET with an invalid API key | 401 |
+
+## 8. Dataset
+
+Telco Customer Churn (IBM sample data) - 7,043 customers, 21 columns.
+Kaggle: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
+
+The pipeline downloads the same file from IBM's public GitHub copy
+(`pipeline/config.py, DATA_URL`) so no Kaggle login is needed for scheduled runs.
+If the download fails it falls back to `data/raw/Telco-Customer-Churn.csv`.
+
+## 9. Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `Flow not found` from the API client | Run `python -m pipeline.flow` or the deployment at least once first. |
+| Runs stay in *Scheduled* / *Late* | The `python -m pipeline.deploy` terminal was closed - start it again. |
+| Terminal shows `scheduled runs skipped (at capacity)` | Normal. The deployment runs one flow at a time (`limit=1`), so a run that is due while another is still going waits for it to finish. |
+| `401 Unauthorized` everywhere | API key expired or wrong workspace - repeat `prefect cloud login`. |
+| `ModuleNotFoundError: pipeline` | Run commands from the project root, not from inside `pipeline/`. |
+| Want to run without Prefect Cloud | `prefect server start` in one terminal, then `prefect config set PREFECT_API_URL=http://127.0.0.1:4200/api` and run the same commands (local UI at http://127.0.0.1:4200). |

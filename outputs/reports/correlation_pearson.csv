@@ -1,0 +1,6 @@
+,tenure,MonthlyCharges,TotalCharges,SeniorCitizen,churn_flag
+tenure,1.0,0.248,0.825,0.017,-0.352
+MonthlyCharges,0.248,1.0,0.651,0.22,0.193
+TotalCharges,0.825,0.651,1.0,0.103,-0.199
+SeniorCitizen,0.017,0.22,0.103,1.0,0.151
+churn_flag,-0.352,0.193,-0.199,0.151,1.0

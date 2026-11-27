@@ -1,0 +1,5 @@
+monthly_charge_band,customers,churned,churn_rate_pct
+Low,1762,198,11.24
+Medium,1766,434,24.58
+High,1757,659,37.51
+Very High,1758,578,32.88

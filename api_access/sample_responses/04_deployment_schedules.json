@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "endpoint": "/deployments/ffe809d2-8305-40fc-90da-409d7c34d835/schedules",
+    "body": null
+  },
+  "status_code": 200,
+  "elapsed_ms": 36,
+  "response": [
+    {
+      "id": "7259da6e-522d-4fc8-8258-e1d7c645cd82",
+      "created": "2026-11-27T10:01:08.161352Z",
+      "updated": "2026-11-27T10:01:08.161387Z",
+      "deployment_id": "ffe809d2-8305-40fc-90da-409d7c34d835",
+      "schedule": {
+        "cron": "*/2 * * * *",
+        "timezone": null,
+        "day_or": true
+      },
+      "active": true,
+      "max_scheduled_runs": null,
+      "parameters": {},
+      "slug": null
+    }
+  ]
+}

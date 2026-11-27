@@ -1,0 +1,74 @@
+{
+  "request": {
+    "method": "GET",
+    "endpoint": "/deployments/name/telco-churn-data-pipeline/telco-churn-every-2-min",
+    "body": null
+  },
+  "status_code": 200,
+  "elapsed_ms": 28,
+  "response": {
+    "id": "ffe809d2-8305-40fc-90da-409d7c34d835",
+    "created": "2026-11-27T10:01:08.088965Z",
+    "updated": "2026-11-27T10:01:08.072855Z",
+    "name": "telco-churn-every-2-min",
+    "version": "1.0",
+    "description": "Runs pre-processing + EDA on the Telco churn dataset every 2 minutes.",
+    "flow_id": "215ae148-6ff4-4845-8b60-d9d575114ec9",
+    "paused": false,
+    "schedules": [
+      {
+        "id": "7259da6e-522d-4fc8-8258-e1d7c645cd82",
+        "created": "2026-11-27T10:01:08.161352Z",
+        "updated": "2026-11-27T10:01:08.161387Z",
+        "deployment_id": "ffe809d2-8305-40fc-90da-409d7c34d835",
+        "schedule": {
+          "cron": "*/2 * * * *",
+          "timezone": null,
+          "day_or": true
+        },
+        "active": true,
+        "max_scheduled_runs": null,
+        "parameters": {},
+        "slug": null
+      }
+    ],
+    "concurrency_limit": null,
+    "global_concurrency_limit": null,
+    "concurrency_options": null,
+    "job_variables": {},
+    "parameters": {},
+    "tags": [
+      "group-107",
+      "telco-churn",
+      "dataops"
+    ],
+    "labels": {
+      "prefect.flow.id": "215ae148-6ff4-4845-8b60-d9d575114ec9"
+    },
+    "work_queue_name": null,
+    "work_queue_id": null,
+    "last_polled": "2026-11-27T10:07:56.533898Z",
+    "parameter_openapi_schema": {
+      "title": "Parameters",
+      "type": "object",
+      "properties": {
+        "source_url": {
+          "default": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+          "position": 0,
+          "title": "source_url",
+          "type": "string"
+        }
+      }
+    },
+    "path": ".",
+    "pull_steps": [],
+    "entrypoint": "pipeline\\flow.py:telco_churn_pipeline",
+    "storage_document_id": null,
+    "infrastructure_document_id": null,
+    "created_by": null,
+    "updated_by": null,
+    "work_pool_name": null,
+    "status": "READY",
+    "enforce_parameter_schema": true
+  }
+}

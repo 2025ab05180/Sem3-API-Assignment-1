@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "GET",
+    "endpoint": "/flows/00000000-0000-0000-0000-000000000000",
+    "body": null
+  },
+  "status_code": 404,
+  "elapsed_ms": 16,
+  "response": {
+    "detail": "Flow not found"
+  }
+}

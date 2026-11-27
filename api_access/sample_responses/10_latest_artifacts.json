@@ -1,0 +1,70 @@
+{
+  "request": {
+    "method": "POST",
+    "endpoint": "/artifacts/latest/filter",
+    "body": {
+      "artifacts": {
+        "key": {
+          "like_": "telco-"
+        }
+      },
+      "limit": 10
+    }
+  },
+  "status_code": 200,
+  "elapsed_ms": 30,
+  "response": [
+    {
+      "id": "ee5c34a5-5957-4dc2-b7eb-6e46b124757f",
+      "created": "2026-11-27T09:59:13.496760Z",
+      "updated": "2026-11-27T10:06:34.162982Z",
+      "key": "telco-summary-statistics",
+      "latest_id": "cbf102e0-ddb9-47b1-b237-619ca0e14a2e",
+      "type": "table",
+      "description": "Summary statistics of numeric columns",
+      "data": "[{\"column\": \"SeniorCitizen\", \"count\": 7043.0, \"mean\": 0.162, \"std\": 0.369, \"min\": 0.0, \"25%\": 0.0, \"50%\": 0.0, \"75%\": 0.0, \"max\": 1.0, \"skew\": 1.834}, {\"column\": \"tenure\", \"count\": 7043.0, \"mean\": 32.371, \"std\": 24.559, \"min\": 0.0, \"25%\": 9.0, \"50%\": 29.0, \"75%\": 55.0, \"max\": 72.0, \"skew\": 0.24}, {\"column\": \"MonthlyCharges\", \"count\": 7043.0, \"mean\": 64.762, \"std\": 30.09, \"min\": 18.25, \"25%\": 35.5, \"50%\": 70.35, \"75%\": 89.85, \"max\": 118.75, \"skew\": -0.221}, {\"column\": \"TotalCharges\", \"count\": 7032.0, \"mean\": 2283.3, \"std\": 2266.771, \"min\": 18.8, \"25%\": 401.45, \"50%\": 1397.475, \"75%\": 3794.738, \"max\": 8684.8, \"skew\": 0.962}]",
+      "metadata_": null,
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_run_id": "01a21c78-93d8-75db-8245-91b2ad01a593"
+    },
+    {
+      "id": "38cf0601-492d-4617-9534-fc52f15943e9",
+      "created": "2026-11-27T09:59:45.804613Z",
+      "updated": "2026-11-27T10:07:04.774791Z",
+      "key": "telco-pipeline-run-summary",
+      "latest_id": "03f6540c-b709-409d-8d22-137442d10816",
+      "type": "markdown",
+      "description": "Latest run of the churn data pipeline",
+      "data": "# Telco churn pipeline - run summary\n\n**Run:** popular-frog  |  **Finished:** 2026-11-27 15:37:04  |  **Duration:** 36.05 s\n\n| Item | Value |\n|---|---|\n| Rows ingested | 7043 |\n| Columns | 21 |\n| Missing values found | 11 |\n| Imputation | {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}} |\n| Check model accuracy | 0.753 |\n| Check model ROC-AUC | 0.8432 |\n| Charts generated | 12 |\n\n### Churn rate by tenure group\n| tenure_group   |   customers |   churned |   churn_rate_pct |\n|:---------------|------------:|----------:|-----------------:|\n| 0-12 m         |        2186 |      1037 |            47.44 |\n| 13-24 m        |        1024 |       294 |            28.71 |\n| 25-48 m        |        1594 |       325 |            20.39 |\n| 49-72 m        |        2239 |       213 |             9.51 |\n\n### Top 5 categorical drivers (Cramer's V)\n| feature         |   cramers_v |   p_value |\n|:----------------|------------:|----------:|\n| Contract        |       0.41  | 5.86e-258 |\n| OnlineSecurity  |       0.347 | 2.66e-185 |\n| TechSupport     |       0.343 | 1.44e-180 |\n| InternetService |       0.322 | 9.57e-160 |\n| PaymentMethod   |       0.303 | 3.68e-140 |\n\n### Top 5 features (Random Forest)\n| feature                 |   rf_importance |\n|:------------------------|----------------:|\n| Contract_Month-to-month |          0.1198 |\n| tenure                  |          0.0996 |\n| TotalCharges            |          0.0782 |\n| OnlineSecurity_No       |          0.0699 |\n| Contract_Two year       |          0.0671 |\n",
+      "metadata_": null,
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_run_id": "01a21c79-0bea-7955-8a20-84286e9cd169"
+    },
+    {
+      "id": "1cbdcdaf-e63a-48ec-bd68-743f5cfa51ca",
+      "created": "2026-11-27T09:59:13.668719Z",
+      "updated": "2026-11-27T10:06:34.325504Z",
+      "key": "telco-missing-values",
+      "latest_id": "5c878ca0-6ea1-4325-be8e-5fa0e4444657",
+      "type": "table",
+      "description": "Missing value count per column (before imputation)",
+      "data": "[{\"column\": \"TotalCharges\", \"missing_count\": 11, \"missing_pct\": 0.156}, {\"column\": \"gender\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"SeniorCitizen\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"Partner\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"customerID\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"Dependents\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"tenure\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"MultipleLines\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"PhoneService\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"OnlineSecurity\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"OnlineBackup\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"DeviceProtection\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"InternetService\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"TechSupport\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"StreamingTV\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"Contract\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"StreamingMovies\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"PaperlessBilling\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"PaymentMethod\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"MonthlyCharges\", \"missing_count\": 0, \"missing_pct\": 0.0}, {\"column\": \"Churn\", \"missing_count\": 0, \"missing_pct\": 0.0}]",
+      "metadata_": null,
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_run_id": "01a21c78-94f3-7531-bb16-17d4a1995220"
+    },
+    {
+      "id": "17b02877-1d87-44b3-af7b-4c5d26efa233",
+      "created": "2026-11-27T09:59:23.281760Z",
+      "updated": "2026-11-27T10:06:44.018717Z",
+      "key": "telco-feature-importance",
+      "latest_id": "40c3b188-811e-4870-9280-30558f653d02",
+      "type": "table",
+      "description": "Top 15 features (Random Forest importance and mutual information)",
+      "data": "[{\"feature\": \"Contract_Month-to-month\", \"rf_importance\": 0.1198, \"mutual_info\": 0.0914}, {\"feature\": \"tenure\", \"rf_importance\": 0.0996, \"mutual_info\": 0.0746}, {\"feature\": \"TotalCharges\", \"rf_importance\": 0.0782, \"mutual_info\": 0.0436}, {\"feature\": \"OnlineSecurity_No\", \"rf_importance\": 0.0699, \"mutual_info\": 0.0596}, {\"feature\": \"Contract_Two year\", \"rf_importance\": 0.0671, \"mutual_info\": 0.0638}, {\"feature\": \"InternetService_Fiber optic\", \"rf_importance\": 0.0627, \"mutual_info\": 0.0441}, {\"feature\": \"TechSupport_No\", \"rf_importance\": 0.0599, \"mutual_info\": 0.0566}, {\"feature\": \"MonthlyCharges\", \"rf_importance\": 0.0541, \"mutual_info\": 0.0455}, {\"feature\": \"tenure_group_0-12 m\", \"rf_importance\": 0.0495, \"mutual_info\": 0.0401}, {\"feature\": \"PaymentMethod_Electronic check\", \"rf_importance\": 0.0353, \"mutual_info\": 0.0472}, {\"feature\": \"tenure_group_49-72 m\", \"rf_importance\": 0.0303, \"mutual_info\": 0.0405}, {\"feature\": \"Contract_One year\", \"rf_importance\": 0.0212, \"mutual_info\": 0.0194}, {\"feature\": \"OnlineBackup_No\", \"rf_importance\": 0.0182, \"mutual_info\": 0.0321}, {\"feature\": \"InternetService_DSL\", \"rf_importance\": 0.0173, \"mutual_info\": 0.0088}, {\"feature\": \"OnlineSecurity_Yes\", \"rf_importance\": 0.0139, \"mutual_info\": 0.0233}]",
+      "metadata_": null,
+      "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "task_run_id": "01a21c78-9e23-7afa-be2c-ab925f68f8ea"
+    }
+  ]
+}

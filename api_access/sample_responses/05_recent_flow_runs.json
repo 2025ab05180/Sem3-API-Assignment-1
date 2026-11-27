@@ -1,0 +1,447 @@
+{
+  "request": {
+    "method": "POST",
+    "endpoint": "/flow_runs/filter",
+    "body": {
+      "flows": {
+        "id": {
+          "any_": [
+            "215ae148-6ff4-4845-8b60-d9d575114ec9"
+          ]
+        }
+      },
+      "flow_runs": {
+        "state": {
+          "type": {
+            "not_any_": [
+              "SCHEDULED"
+            ]
+          }
+        }
+      },
+      "sort": "START_TIME_DESC",
+      "limit": 10
+    }
+  },
+  "status_code": 200,
+  "elapsed_ms": 59,
+  "response": [
+    {
+      "id": "01a21c73-a597-7cbb-a725-4c7578d6d161",
+      "created": "2026-11-27T10:01:10.842341Z",
+      "updated": "2026-11-27T10:07:56.654000Z",
+      "name": "careful-polecat",
+      "flow_id": "215ae148-6ff4-4845-8b60-d9d575114ec9",
+      "state_id": "01a21c79-d6d7-7ee3-8847-8bda3a71e0ca",
+      "deployment_id": "ffe809d2-8305-40fc-90da-409d7c34d835",
+      "deployment_version": "1.0",
+      "work_queue_id": null,
+      "work_queue_name": null,
+      "flow_version": null,
+      "parameters": {},
+      "idempotency_key": "scheduled ffe809d2-8305-40fc-90da-409d7c34d835 7259da6e-522d-4fc8-8258-e1d7c645cd82 2026-11-27 10:08:00+00:00",
+      "context": {},
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": null,
+        "retry_delay": null,
+        "pause_keys": [],
+        "resuming": false,
+        "retry_type": null
+      },
+      "tags": [
+        "auto-scheduled",
+        "group-107",
+        "telco-churn",
+        "dataops"
+      ],
+      "labels": {
+        "prefect.flow.id": "215ae148-6ff4-4845-8b60-d9d575114ec9",
+        "prefect.deployment.id": "ffe809d2-8305-40fc-90da-409d7c34d835"
+      },
+      "parent_task_run_id": null,
+      "state_type": "PENDING",
+      "state_name": "Submitting",
+      "run_count": 0,
+      "expected_start_time": "2026-11-27T10:08:00Z",
+      "next_scheduled_start_time": null,
+      "start_time": null,
+      "end_time": null,
+      "total_run_time": 0.0,
+      "estimated_run_time": 0.0,
+      "estimated_start_time_delta": 1.101556,
+      "auto_scheduled": true,
+      "infrastructure_document_id": null,
+      "infrastructure_pid": null,
+      "created_by": {
+        "id": "7259da6e-522d-4fc8-8258-e1d7c645cd82",
+        "type": "SCHEDULE",
+        "display_value": "CronSchedule"
+      },
+      "work_pool_id": null,
+      "work_pool_name": null,
+      "state": {
+        "id": "01a21c79-d6d7-7ee3-8847-8bda3a71e0ca",
+        "type": "PENDING",
+        "name": "Submitting",
+        "timestamp": "2026-11-27T10:07:56.631824Z",
+        "message": null,
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7cbb-a725-4c7578d6d161",
+          "task_run_id": null,
+          "child_flow_run_id": null,
+          "scheduled_time": "2026-11-27T10:08:00Z",
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": null,
+          "untrackable_result": false,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": "7e0784b9-3b24-4e08-9819-8ac822594947",
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      },
+      "job_variables": {}
+    },
+    {
+      "id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+      "created": "2026-11-27T10:01:10.842254Z",
+      "updated": "2026-11-27T10:07:05.210000Z",
+      "name": "popular-frog",
+      "flow_id": "215ae148-6ff4-4845-8b60-d9d575114ec9",
+      "state_id": "01a21c79-0cf0-75c1-8d3d-1b2b7dc6f19c",
+      "deployment_id": "ffe809d2-8305-40fc-90da-409d7c34d835",
+      "deployment_version": "1.0",
+      "work_queue_id": null,
+      "work_queue_name": null,
+      "flow_version": "a2c19ce3407b11609006ae87dffff4da",
+      "parameters": {},
+      "idempotency_key": "scheduled ffe809d2-8305-40fc-90da-409d7c34d835 7259da6e-522d-4fc8-8258-e1d7c645cd82 2026-11-27 10:06:00+00:00",
+      "context": {},
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "pause_keys": [],
+        "resuming": false,
+        "retry_type": null
+      },
+      "tags": [
+        "auto-scheduled",
+        "group-107",
+        "telco-churn",
+        "dataops"
+      ],
+      "labels": {
+        "prefect.flow.id": "215ae148-6ff4-4845-8b60-d9d575114ec9",
+        "prefect.deployment.id": "ffe809d2-8305-40fc-90da-409d7c34d835"
+      },
+      "parent_task_run_id": null,
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "expected_start_time": "2026-11-27T10:06:00Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:06:28.473114Z",
+      "end_time": "2026-11-27T10:07:04.945121Z",
+      "total_run_time": 36.472007,
+      "estimated_run_time": 36.472007,
+      "estimated_start_time_delta": 28.473114,
+      "auto_scheduled": true,
+      "infrastructure_document_id": null,
+      "infrastructure_pid": null,
+      "created_by": {
+        "id": "7259da6e-522d-4fc8-8258-e1d7c645cd82",
+        "type": "SCHEDULE",
+        "display_value": "CronSchedule"
+      },
+      "work_pool_id": null,
+      "work_pool_name": null,
+      "state": {
+        "id": "01a21c79-0cf0-75c1-8d3d-1b2b7dc6f19c",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:07:04.945121Z",
+        "message": null,
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-7b8d-a755-f8dda9a39ff9",
+          "task_run_id": null,
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": null,
+          "untrackable_result": true,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": "fe06bb26-b295-4144-ab2d-3772d57941e6",
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      },
+      "job_variables": {}
+    },
+    {
+      "id": "01a21c73-a597-730c-9c93-29d65db3cba5",
+      "created": "2026-11-27T10:01:10.842106Z",
+      "updated": "2026-11-27T10:04:53.779000Z",
+      "name": "miniature-sparrow",
+      "flow_id": "215ae148-6ff4-4845-8b60-d9d575114ec9",
+      "state_id": "01a21c77-0c40-7c18-8f35-03d2ade25f78",
+      "deployment_id": "ffe809d2-8305-40fc-90da-409d7c34d835",
+      "deployment_version": "1.0",
+      "work_queue_id": null,
+      "work_queue_name": null,
+      "flow_version": "a2c19ce3407b11609006ae87dffff4da",
+      "parameters": {},
+      "idempotency_key": "scheduled ffe809d2-8305-40fc-90da-409d7c34d835 7259da6e-522d-4fc8-8258-e1d7c645cd82 2026-11-27 10:04:00+00:00",
+      "context": {},
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "pause_keys": [],
+        "resuming": false,
+        "retry_type": null
+      },
+      "tags": [
+        "auto-scheduled",
+        "group-107",
+        "telco-churn",
+        "dataops"
+      ],
+      "labels": {
+        "prefect.flow.id": "215ae148-6ff4-4845-8b60-d9d575114ec9",
+        "prefect.deployment.id": "ffe809d2-8305-40fc-90da-409d7c34d835"
+      },
+      "parent_task_run_id": null,
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "expected_start_time": "2026-11-27T10:04:00Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:04:19.659266Z",
+      "end_time": "2026-11-27T10:04:53.696713Z",
+      "total_run_time": 34.037447,
+      "estimated_run_time": 34.037447,
+      "estimated_start_time_delta": 19.659266,
+      "auto_scheduled": true,
+      "infrastructure_document_id": null,
+      "infrastructure_pid": null,
+      "created_by": {
+        "id": "7259da6e-522d-4fc8-8258-e1d7c645cd82",
+        "type": "SCHEDULE",
+        "display_value": "CronSchedule"
+      },
+      "work_pool_id": null,
+      "work_pool_name": null,
+      "state": {
+        "id": "01a21c77-0c40-7c18-8f35-03d2ade25f78",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:04:53.696713Z",
+        "message": null,
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-730c-9c93-29d65db3cba5",
+          "task_run_id": null,
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": null,
+          "untrackable_result": true,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": "a8ac2e99-2ba7-4b06-bb62-06541d913ea8",
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      },
+      "job_variables": {}
+    },
+    {
+      "id": "01a21c73-a597-76ae-94ad-ba0884e8349e",
+      "created": "2026-11-27T10:01:10.841981Z",
+      "updated": "2026-11-27T10:03:00.752000Z",
+      "name": "fancy-earwig",
+      "flow_id": "215ae148-6ff4-4845-8b60-d9d575114ec9",
+      "state_id": "01a21c75-52e8-772a-bdc1-0dcaf5e7098b",
+      "deployment_id": "ffe809d2-8305-40fc-90da-409d7c34d835",
+      "deployment_version": "1.0",
+      "work_queue_id": null,
+      "work_queue_name": null,
+      "flow_version": "a2c19ce3407b11609006ae87dffff4da",
+      "parameters": {},
+      "idempotency_key": "scheduled ffe809d2-8305-40fc-90da-409d7c34d835 7259da6e-522d-4fc8-8258-e1d7c645cd82 2026-11-27 10:02:00+00:00",
+      "context": {},
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "pause_keys": [],
+        "resuming": false,
+        "retry_type": null
+      },
+      "tags": [
+        "auto-scheduled",
+        "group-107",
+        "telco-churn",
+        "dataops"
+      ],
+      "labels": {
+        "prefect.flow.id": "215ae148-6ff4-4845-8b60-d9d575114ec9",
+        "prefect.deployment.id": "ffe809d2-8305-40fc-90da-409d7c34d835"
+      },
+      "parent_task_run_id": null,
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "expected_start_time": "2026-11-27T10:02:00Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T10:02:26.896161Z",
+      "end_time": "2026-11-27T10:03:00.712406Z",
+      "total_run_time": 33.816245,
+      "estimated_run_time": 33.816245,
+      "estimated_start_time_delta": 26.896161,
+      "auto_scheduled": true,
+      "infrastructure_document_id": null,
+      "infrastructure_pid": null,
+      "created_by": {
+        "id": "7259da6e-522d-4fc8-8258-e1d7c645cd82",
+        "type": "SCHEDULE",
+        "display_value": "CronSchedule"
+      },
+      "work_pool_id": null,
+      "work_pool_name": null,
+      "state": {
+        "id": "01a21c75-52e8-772a-bdc1-0dcaf5e7098b",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T10:03:00.712406Z",
+        "message": null,
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a21c73-a597-76ae-94ad-ba0884e8349e",
+          "task_run_id": null,
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": null,
+          "untrackable_result": true,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": "0f69aa36-04e6-437a-a9fa-2f926cf3ecc1",
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      },
+      "job_variables": {}
+    },
+    {
+      "id": "76ea7377-5130-4e7e-b537-73e19ecd5144",
+      "created": "2026-11-27T09:59:07.589500Z",
+      "updated": "2026-11-27T09:59:45.997000Z",
+      "name": "electronic-pheasant",
+      "flow_id": "215ae148-6ff4-4845-8b60-d9d575114ec9",
+      "state_id": "01a21c72-5a25-7eae-b788-5efe39155755",
+      "deployment_id": null,
+      "deployment_version": null,
+      "work_queue_id": null,
+      "work_queue_name": null,
+      "flow_version": "a2c19ce3407b11609006ae87dffff4da",
+      "parameters": {
+        "source_url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv"
+      },
+      "idempotency_key": null,
+      "context": {},
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "pause_keys": [],
+        "resuming": false,
+        "retry_type": null
+      },
+      "tags": [],
+      "labels": {
+        "prefect.flow.id": "215ae148-6ff4-4845-8b60-d9d575114ec9"
+      },
+      "parent_task_run_id": null,
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "expected_start_time": "2026-11-27T09:59:07.588580Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-27T09:59:07.731769Z",
+      "end_time": "2026-11-27T09:59:45.957774Z",
+      "total_run_time": 38.226005,
+      "estimated_run_time": 38.226005,
+      "estimated_start_time_delta": 0.143189,
+      "auto_scheduled": false,
+      "infrastructure_document_id": null,
+      "infrastructure_pid": null,
+      "created_by": null,
+      "work_pool_id": null,
+      "work_pool_name": null,
+      "state": {
+        "id": "01a21c72-5a25-7eae-b788-5efe39155755",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-27T09:59:45.957774Z",
+        "message": null,
+        "data": null,
+        "state_details": {
+          "flow_run_id": "76ea7377-5130-4e7e-b537-73e19ecd5144",
+          "task_run_id": null,
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": null,
+          "untrackable_result": true,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": "1c8430b0-3df2-49ce-9536-7fa70310a3b0",
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      },
+      "job_variables": {}
+    }
+  ]
+}

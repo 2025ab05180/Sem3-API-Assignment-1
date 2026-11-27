@@ -1,0 +1,17 @@
+{
+  "request": {
+    "method": "GET",
+    "endpoint": "/flows/name/telco-churn-data-pipeline",
+    "body": null
+  },
+  "status_code": 200,
+  "elapsed_ms": 87,
+  "response": {
+    "id": "215ae148-6ff4-4845-8b60-d9d575114ec9",
+    "created": "2026-11-27T09:59:07.539061Z",
+    "updated": "2026-11-27T09:59:07.539093Z",
+    "name": "telco-churn-data-pipeline",
+    "tags": [],
+    "labels": {}
+  }
+}

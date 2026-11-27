@@ -1,0 +1,94 @@
+{
+  "request": {
+    "method": "POST",
+    "endpoint": "/deployments/ffe809d2-8305-40fc-90da-409d7c34d835/create_flow_run",
+    "body": {
+      "tags": [
+        "triggered-via-api"
+      ]
+    }
+  },
+  "status_code": 201,
+  "elapsed_ms": 107,
+  "response": {
+    "id": "1365066c-de31-4682-9e90-e96a456f0d8d",
+    "created": "2026-11-27T10:08:01.438504Z",
+    "updated": "2026-11-27T10:08:01.475000Z",
+    "name": "fictional-pheasant",
+    "flow_id": "215ae148-6ff4-4845-8b60-d9d575114ec9",
+    "state_id": "01a21c79-e99e-700c-94c0-201363dcb898",
+    "deployment_id": "ffe809d2-8305-40fc-90da-409d7c34d835",
+    "deployment_version": "1.0",
+    "work_queue_id": null,
+    "work_queue_name": null,
+    "flow_version": null,
+    "parameters": {},
+    "idempotency_key": null,
+    "context": {},
+    "empirical_policy": {
+      "max_retries": 0,
+      "retry_delay_seconds": 0.0,
+      "retries": null,
+      "retry_delay": null,
+      "pause_keys": [],
+      "resuming": false,
+      "retry_type": null
+    },
+    "tags": [
+      "triggered-via-api",
+      "telco-churn",
+      "dataops",
+      "group-107"
+    ],
+    "labels": {
+      "prefect.flow.id": "215ae148-6ff4-4845-8b60-d9d575114ec9",
+      "prefect.deployment.id": "ffe809d2-8305-40fc-90da-409d7c34d835"
+    },
+    "parent_task_run_id": null,
+    "state_type": "SCHEDULED",
+    "state_name": "Scheduled",
+    "run_count": 0,
+    "expected_start_time": "2026-11-27T10:08:01.437997Z",
+    "next_scheduled_start_time": "2026-11-27T10:08:01.437997Z",
+    "start_time": null,
+    "end_time": null,
+    "total_run_time": 0.0,
+    "estimated_run_time": 0.0,
+    "estimated_start_time_delta": 0.052435,
+    "auto_scheduled": false,
+    "infrastructure_document_id": null,
+    "infrastructure_pid": null,
+    "created_by": null,
+    "work_pool_id": null,
+    "work_pool_name": null,
+    "state": {
+      "id": "01a21c79-e99e-700c-94c0-201363dcb898",
+      "type": "SCHEDULED",
+      "name": "Scheduled",
+      "timestamp": "2026-11-27T10:08:01.438091Z",
+      "message": null,
+      "data": null,
+      "state_details": {
+        "flow_run_id": "1365066c-de31-4682-9e90-e96a456f0d8d",
+        "task_run_id": null,
+        "child_flow_run_id": null,
+        "scheduled_time": "2026-11-27T10:08:01.437997Z",
+        "cache_key": null,
+        "cache_expiration": null,
+        "deferred": false,
+        "untrackable_result": false,
+        "pause_timeout": null,
+        "pause_reschedule": false,
+        "pause_key": null,
+        "run_input_keyset": null,
+        "refresh_cache": null,
+        "retriable": null,
+        "transition_id": null,
+        "task_parameters_id": null,
+        "traceparent": null,
+        "deployment_concurrency_lease_id": null
+      }
+    },
+    "job_variables": {}
+  }
+}

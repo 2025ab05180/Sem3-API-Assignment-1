@@ -1,0 +1,27 @@
+{
+  "request": {
+    "method": "POST",
+    "endpoint": "/flow_runs/count",
+    "body": {
+      "flows": {
+        "id": {
+          "any_": [
+            "215ae148-6ff4-4845-8b60-d9d575114ec9"
+          ]
+        }
+      },
+      "flow_runs": {
+        "state": {
+          "type": {
+            "any_": [
+              "COMPLETED"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "status_code": 200,
+  "elapsed_ms": 21,
+  "response": 4
+}
