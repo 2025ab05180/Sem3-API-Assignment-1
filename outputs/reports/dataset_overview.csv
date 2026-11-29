@@ -1,0 +1,11 @@
+,value
+source_used,https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+kaggle_page,https://www.kaggle.com/datasets/blastchar/telco-customer-churn
+rows,7043
+columns,21
+features,19
+target,Churn
+churn_yes,1869
+churn_no,5174
+churn_rate_pct,26.54
+blank_total_charges,11

@@ -41,7 +41,7 @@ This file only explains how to set up and run the code.
 │   ├── figures/                   12 charts (univariate + bivariate)
 │   ├── reports/                   CSV outputs of every pre-processing / EDA step
 │   └── logs/                      pipeline.log and run_history.csv
-├── docs/                          architecture diagram
+├── docs/                          architecture diagram, 01_business_understanding_and_ingestion.md
 └── screenshots/                   Prefect Cloud / Postman screenshots used in the report
 ```
 
@@ -100,6 +100,15 @@ All commands below are run from the project root with the virtual environment ac
    Note it down - it is also the `base_url` for Postman.
 
 ## 4. Run the pipeline once (manual run)
+
+To run only the ingestion step (download, validation, dataset overview and data dictionary
+written to `outputs/reports/`):
+
+```bash
+python -m pipeline.ingestion
+```
+
+Full pipeline:
 
 ```bash
 python -m pipeline.flow
