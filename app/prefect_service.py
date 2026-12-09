@@ -27,8 +27,10 @@ def _connection():
         try:
             from prefect.settings import PREFECT_API_KEY, PREFECT_API_URL
             url = PREFECT_API_URL.value()
-            if not key and PREFECT_API_KEY.value():
-                key = PREFECT_API_KEY.value().get_secret_value()
+            profile_key = PREFECT_API_KEY.value()
+            if not key and profile_key:
+                # plain str in recent Prefect versions, SecretStr in older ones
+                key = getattr(profile_key, "get_secret_value", lambda: profile_key)()
         except Exception:  # prefect not configured
             url = None
     if not url:

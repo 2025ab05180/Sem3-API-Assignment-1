@@ -37,7 +37,10 @@ def get_connection():
     if not url:
         from prefect.settings import PREFECT_API_KEY, PREFECT_API_URL
         url = PREFECT_API_URL.value()
-        key = key or (PREFECT_API_KEY.value().get_secret_value() if PREFECT_API_KEY.value() else None)
+        profile_key = PREFECT_API_KEY.value()
+        if not key and profile_key:
+            # plain str in recent Prefect versions, SecretStr in older ones
+            key = getattr(profile_key, "get_secret_value", lambda: profile_key)()
     if not url:
         sys.exit("No API URL found. Run `prefect cloud login` first or set PREFECT_API_URL.")
     return url.rstrip("/"), key
