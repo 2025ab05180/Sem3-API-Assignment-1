@@ -20,6 +20,7 @@ from sklearn.feature_selection import mutual_info_classif
 from sklearn.metrics import accuracy_score, roc_auc_score
 from sklearn.model_selection import train_test_split
 
+from pipeline.fileutils import replace_with_retry
 from pipeline.config import FIGURE_DIR, ID_COL, NUMERIC_COLS, RANDOM_STATE, TARGET
 
 sns.set_theme(style="whitegrid", palette="Set2")
@@ -167,7 +168,7 @@ def _save(fig, name):
     fig.tight_layout()
     fig.savefig(tmp, dpi=110, format="png")
     plt.close(fig)
-    os.replace(tmp, path)
+    replace_with_retry(tmp, path)
     return path
 
 

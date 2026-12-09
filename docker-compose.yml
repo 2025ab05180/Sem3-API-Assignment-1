@@ -1,0 +1,27 @@
+# Runs the scheduled Prefect pipeline and the REST API / dashboard side by side.
+# Put PREFECT_API_URL and PREFECT_API_KEY in a .env file next to this file
+# (values from `prefect config view` after `prefect cloud login`), then:
+#   docker compose up --build
+services:
+  pipeline:
+    build: .
+    image: group107/telco-churn:1.0
+    command: ["python", "-m", "pipeline.deploy"]
+    env_file: .env
+    volumes:
+      - ./outputs:/srv/outputs
+      - ./models:/srv/models
+      - ./data:/srv/data
+    restart: unless-stopped
+
+  api:
+    image: group107/telco-churn:1.0
+    depends_on: [pipeline]
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./outputs:/srv/outputs
+      - ./models:/srv/models
+      - ./data:/srv/data
+    restart: unless-stopped

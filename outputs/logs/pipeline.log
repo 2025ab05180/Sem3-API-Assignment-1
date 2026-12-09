@@ -320,3 +320,961 @@ TotalCharges         18.80     8684.80     2281.917        0.0        1.0       
 2026-11-27 15:46:18,644 | INFO    | [aloof-platypus] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
 2026-11-27 15:46:35,049 | INFO    | [aloof-platypus] Saved 12 charts to outputs/figures
 2026-11-27 15:46:35,207 | INFO    | [aloof-platypus] Run finished in 31.02 s
+2026-12-09 08:57:12,874 | INFO    | [woodoo-baboon] Pipeline started
+2026-12-09 08:57:14,017 | INFO    | [woodoo-baboon] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 08:57:14,031 | INFO    | [woodoo-baboon] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 08:57:14,125 | INFO    | [woodoo-baboon] TotalCharges converted to numeric, dtype now float64
+2026-12-09 08:57:14,157 | INFO    | [woodoo-baboon] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 08:57:14,203 | WARNING | [woodoo-baboon] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 08:57:14,337 | INFO    | [woodoo-baboon] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 08:57:14,342 | INFO    | [woodoo-baboon] Missing values remaining after imputation: 0
+2026-12-09 08:57:14,356 | INFO    | [woodoo-baboon] Data types: str=17, int64=2, float64=2
+2026-12-09 08:57:14,488 | INFO    | [woodoo-baboon] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 08:57:14,504 | INFO    | [woodoo-baboon] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 08:57:14,643 | INFO    | [woodoo-baboon] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 08:57:14,667 | INFO    | [woodoo-baboon] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 08:57:14,738 | INFO    | [woodoo-baboon] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 08:57:16,248 | INFO    | [woodoo-baboon] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 08:57:16,250 | INFO    | [woodoo-baboon] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 08:57:19,248 | INFO    | [woodoo-baboon] Saved 12 charts to outputs/figures
+2026-12-09 08:57:22,351 | INFO    | [woodoo-baboon] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 08:57:22,353 | INFO    | [woodoo-baboon] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 08:57:22,723 | INFO    | [woodoo-baboon] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 08:57:22,774 | INFO    | [woodoo-baboon] Run finished in 10.25 s
+2026-12-09 09:01:26,954 | INFO    | [omniscient-ape] Pipeline started
+2026-12-09 09:01:27,781 | INFO    | [omniscient-ape] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:01:27,823 | INFO    | [omniscient-ape] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:01:27,905 | INFO    | [omniscient-ape] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:01:27,944 | INFO    | [omniscient-ape] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:01:28,007 | WARNING | [omniscient-ape] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:01:28,036 | INFO    | [omniscient-ape] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:01:28,040 | INFO    | [omniscient-ape] Missing values remaining after imputation: 0
+2026-12-09 09:01:28,056 | INFO    | [omniscient-ape] Data types: str=17, int64=2, float64=2
+2026-12-09 09:01:28,151 | INFO    | [omniscient-ape] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:01:28,164 | INFO    | [omniscient-ape] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:01:28,313 | INFO    | [omniscient-ape] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:01:28,327 | INFO    | [omniscient-ape] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:01:28,396 | INFO    | [omniscient-ape] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:01:29,839 | INFO    | [omniscient-ape] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:01:29,840 | INFO    | [omniscient-ape] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:01:33,272 | INFO    | [omniscient-ape] Saved 12 charts to outputs/figures
+2026-12-09 09:01:36,855 | INFO    | [omniscient-ape] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:01:36,856 | INFO    | [omniscient-ape] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:01:37,248 | INFO    | [omniscient-ape] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:01:37,307 | INFO    | [omniscient-ape] Run finished in 10.7 s
+2026-12-09 09:02:07,723 | INFO    | [succinct-ladybug] Pipeline started
+2026-12-09 09:02:08,835 | INFO    | [succinct-ladybug] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:02:08,871 | INFO    | [succinct-ladybug] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:02:08,959 | INFO    | [succinct-ladybug] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:02:09,006 | INFO    | [succinct-ladybug] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:02:09,083 | WARNING | [succinct-ladybug] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:02:09,145 | INFO    | [succinct-ladybug] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:02:09,152 | INFO    | [succinct-ladybug] Missing values remaining after imputation: 0
+2026-12-09 09:02:09,174 | INFO    | [succinct-ladybug] Data types: str=17, int64=2, float64=2
+2026-12-09 09:02:09,355 | INFO    | [succinct-ladybug] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:02:09,381 | INFO    | [succinct-ladybug] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:02:09,619 | INFO    | [succinct-ladybug] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:02:09,646 | INFO    | [succinct-ladybug] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:02:09,787 | INFO    | [succinct-ladybug] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:02:11,563 | INFO    | [succinct-ladybug] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:02:11,566 | INFO    | [succinct-ladybug] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:02:15,262 | INFO    | [succinct-ladybug] Saved 12 charts to outputs/figures
+2026-12-09 09:02:19,110 | INFO    | [succinct-ladybug] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:02:19,111 | INFO    | [succinct-ladybug] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:02:19,551 | INFO    | [succinct-ladybug] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:02:19,622 | INFO    | [succinct-ladybug] Run finished in 12.24 s
+2026-12-09 09:02:45,197 | INFO    | [rare-robin] Pipeline started
+2026-12-09 09:02:46,411 | INFO    | [rare-robin] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:02:46,438 | INFO    | [rare-robin] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:02:46,513 | INFO    | [rare-robin] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:02:46,551 | INFO    | [rare-robin] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:02:46,578 | WARNING | [rare-robin] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:02:46,610 | INFO    | [rare-robin] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:02:46,614 | INFO    | [rare-robin] Missing values remaining after imputation: 0
+2026-12-09 09:02:46,629 | INFO    | [rare-robin] Data types: str=17, int64=2, float64=2
+2026-12-09 09:02:46,761 | INFO    | [rare-robin] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:02:46,783 | INFO    | [rare-robin] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:02:47,025 | INFO    | [rare-robin] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:02:47,046 | INFO    | [rare-robin] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:02:47,137 | INFO    | [rare-robin] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:02:49,152 | INFO    | [rare-robin] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:02:49,153 | INFO    | [rare-robin] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:02:52,824 | INFO    | [rare-robin] Saved 12 charts to outputs/figures
+2026-12-09 09:02:56,116 | INFO    | [rare-robin] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:02:56,118 | INFO    | [rare-robin] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:02:56,530 | INFO    | [rare-robin] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:02:56,594 | INFO    | [rare-robin] Run finished in 11.76 s
+2026-12-09 09:03:04,933 | INFO    | [gregarious-sunfish] Pipeline started
+2026-12-09 09:03:05,820 | INFO    | [gregarious-sunfish] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:03:05,860 | INFO    | [gregarious-sunfish] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:03:05,949 | INFO    | [gregarious-sunfish] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:03:05,986 | INFO    | [gregarious-sunfish] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:03:06,037 | WARNING | [gregarious-sunfish] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:03:06,062 | INFO    | [gregarious-sunfish] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:03:06,067 | INFO    | [gregarious-sunfish] Missing values remaining after imputation: 0
+2026-12-09 09:03:06,085 | INFO    | [gregarious-sunfish] Data types: str=17, int64=2, float64=2
+2026-12-09 09:03:06,190 | INFO    | [gregarious-sunfish] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:03:06,208 | INFO    | [gregarious-sunfish] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:03:06,376 | INFO    | [gregarious-sunfish] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:03:06,392 | INFO    | [gregarious-sunfish] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:03:06,470 | INFO    | [gregarious-sunfish] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:03:08,057 | INFO    | [gregarious-sunfish] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:03:08,058 | INFO    | [gregarious-sunfish] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:03:11,659 | INFO    | [gregarious-sunfish] Saved 12 charts to outputs/figures
+2026-12-09 09:03:15,513 | INFO    | [gregarious-sunfish] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:03:15,515 | INFO    | [gregarious-sunfish] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:03:15,983 | INFO    | [gregarious-sunfish] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:03:16,062 | INFO    | [gregarious-sunfish] Run finished in 11.49 s
+2026-12-09 09:03:26,071 | INFO    | [honored-locust] Pipeline started
+2026-12-09 09:03:26,952 | INFO    | [honored-locust] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:03:26,987 | INFO    | [honored-locust] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:03:27,062 | INFO    | [honored-locust] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:03:27,106 | INFO    | [honored-locust] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:03:27,138 | WARNING | [honored-locust] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:03:27,159 | INFO    | [honored-locust] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:03:27,164 | INFO    | [honored-locust] Missing values remaining after imputation: 0
+2026-12-09 09:03:27,179 | INFO    | [honored-locust] Data types: str=17, int64=2, float64=2
+2026-12-09 09:03:27,274 | INFO    | [honored-locust] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:03:27,289 | INFO    | [honored-locust] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:03:27,430 | INFO    | [honored-locust] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:03:27,444 | INFO    | [honored-locust] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:03:27,514 | INFO    | [honored-locust] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:03:29,109 | INFO    | [honored-locust] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:03:29,112 | INFO    | [honored-locust] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:03:32,398 | INFO    | [honored-locust] Saved 12 charts to outputs/figures
+2026-12-09 09:03:35,565 | INFO    | [honored-locust] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:03:35,567 | INFO    | [honored-locust] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:03:36,195 | INFO    | [honored-locust] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:03:36,292 | INFO    | [honored-locust] Run finished in 10.54 s
+2026-12-09 09:03:51,411 | INFO    | [onyx-leech] Pipeline started
+2026-12-09 09:03:52,290 | INFO    | [onyx-leech] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:03:52,328 | INFO    | [onyx-leech] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:03:52,398 | INFO    | [onyx-leech] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:03:52,430 | INFO    | [onyx-leech] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:03:52,489 | WARNING | [onyx-leech] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:03:52,540 | INFO    | [onyx-leech] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:03:52,545 | INFO    | [onyx-leech] Missing values remaining after imputation: 0
+2026-12-09 09:03:52,562 | INFO    | [onyx-leech] Data types: str=17, int64=2, float64=2
+2026-12-09 09:03:52,659 | INFO    | [onyx-leech] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:03:52,675 | INFO    | [onyx-leech] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:03:52,818 | INFO    | [onyx-leech] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:03:52,836 | INFO    | [onyx-leech] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:03:52,917 | INFO    | [onyx-leech] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:03:54,452 | INFO    | [onyx-leech] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:03:54,453 | INFO    | [onyx-leech] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:03:58,301 | INFO    | [onyx-leech] Saved 12 charts to outputs/figures
+2026-12-09 09:04:01,261 | INFO    | [onyx-leech] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:04:01,262 | INFO    | [onyx-leech] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:04:01,647 | INFO    | [onyx-leech] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:04:01,732 | INFO    | [onyx-leech] Run finished in 10.7 s
+2026-12-09 09:04:12,322 | INFO    | [succinct-hare] Pipeline started
+2026-12-09 09:04:13,181 | INFO    | [succinct-hare] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:04:13,209 | INFO    | [succinct-hare] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:04:13,276 | INFO    | [succinct-hare] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:04:13,319 | INFO    | [succinct-hare] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:04:13,356 | WARNING | [succinct-hare] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:04:13,383 | INFO    | [succinct-hare] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:04:13,388 | INFO    | [succinct-hare] Missing values remaining after imputation: 0
+2026-12-09 09:04:13,402 | INFO    | [succinct-hare] Data types: str=17, int64=2, float64=2
+2026-12-09 09:04:13,497 | INFO    | [succinct-hare] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:04:13,512 | INFO    | [succinct-hare] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:04:13,646 | INFO    | [succinct-hare] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:04:13,666 | INFO    | [succinct-hare] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:04:13,748 | INFO    | [succinct-hare] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:04:15,263 | INFO    | [succinct-hare] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:04:15,264 | INFO    | [succinct-hare] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:04:18,832 | INFO    | [succinct-hare] Saved 12 charts to outputs/figures
+2026-12-09 09:04:22,373 | INFO    | [succinct-hare] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:04:22,374 | INFO    | [succinct-hare] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:04:22,815 | INFO    | [succinct-hare] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:04:22,882 | INFO    | [succinct-hare] Run finished in 10.95 s
+2026-12-09 09:06:00,408 | INFO    | [teal-labrador] Pipeline started
+2026-12-09 09:06:00,891 | INFO    | [bold-seahorse] Pipeline started
+2026-12-09 09:06:01,454 | INFO    | [teal-labrador] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:06:01,479 | INFO    | [teal-labrador] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:06:01,556 | INFO    | [teal-labrador] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:06:01,589 | INFO    | [teal-labrador] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:06:01,625 | WARNING | [teal-labrador] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:06:01,709 | INFO    | [teal-labrador] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:06:01,715 | INFO    | [teal-labrador] Missing values remaining after imputation: 0
+2026-12-09 09:06:01,739 | INFO    | [teal-labrador] Data types: str=17, int64=2, float64=2
+2026-12-09 09:06:01,839 | INFO    | [teal-labrador] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:06:01,847 | INFO    | [bold-seahorse] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:06:01,852 | INFO    | [teal-labrador] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:06:01,875 | INFO    | [bold-seahorse] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:06:01,948 | INFO    | [bold-seahorse] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:06:01,980 | INFO    | [bold-seahorse] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:06:02,006 | INFO    | [teal-labrador] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:06:02,015 | WARNING | [bold-seahorse] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:06:02,026 | INFO    | [teal-labrador] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:06:02,054 | INFO    | [bold-seahorse] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:06:02,059 | INFO    | [bold-seahorse] Missing values remaining after imputation: 0
+2026-12-09 09:06:02,076 | INFO    | [bold-seahorse] Data types: str=17, int64=2, float64=2
+2026-12-09 09:06:02,118 | INFO    | [teal-labrador] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:06:02,203 | INFO    | [bold-seahorse] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:06:02,220 | INFO    | [bold-seahorse] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:06:02,395 | INFO    | [bold-seahorse] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:06:02,413 | INFO    | [bold-seahorse] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:06:02,491 | INFO    | [bold-seahorse] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:06:03,627 | INFO    | [teal-labrador] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:06:03,628 | INFO    | [teal-labrador] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:06:03,934 | INFO    | [bold-seahorse] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:06:03,935 | INFO    | [bold-seahorse] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:06:06,667 | INFO    | [teal-labrador] Saved 12 charts to outputs/figures
+2026-12-09 09:06:06,930 | INFO    | [bold-seahorse] Saved 12 charts to outputs/figures
+2026-12-09 09:06:09,901 | INFO    | [teal-labrador] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:06:09,902 | INFO    | [teal-labrador] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:06:10,133 | INFO    | [bold-seahorse] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:06:10,134 | INFO    | [bold-seahorse] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:06:10,283 | INFO    | [teal-labrador] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:06:10,350 | INFO    | [teal-labrador] Run finished in 10.34 s
+2026-12-09 09:06:10,503 | INFO    | [bold-seahorse] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:06:10,562 | INFO    | [bold-seahorse] Run finished in 10.19 s
+2026-12-09 09:08:02,656 | INFO    | [cerise-hippo] Pipeline started
+2026-12-09 09:08:03,686 | INFO    | [cerise-hippo] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:08:03,726 | INFO    | [cerise-hippo] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:08:03,802 | INFO    | [cerise-hippo] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:08:03,836 | INFO    | [cerise-hippo] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:08:03,867 | WARNING | [cerise-hippo] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:08:03,915 | INFO    | [cerise-hippo] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:08:03,918 | INFO    | [cerise-hippo] Missing values remaining after imputation: 0
+2026-12-09 09:08:03,934 | INFO    | [cerise-hippo] Data types: str=17, int64=2, float64=2
+2026-12-09 09:08:04,022 | INFO    | [cerise-hippo] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:08:04,037 | INFO    | [cerise-hippo] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:08:04,170 | INFO    | [cerise-hippo] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:08:04,185 | INFO    | [cerise-hippo] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:08:04,271 | INFO    | [cerise-hippo] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:08:05,600 | INFO    | [cerise-hippo] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:08:05,601 | INFO    | [cerise-hippo] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:08:08,549 | INFO    | [cerise-hippo] Saved 12 charts to outputs/figures
+2026-12-09 09:08:11,399 | INFO    | [cerise-hippo] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:08:11,400 | INFO    | [cerise-hippo] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:08:11,745 | INFO    | [cerise-hippo] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:08:11,816 | INFO    | [cerise-hippo] Run finished in 9.52 s
+2026-12-09 09:08:27,724 | INFO    | [conscious-kittiwake] Pipeline started
+2026-12-09 09:08:28,506 | INFO    | [conscious-kittiwake] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:08:28,539 | INFO    | [conscious-kittiwake] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:08:28,600 | INFO    | [conscious-kittiwake] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:08:28,633 | INFO    | [conscious-kittiwake] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:08:28,665 | WARNING | [conscious-kittiwake] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:08:28,690 | INFO    | [conscious-kittiwake] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:08:28,696 | INFO    | [conscious-kittiwake] Missing values remaining after imputation: 0
+2026-12-09 09:08:28,713 | INFO    | [conscious-kittiwake] Data types: str=17, int64=2, float64=2
+2026-12-09 09:08:28,841 | INFO    | [conscious-kittiwake] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:08:28,857 | INFO    | [conscious-kittiwake] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:08:29,013 | INFO    | [conscious-kittiwake] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:08:29,030 | INFO    | [conscious-kittiwake] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:08:29,102 | INFO    | [conscious-kittiwake] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:08:30,495 | INFO    | [conscious-kittiwake] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:08:30,496 | INFO    | [conscious-kittiwake] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:08:33,794 | INFO    | [conscious-kittiwake] Saved 12 charts to outputs/figures
+2026-12-09 09:08:37,011 | INFO    | [conscious-kittiwake] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:08:37,012 | INFO    | [conscious-kittiwake] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:08:37,410 | INFO    | [conscious-kittiwake] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:08:37,491 | INFO    | [conscious-kittiwake] Run finished in 10.1 s
+2026-12-09 09:10:00,637 | INFO    | [tall-hyena] Pipeline started
+2026-12-09 09:10:01,442 | INFO    | [tall-hyena] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:10:01,466 | INFO    | [tall-hyena] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:10:01,526 | INFO    | [tall-hyena] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:10:01,556 | INFO    | [tall-hyena] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:10:01,584 | WARNING | [tall-hyena] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:10:01,622 | INFO    | [tall-hyena] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:10:01,626 | INFO    | [tall-hyena] Missing values remaining after imputation: 0
+2026-12-09 09:10:01,641 | INFO    | [tall-hyena] Data types: str=17, int64=2, float64=2
+2026-12-09 09:10:01,730 | INFO    | [tall-hyena] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:10:01,745 | INFO    | [tall-hyena] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:10:01,872 | INFO    | [tall-hyena] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:10:01,885 | INFO    | [tall-hyena] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:10:01,950 | INFO    | [tall-hyena] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:10:03,239 | INFO    | [tall-hyena] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:10:03,241 | INFO    | [tall-hyena] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:10:06,015 | INFO    | [tall-hyena] Saved 12 charts to outputs/figures
+2026-12-09 09:10:08,504 | INFO    | [tall-hyena] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:10:08,505 | INFO    | [tall-hyena] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:10:08,881 | INFO    | [tall-hyena] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:10:08,943 | INFO    | [tall-hyena] Run finished in 8.64 s
+2026-12-09 09:11:31,873 | INFO    | [practical-peccary] Pipeline started
+2026-12-09 09:11:32,621 | INFO    | [practical-peccary] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:11:32,646 | INFO    | [practical-peccary] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:11:32,710 | INFO    | [practical-peccary] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:11:32,740 | INFO    | [practical-peccary] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:11:32,797 | WARNING | [practical-peccary] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:11:32,868 | INFO    | [practical-peccary] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:11:32,874 | INFO    | [practical-peccary] Missing values remaining after imputation: 0
+2026-12-09 09:11:32,899 | INFO    | [practical-peccary] Data types: str=17, int64=2, float64=2
+2026-12-09 09:11:32,993 | INFO    | [practical-peccary] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:11:33,008 | INFO    | [practical-peccary] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:11:33,140 | INFO    | [practical-peccary] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:11:33,154 | INFO    | [practical-peccary] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:11:33,220 | INFO    | [practical-peccary] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:11:34,509 | INFO    | [practical-peccary] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:11:34,510 | INFO    | [practical-peccary] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:11:37,296 | INFO    | [practical-peccary] Saved 12 charts to outputs/figures
+2026-12-09 09:11:40,045 | INFO    | [practical-peccary] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:11:40,046 | INFO    | [practical-peccary] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:11:40,379 | INFO    | [practical-peccary] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:11:40,503 | INFO    | [practical-peccary] Run finished in 8.88 s
+2026-12-09 09:12:00,894 | INFO    | [delicate-cuckoo] Pipeline started
+2026-12-09 09:12:01,831 | INFO    | [delicate-cuckoo] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:12:01,859 | INFO    | [delicate-cuckoo] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:12:01,929 | INFO    | [delicate-cuckoo] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:12:01,965 | INFO    | [delicate-cuckoo] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:12:02,008 | WARNING | [delicate-cuckoo] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:12:02,040 | INFO    | [delicate-cuckoo] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:12:02,045 | INFO    | [delicate-cuckoo] Missing values remaining after imputation: 0
+2026-12-09 09:12:02,063 | INFO    | [delicate-cuckoo] Data types: str=17, int64=2, float64=2
+2026-12-09 09:12:02,175 | INFO    | [delicate-cuckoo] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:12:02,190 | INFO    | [delicate-cuckoo] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:12:02,372 | INFO    | [delicate-cuckoo] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:12:02,388 | INFO    | [delicate-cuckoo] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:12:02,461 | INFO    | [delicate-cuckoo] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:12:04,894 | INFO    | [delicate-cuckoo] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:12:04,896 | INFO    | [delicate-cuckoo] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:12:18,552 | INFO    | [delicate-cuckoo] Saved 12 charts to outputs/figures
+2026-12-09 09:12:25,361 | INFO    | [delicate-cuckoo] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:12:25,363 | INFO    | [delicate-cuckoo] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:12:26,070 | INFO    | [delicate-cuckoo] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:12:26,232 | INFO    | [delicate-cuckoo] Run finished in 25.61 s
+2026-12-09 09:14:02,822 | INFO    | [kind-pogona] Pipeline started
+2026-12-09 09:14:04,369 | INFO    | [kind-pogona] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:14:04,426 | INFO    | [kind-pogona] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:14:04,513 | INFO    | [kind-pogona] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:14:04,565 | INFO    | [kind-pogona] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:14:04,625 | WARNING | [kind-pogona] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:14:04,678 | INFO    | [kind-pogona] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:14:04,684 | INFO    | [kind-pogona] Missing values remaining after imputation: 0
+2026-12-09 09:14:04,709 | INFO    | [kind-pogona] Data types: str=17, int64=2, float64=2
+2026-12-09 09:14:04,868 | INFO    | [kind-pogona] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:14:04,892 | INFO    | [kind-pogona] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:14:05,123 | INFO    | [kind-pogona] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:14:05,148 | INFO    | [kind-pogona] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:14:05,320 | INFO    | [kind-pogona] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:14:08,072 | INFO    | [kind-pogona] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:14:08,075 | INFO    | [kind-pogona] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:14:16,903 | INFO    | [kind-pogona] Saved 12 charts to outputs/figures
+2026-12-09 09:14:22,298 | INFO    | [kind-pogona] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:14:22,305 | INFO    | [kind-pogona] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:14:23,320 | INFO    | [kind-pogona] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:14:23,459 | INFO    | [kind-pogona] Run finished in 21.2 s
+2026-12-09 09:16:02,955 | INFO    | [melodic-crow] Pipeline started
+2026-12-09 09:16:04,164 | INFO    | [melodic-crow] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:16:04,210 | INFO    | [melodic-crow] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:16:04,298 | INFO    | [melodic-crow] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:16:04,353 | INFO    | [melodic-crow] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:16:04,420 | WARNING | [melodic-crow] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:16:04,476 | INFO    | [melodic-crow] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:16:04,482 | INFO    | [melodic-crow] Missing values remaining after imputation: 0
+2026-12-09 09:16:04,505 | INFO    | [melodic-crow] Data types: str=17, int64=2, float64=2
+2026-12-09 09:16:04,654 | INFO    | [melodic-crow] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:16:04,679 | INFO    | [melodic-crow] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:16:04,921 | INFO    | [melodic-crow] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:16:04,943 | INFO    | [melodic-crow] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:16:05,055 | INFO    | [melodic-crow] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:16:07,503 | INFO    | [melodic-crow] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:16:07,504 | INFO    | [melodic-crow] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:16:14,623 | INFO    | [melodic-crow] Saved 12 charts to outputs/figures
+2026-12-09 09:16:19,627 | INFO    | [melodic-crow] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:16:19,629 | INFO    | [melodic-crow] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:16:20,422 | INFO    | [melodic-crow] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:16:20,547 | INFO    | [melodic-crow] Run finished in 18.16 s
+2026-12-09 09:18:06,995 | INFO    | [rare-sambar] Pipeline started
+2026-12-09 09:18:08,400 | INFO    | [rare-sambar] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:18:08,449 | INFO    | [rare-sambar] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:18:08,539 | INFO    | [rare-sambar] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:18:08,597 | INFO    | [rare-sambar] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:18:08,680 | WARNING | [rare-sambar] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:18:08,725 | INFO    | [rare-sambar] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:18:08,733 | INFO    | [rare-sambar] Missing values remaining after imputation: 0
+2026-12-09 09:18:08,756 | INFO    | [rare-sambar] Data types: str=17, int64=2, float64=2
+2026-12-09 09:18:08,902 | INFO    | [rare-sambar] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:18:08,926 | INFO    | [rare-sambar] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:18:09,194 | INFO    | [rare-sambar] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:18:09,244 | INFO    | [rare-sambar] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:18:09,372 | INFO    | [rare-sambar] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:18:12,479 | INFO    | [rare-sambar] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:18:12,483 | INFO    | [rare-sambar] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:18:19,923 | INFO    | [rare-sambar] Saved 12 charts to outputs/figures
+2026-12-09 09:18:24,624 | INFO    | [rare-sambar] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:18:24,626 | INFO    | [rare-sambar] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:20:04,693 | INFO    | [organic-newt] Pipeline started
+2026-12-09 09:20:06,065 | INFO    | [organic-newt] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:20:06,123 | INFO    | [organic-newt] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:20:06,212 | INFO    | [organic-newt] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:20:06,267 | INFO    | [organic-newt] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:20:06,338 | WARNING | [organic-newt] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:20:06,398 | INFO    | [organic-newt] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:20:06,404 | INFO    | [organic-newt] Missing values remaining after imputation: 0
+2026-12-09 09:20:06,425 | INFO    | [organic-newt] Data types: str=17, int64=2, float64=2
+2026-12-09 09:20:06,580 | INFO    | [organic-newt] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:20:06,603 | INFO    | [organic-newt] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:20:06,849 | INFO    | [organic-newt] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:20:06,874 | INFO    | [organic-newt] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:20:06,982 | INFO    | [organic-newt] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:20:09,213 | INFO    | [organic-newt] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:20:09,216 | INFO    | [organic-newt] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:20:14,732 | INFO    | [organic-newt] Saved 12 charts to outputs/figures
+2026-12-09 09:20:19,379 | INFO    | [organic-newt] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:20:19,382 | INFO    | [organic-newt] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:20:20,426 | INFO    | [organic-newt] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:20:20,513 | INFO    | [organic-newt] Run finished in 16.38 s
+2026-12-09 09:22:01,083 | INFO    | [calculating-tiger] Pipeline started
+2026-12-09 09:22:02,344 | INFO    | [calculating-tiger] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:22:02,408 | INFO    | [calculating-tiger] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:22:02,499 | INFO    | [calculating-tiger] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:22:02,560 | INFO    | [calculating-tiger] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:22:02,605 | WARNING | [calculating-tiger] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:22:02,665 | INFO    | [calculating-tiger] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:22:02,676 | INFO    | [calculating-tiger] Missing values remaining after imputation: 0
+2026-12-09 09:22:02,700 | INFO    | [calculating-tiger] Data types: str=17, int64=2, float64=2
+2026-12-09 09:22:02,892 | INFO    | [calculating-tiger] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:22:02,921 | INFO    | [calculating-tiger] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:22:03,251 | INFO    | [calculating-tiger] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:22:03,284 | INFO    | [calculating-tiger] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:22:03,480 | INFO    | [calculating-tiger] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:22:06,289 | INFO    | [calculating-tiger] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:22:06,292 | INFO    | [calculating-tiger] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:22:12,007 | INFO    | [calculating-tiger] Saved 12 charts to outputs/figures
+2026-12-09 09:22:16,361 | INFO    | [calculating-tiger] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:22:16,363 | INFO    | [calculating-tiger] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:22:17,060 | INFO    | [calculating-tiger] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:22:17,341 | INFO    | [calculating-tiger] Run finished in 16.83 s
+2026-12-09 09:24:07,109 | INFO    | [logical-saiga] Pipeline started
+2026-12-09 09:24:08,455 | INFO    | [logical-saiga] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:24:08,500 | INFO    | [logical-saiga] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:24:08,597 | INFO    | [logical-saiga] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:24:08,651 | INFO    | [logical-saiga] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:24:08,692 | WARNING | [logical-saiga] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:24:08,808 | INFO    | [logical-saiga] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:24:08,813 | INFO    | [logical-saiga] Missing values remaining after imputation: 0
+2026-12-09 09:24:08,836 | INFO    | [logical-saiga] Data types: str=17, int64=2, float64=2
+2026-12-09 09:24:08,994 | INFO    | [logical-saiga] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:24:09,017 | INFO    | [logical-saiga] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:24:09,296 | INFO    | [logical-saiga] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:24:09,331 | INFO    | [logical-saiga] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:24:09,440 | INFO    | [logical-saiga] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:24:11,844 | INFO    | [logical-saiga] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:24:11,847 | INFO    | [logical-saiga] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:24:18,385 | INFO    | [logical-saiga] Saved 12 charts to outputs/figures
+2026-12-09 09:24:23,482 | INFO    | [logical-saiga] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:24:23,484 | INFO    | [logical-saiga] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:24:24,326 | INFO    | [logical-saiga] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:24:24,459 | INFO    | [logical-saiga] Run finished in 17.89 s
+2026-12-09 09:25:50,332 | INFO    | [acrid-junglefowl] Pipeline started
+2026-12-09 09:25:51,914 | INFO    | [acrid-junglefowl] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:25:51,965 | INFO    | [acrid-junglefowl] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:25:52,061 | INFO    | [acrid-junglefowl] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:25:52,129 | INFO    | [acrid-junglefowl] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:25:52,235 | WARNING | [acrid-junglefowl] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:25:52,375 | INFO    | [acrid-junglefowl] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:25:52,385 | INFO    | [acrid-junglefowl] Missing values remaining after imputation: 0
+2026-12-09 09:25:52,414 | INFO    | [acrid-junglefowl] Data types: str=17, int64=2, float64=2
+2026-12-09 09:25:52,653 | INFO    | [acrid-junglefowl] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:25:52,686 | INFO    | [acrid-junglefowl] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:25:52,953 | INFO    | [acrid-junglefowl] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:25:52,982 | INFO    | [acrid-junglefowl] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:25:53,104 | INFO    | [acrid-junglefowl] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:25:55,634 | INFO    | [acrid-junglefowl] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:25:55,636 | INFO    | [acrid-junglefowl] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:26:01,231 | INFO    | [acrid-junglefowl] Saved 12 charts to outputs/figures
+2026-12-09 09:26:06,005 | INFO    | [acrid-junglefowl] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:26:06,007 | INFO    | [acrid-junglefowl] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:26:06,707 | INFO    | [acrid-junglefowl] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:26:06,807 | INFO    | [acrid-junglefowl] Run finished in 17.09 s
+2026-12-09 09:26:21,936 | INFO    | [hopeful-mosquito] Pipeline started
+2026-12-09 09:26:22,866 | INFO    | [hopeful-mosquito] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:26:22,895 | INFO    | [hopeful-mosquito] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:26:22,973 | INFO    | [hopeful-mosquito] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:26:23,010 | INFO    | [hopeful-mosquito] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:26:23,051 | WARNING | [hopeful-mosquito] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:26:23,095 | INFO    | [hopeful-mosquito] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:26:23,099 | INFO    | [hopeful-mosquito] Missing values remaining after imputation: 0
+2026-12-09 09:26:23,115 | INFO    | [hopeful-mosquito] Data types: str=17, int64=2, float64=2
+2026-12-09 09:26:23,235 | INFO    | [hopeful-mosquito] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:26:23,252 | INFO    | [hopeful-mosquito] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:26:23,453 | INFO    | [hopeful-mosquito] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:26:23,477 | INFO    | [hopeful-mosquito] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:26:23,569 | INFO    | [hopeful-mosquito] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:26:25,175 | INFO    | [hopeful-mosquito] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:26:25,175 | INFO    | [hopeful-mosquito] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:26:28,473 | INFO    | [hopeful-mosquito] Saved 12 charts to outputs/figures
+2026-12-09 09:26:32,093 | INFO    | [hopeful-mosquito] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:26:32,094 | INFO    | [hopeful-mosquito] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:26:32,574 | INFO    | [hopeful-mosquito] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:26:32,683 | INFO    | [hopeful-mosquito] Run finished in 11.1 s
+2026-12-09 09:26:42,569 | INFO    | [jumping-dragonfly] Pipeline started
+2026-12-09 09:26:43,615 | INFO    | [jumping-dragonfly] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:26:43,650 | INFO    | [jumping-dragonfly] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:26:43,727 | INFO    | [jumping-dragonfly] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:26:43,774 | INFO    | [jumping-dragonfly] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:26:43,814 | WARNING | [jumping-dragonfly] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:26:43,849 | INFO    | [jumping-dragonfly] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:26:43,858 | INFO    | [jumping-dragonfly] Missing values remaining after imputation: 0
+2026-12-09 09:26:43,874 | INFO    | [jumping-dragonfly] Data types: str=17, int64=2, float64=2
+2026-12-09 09:26:43,993 | INFO    | [jumping-dragonfly] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:26:44,008 | INFO    | [jumping-dragonfly] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:26:44,233 | INFO    | [jumping-dragonfly] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:26:44,255 | INFO    | [jumping-dragonfly] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:26:44,338 | INFO    | [jumping-dragonfly] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:26:46,125 | INFO    | [jumping-dragonfly] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:26:46,128 | INFO    | [jumping-dragonfly] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:26:51,742 | INFO    | [jumping-dragonfly] Saved 12 charts to outputs/figures
+2026-12-09 09:26:56,552 | INFO    | [jumping-dragonfly] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:26:56,554 | INFO    | [jumping-dragonfly] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:26:57,209 | INFO    | [jumping-dragonfly] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:26:57,284 | INFO    | [jumping-dragonfly] Run finished in 15.23 s
+2026-12-09 09:28:04,129 | INFO    | [overjoyed-gorilla] Pipeline started
+2026-12-09 09:28:04,928 | INFO    | [overjoyed-gorilla] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:28:04,953 | INFO    | [overjoyed-gorilla] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:28:05,015 | INFO    | [overjoyed-gorilla] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:28:05,044 | INFO    | [overjoyed-gorilla] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:28:05,072 | WARNING | [overjoyed-gorilla] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:28:05,096 | INFO    | [overjoyed-gorilla] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:28:05,101 | INFO    | [overjoyed-gorilla] Missing values remaining after imputation: 0
+2026-12-09 09:28:05,117 | INFO    | [overjoyed-gorilla] Data types: str=17, int64=2, float64=2
+2026-12-09 09:28:05,220 | INFO    | [overjoyed-gorilla] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:28:05,237 | INFO    | [overjoyed-gorilla] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:28:05,384 | INFO    | [overjoyed-gorilla] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:28:05,396 | INFO    | [overjoyed-gorilla] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:28:05,461 | INFO    | [overjoyed-gorilla] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:28:06,733 | INFO    | [overjoyed-gorilla] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:28:06,734 | INFO    | [overjoyed-gorilla] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:28:09,440 | INFO    | [overjoyed-gorilla] Saved 12 charts to outputs/figures
+2026-12-09 09:28:12,070 | INFO    | [overjoyed-gorilla] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:28:12,071 | INFO    | [overjoyed-gorilla] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:28:12,412 | INFO    | [overjoyed-gorilla] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:28:12,587 | INFO    | [overjoyed-gorilla] Run finished in 8.7 s
+2026-12-09 09:30:00,384 | INFO    | [shapeless-inchworm] Pipeline started
+2026-12-09 09:30:01,117 | INFO    | [shapeless-inchworm] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:30:01,140 | INFO    | [shapeless-inchworm] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:30:01,194 | INFO    | [shapeless-inchworm] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:30:01,224 | INFO    | [shapeless-inchworm] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:30:01,254 | WARNING | [shapeless-inchworm] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:30:01,274 | INFO    | [shapeless-inchworm] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:30:01,277 | INFO    | [shapeless-inchworm] Missing values remaining after imputation: 0
+2026-12-09 09:30:01,291 | INFO    | [shapeless-inchworm] Data types: str=17, int64=2, float64=2
+2026-12-09 09:30:01,377 | INFO    | [shapeless-inchworm] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:30:01,391 | INFO    | [shapeless-inchworm] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:30:01,515 | INFO    | [shapeless-inchworm] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:30:01,529 | INFO    | [shapeless-inchworm] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:30:01,590 | INFO    | [shapeless-inchworm] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:30:02,831 | INFO    | [shapeless-inchworm] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:30:02,832 | INFO    | [shapeless-inchworm] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:30:05,533 | INFO    | [shapeless-inchworm] Saved 12 charts to outputs/figures
+2026-12-09 09:30:07,920 | INFO    | [shapeless-inchworm] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:30:07,921 | INFO    | [shapeless-inchworm] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:30:08,261 | INFO    | [shapeless-inchworm] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:30:08,350 | INFO    | [shapeless-inchworm] Run finished in 8.26 s
+2026-12-09 09:32:00,414 | INFO    | [vanilla-marmot] Pipeline started
+2026-12-09 09:32:01,228 | INFO    | [vanilla-marmot] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:32:01,253 | INFO    | [vanilla-marmot] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:32:01,320 | INFO    | [vanilla-marmot] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:32:01,353 | INFO    | [vanilla-marmot] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:32:01,388 | WARNING | [vanilla-marmot] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:32:01,419 | INFO    | [vanilla-marmot] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:32:01,423 | INFO    | [vanilla-marmot] Missing values remaining after imputation: 0
+2026-12-09 09:32:01,438 | INFO    | [vanilla-marmot] Data types: str=17, int64=2, float64=2
+2026-12-09 09:32:01,534 | INFO    | [vanilla-marmot] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:32:01,549 | INFO    | [vanilla-marmot] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:32:01,687 | INFO    | [vanilla-marmot] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:32:01,701 | INFO    | [vanilla-marmot] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:32:01,772 | INFO    | [vanilla-marmot] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:32:03,150 | INFO    | [vanilla-marmot] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:32:03,151 | INFO    | [vanilla-marmot] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:32:06,093 | INFO    | [vanilla-marmot] Saved 12 charts to outputs/figures
+2026-12-09 09:32:08,978 | INFO    | [vanilla-marmot] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:32:08,979 | INFO    | [vanilla-marmot] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:32:09,336 | INFO    | [vanilla-marmot] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:32:09,434 | INFO    | [vanilla-marmot] Run finished in 9.54 s
+2026-12-09 09:32:22,531 | INFO    | [ruddy-catfish] Pipeline started
+2026-12-09 09:32:23,395 | INFO    | [ruddy-catfish] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:32:23,431 | INFO    | [ruddy-catfish] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:32:23,532 | INFO    | [ruddy-catfish] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:32:23,586 | INFO    | [ruddy-catfish] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:32:23,703 | WARNING | [ruddy-catfish] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:32:23,769 | INFO    | [ruddy-catfish] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:32:23,774 | INFO    | [ruddy-catfish] Missing values remaining after imputation: 0
+2026-12-09 09:32:23,796 | INFO    | [ruddy-catfish] Data types: str=17, int64=2, float64=2
+2026-12-09 09:32:23,917 | INFO    | [ruddy-catfish] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:32:23,938 | INFO    | [ruddy-catfish] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:32:24,129 | INFO    | [ruddy-catfish] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:32:24,149 | INFO    | [ruddy-catfish] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:32:24,238 | INFO    | [ruddy-catfish] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:32:25,717 | INFO    | [ruddy-catfish] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:32:25,718 | INFO    | [ruddy-catfish] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:32:28,669 | INFO    | [ruddy-catfish] Saved 12 charts to outputs/figures
+2026-12-09 09:32:31,575 | INFO    | [ruddy-catfish] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:32:31,578 | INFO    | [ruddy-catfish] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:32:31,921 | INFO    | [ruddy-catfish] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:32:31,993 | INFO    | [ruddy-catfish] Run finished in 9.78 s
+2026-12-09 09:34:00,389 | INFO    | [versed-pogona] Pipeline started
+2026-12-09 09:34:01,313 | INFO    | [versed-pogona] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:34:01,359 | INFO    | [versed-pogona] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:34:01,434 | INFO    | [versed-pogona] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:34:01,481 | INFO    | [versed-pogona] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:34:01,529 | WARNING | [versed-pogona] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:34:01,569 | INFO    | [versed-pogona] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:34:01,574 | INFO    | [versed-pogona] Missing values remaining after imputation: 0
+2026-12-09 09:34:01,593 | INFO    | [versed-pogona] Data types: str=17, int64=2, float64=2
+2026-12-09 09:34:01,726 | INFO    | [versed-pogona] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:34:01,746 | INFO    | [versed-pogona] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:34:01,926 | INFO    | [versed-pogona] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:34:01,948 | INFO    | [versed-pogona] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:34:02,043 | INFO    | [versed-pogona] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:34:03,787 | INFO    | [versed-pogona] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:34:03,790 | INFO    | [versed-pogona] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:34:07,222 | INFO    | [versed-pogona] Saved 12 charts to outputs/figures
+2026-12-09 09:34:10,921 | INFO    | [versed-pogona] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:34:10,922 | INFO    | [versed-pogona] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:34:11,351 | INFO    | [versed-pogona] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:34:11,420 | INFO    | [versed-pogona] Run finished in 11.59 s
+2026-12-09 09:36:10,165 | INFO    | [boisterous-bee] Pipeline started
+2026-12-09 09:36:11,338 | INFO    | [boisterous-bee] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:36:11,376 | INFO    | [boisterous-bee] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:36:11,463 | INFO    | [boisterous-bee] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:36:11,501 | INFO    | [boisterous-bee] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:36:11,596 | WARNING | [boisterous-bee] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:36:11,637 | INFO    | [boisterous-bee] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:36:11,643 | INFO    | [boisterous-bee] Missing values remaining after imputation: 0
+2026-12-09 09:36:11,664 | INFO    | [boisterous-bee] Data types: str=17, int64=2, float64=2
+2026-12-09 09:36:11,801 | INFO    | [boisterous-bee] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:36:11,820 | INFO    | [boisterous-bee] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:36:12,045 | INFO    | [boisterous-bee] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:36:12,071 | INFO    | [boisterous-bee] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:36:12,194 | INFO    | [boisterous-bee] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:36:14,039 | INFO    | [boisterous-bee] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:36:14,041 | INFO    | [boisterous-bee] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:36:17,561 | INFO    | [boisterous-bee] Saved 12 charts to outputs/figures
+2026-12-09 09:36:20,930 | INFO    | [boisterous-bee] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:36:20,931 | INFO    | [boisterous-bee] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:36:21,360 | INFO    | [boisterous-bee] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:36:21,473 | INFO    | [boisterous-bee] Run finished in 11.82 s
+2026-12-09 09:38:00,928 | INFO    | [mini-wildebeest] Pipeline started
+2026-12-09 09:38:01,974 | INFO    | [mini-wildebeest] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:38:02,020 | INFO    | [mini-wildebeest] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:38:02,102 | INFO    | [mini-wildebeest] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:38:02,150 | INFO    | [mini-wildebeest] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:38:02,198 | WARNING | [mini-wildebeest] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:38:02,229 | INFO    | [mini-wildebeest] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:38:02,234 | INFO    | [mini-wildebeest] Missing values remaining after imputation: 0
+2026-12-09 09:38:02,251 | INFO    | [mini-wildebeest] Data types: str=17, int64=2, float64=2
+2026-12-09 09:38:02,368 | INFO    | [mini-wildebeest] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:38:02,385 | INFO    | [mini-wildebeest] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:38:02,554 | INFO    | [mini-wildebeest] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:38:02,569 | INFO    | [mini-wildebeest] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:38:02,643 | INFO    | [mini-wildebeest] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:38:04,258 | INFO    | [mini-wildebeest] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:38:04,259 | INFO    | [mini-wildebeest] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:38:07,724 | INFO    | [mini-wildebeest] Saved 12 charts to outputs/figures
+2026-12-09 09:38:10,871 | INFO    | [mini-wildebeest] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:38:10,872 | INFO    | [mini-wildebeest] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:38:11,320 | INFO    | [mini-wildebeest] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:38:11,391 | INFO    | [mini-wildebeest] Run finished in 10.76 s
+2026-12-09 09:40:00,093 | INFO    | [advanced-chipmunk] Pipeline started
+2026-12-09 09:40:01,014 | INFO    | [advanced-chipmunk] Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+2026-12-09 09:40:01,046 | INFO    | [advanced-chipmunk] Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+2026-12-09 09:40:01,127 | INFO    | [advanced-chipmunk] TotalCharges converted to numeric, dtype now float64
+2026-12-09 09:40:01,163 | INFO    | [advanced-chipmunk] Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+2026-12-09 09:40:01,209 | WARNING | [advanced-chipmunk] Found 11 missing values: {'TotalCharges': 11}
+2026-12-09 09:40:01,236 | INFO    | [advanced-chipmunk] Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+2026-12-09 09:40:01,241 | INFO    | [advanced-chipmunk] Missing values remaining after imputation: 0
+2026-12-09 09:40:01,255 | INFO    | [advanced-chipmunk] Data types: str=17, int64=2, float64=2
+2026-12-09 09:40:01,357 | INFO    | [advanced-chipmunk] Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+2026-12-09 09:40:01,371 | INFO    | [advanced-chipmunk] Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+2026-12-09 09:40:01,513 | INFO    | [advanced-chipmunk] Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+2026-12-09 09:40:01,528 | INFO    | [advanced-chipmunk] Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+2026-12-09 09:40:01,610 | INFO    | [advanced-chipmunk] Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+2026-12-09 09:40:02,928 | INFO    | [advanced-chipmunk] Random forest check model: accuracy=0.753, roc_auc=0.8432
+2026-12-09 09:40:02,929 | INFO    | [advanced-chipmunk] Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+2026-12-09 09:40:05,714 | INFO    | [advanced-chipmunk] Saved 12 charts to outputs/figures
+2026-12-09 09:40:08,241 | INFO    | [advanced-chipmunk] LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+2026-12-09 09:40:08,242 | INFO    | [advanced-chipmunk] RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+2026-12-09 09:40:08,600 | INFO    | [advanced-chipmunk] Selected RandomForestClassifier - saved to models\churn_model.joblib
+2026-12-09 09:40:08,642 | INFO    | [advanced-chipmunk] Run finished in 8.96 s

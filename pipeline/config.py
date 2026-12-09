@@ -23,6 +23,9 @@ LOG_DIR = OUTPUT_DIR / "logs"
 LOG_FILE = LOG_DIR / "pipeline.log"
 RUN_HISTORY_FILE = LOG_DIR / "run_history.csv"
 
+MODEL_DIR = BASE_DIR / "models"
+MODEL_FILE = MODEL_DIR / "churn_model.joblib"
+
 ID_COL = "customerID"
 TARGET = "Churn"
 NUMERIC_COLS = ["tenure", "MonthlyCharges", "TotalCharges"]
@@ -69,5 +72,5 @@ SCHEDULE_CRON = "*/2 * * * *"
 
 
 def ensure_dirs() -> None:
-    for d in (RAW_DIR, PROCESSED_DIR, FIGURE_DIR, REPORT_DIR, LOG_DIR):
+    for d in (RAW_DIR, PROCESSED_DIR, FIGURE_DIR, REPORT_DIR, LOG_DIR, MODEL_DIR):
         d.mkdir(parents=True, exist_ok=True)

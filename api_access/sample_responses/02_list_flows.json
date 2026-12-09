@@ -8,12 +8,12 @@
     }
   },
   "status_code": 200,
-  "elapsed_ms": 69,
+  "elapsed_ms": 8,
   "response": [
     {
-      "id": "215ae148-6ff4-4845-8b60-d9d575114ec9",
-      "created": "2026-11-27T09:59:07.539061Z",
-      "updated": "2026-11-27T09:59:07.539093Z",
+      "id": "5bf7bb98-fbf0-4ef2-aaa6-d950ec23bbcc",
+      "created": "2026-12-09T03:27:12.424358Z",
+      "updated": "2026-12-09T03:27:12.424364Z",
       "name": "telco-churn-data-pipeline",
       "tags": [],
       "labels": {}

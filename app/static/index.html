@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telco Churn DataOps Platform</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <span class="pill" id="api-pill">Prefect</span>
+    <h1>Telco Churn DataOps Platform</h1>
+    <p class="sub">Prefect pipeline that re-runs every 2 minutes, with a REST API over every result</p>
+  </div>
+  <div class="actions">
+    <button id="run-btn" class="btn primary">&#9654; Run the pipeline now</button>
+    <a class="btn" href="/docs" target="_blank">API documentation</a>
+  </div>
+</header>
+
+<main>
+  <section class="cards">
+    <div class="card">
+      <div class="label">Pipeline status</div>
+      <div class="big" id="st-state">-</div>
+      <div class="hint" id="st-run">-</div>
+    </div>
+    <div class="card">
+      <div class="label">Next scheduled run</div>
+      <div class="big mono" id="st-next">--:--</div>
+      <div class="hint" id="st-next-hint">schedule */2 * * * *</div>
+    </div>
+    <div class="card">
+      <div class="label">Total executions</div>
+      <div class="big" id="st-total">-</div>
+      <div class="hint" id="st-rate">-</div>
+    </div>
+    <div class="card">
+      <div class="label">Customers processed</div>
+      <div class="big" id="st-rows">-</div>
+      <div class="hint" id="st-missing">-</div>
+    </div>
+    <div class="card">
+      <div class="label">Avg duration</div>
+      <div class="big" id="st-dur">-</div>
+      <div class="hint">completed runs, end to end</div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <section class="grid two">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Scheduled run history</h2>
+        <span class="tag">refreshes every 10 s</span>
+      </div>
+      <p class="muted">From Prefect: POST /flow_runs/filter</p>
+      <table id="history"><thead><tr>
+        <th>Run</th><th>Started</th><th>State</th><th>Duration</th><th>Trigger</th>
+      </tr></thead><tbody></tbody></table>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Task activity - latest run</h2>
+        <span class="tag" id="task-run-name">-</span>
+      </div>
+      <p class="muted">From Prefect: POST /task_runs/filter</p>
+      <table id="tasks"><thead><tr><th>#</th><th>Task</th><th>State</th><th>Duration</th></tr></thead>
+        <tbody></tbody></table>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <div class="panel">
+      <div class="panel-head"><h2>Application details</h2><span class="tag">GET /api/app/info</span></div>
+      <dl id="app-info" class="kv"></dl>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Run log - latest run</h2><span class="tag">GET /api/pipeline/runs/{id}/logs</span></div>
+      <pre id="logs" class="logbox">loading...</pre>
+    </div>
+  </section>
+
+  <section class="grid one">
+    <div class="panel">
+      <div class="panel-head"><h2>Exploratory data analysis</h2><span class="tag">charts from the latest run - GET /api/eda</span></div>
+      <div class="tabs" id="chart-tabs"></div>
+      <div class="chart-wrap"><img id="chart-img" alt="EDA chart"></div>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <div class="panel">
+      <div class="panel-head"><h2>Model comparison</h2><span class="tag">GET /api/model/metrics</span></div>
+      <table id="models"><thead><tr>
+        <th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th><th>CV AUC</th>
+      </tr></thead><tbody></tbody></table>
+      <p class="muted" id="model-note"></p>
+      <div class="chart-wrap"><img src="/figures/14_model_confusion_matrix.png" alt="Confusion matrix" style="max-height:300px"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Churn risk estimator</h2><span class="tag">POST /api/predict</span></div>
+      <form id="predict-form" class="form-grid"></form>
+      <button id="predict-btn" class="btn primary wide">Estimate churn risk</button>
+      <div id="predict-out" class="predict-out hidden"></div>
+    </div>
+  </section>
+</main>
+
+<footer>Group 107 &middot; AIMLCZG549 API-driven Cloud Native Solutions &middot; Assignment 1</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

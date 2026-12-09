@@ -1,9 +1,10 @@
 """Step 1.5 - DataOps workflow (Prefect).
 
-Every activity from 1.3 and 1.4 is a Prefect task. The flow is deployed with
-a 2 minute cron schedule (see deploy.py). Logs go to Prefect Cloud through the
-run logger and are also written to outputs/logs/pipeline.log. Key results are
-published as Prefect artifacts so they show up on the Cloud dashboard.
+Every activity from 1.3 and 1.4 is a Prefect task, followed by model training.
+The flow is deployed with a 2 minute cron schedule (see deploy.py). Logs go to
+Prefect Cloud through the run logger and are also written to
+outputs/logs/pipeline.log. Key results are published as Prefect artifacts so
+they show up on the Cloud dashboard.
 
 Run once locally:   python -m pipeline.flow
 """
@@ -11,10 +12,13 @@ Run once locally:   python -m pipeline.flow
 import csv
 import json
 import logging
+import os
 import sys
 import time
 from datetime import datetime
 from pathlib import Path
+
+import pandas as pd
 
 # the Prefect runner loads this file by path, so make sure the project root
 # is importable when it does
@@ -28,7 +32,8 @@ from prefect.cache_policies import NO_CACHE  # noqa: E402
 from prefect.exceptions import MissingContextError  # noqa: E402
 from prefect.runtime import flow_run  # noqa: E402
 
-from pipeline import eda, ingestion, preprocessing  # noqa: E402
+from pipeline import eda, ingestion, model, preprocessing  # noqa: E402
+from pipeline.fileutils import replace_with_retry  # noqa: E402
 from pipeline.config import (  # noqa: E402
     DATA_URL, FLOW_NAME, LOG_FILE, PROCESSED_DIR, REPORT_DIR, RUN_HISTORY_FILE, ensure_dirs,
 )
@@ -65,12 +70,15 @@ def _records(df, index_name=None):
 def ingest_data(source_url: str):
     df, source = ingestion.load_dataset(source_url)
     log(f"Loaded {df.shape[0]} rows x {df.shape[1]} columns from {source}")
-    return df
+    return df, source
 
 
 @task(name="validate-data", cache_policy=NO_CACHE)
-def validate_data(df):
+def validate_data(df, source):
     info = ingestion.validate_dataset(df)
+    pd.Series(ingestion.dataset_overview(df, source)).to_frame("value").to_csv(
+        REPORT_DIR / "dataset_overview.csv")
+    ingestion.data_dictionary(df).to_csv(REPORT_DIR / "data_dictionary.csv", index=False)
     log(f"Validation passed: {info}")
     return info
 
@@ -190,11 +198,31 @@ def charts(df, pearson, tenure_rate, assoc, top):
     return [p.name for p in paths]
 
 
+@task(name="train-models", cache_policy=NO_CACHE)
+def train_models(df):
+    comparison, fitted, test_data = model.train_and_compare(df)
+    for name, m in comparison["models"].items():
+        log(f"{name}: accuracy={m['accuracy']} precision={m['precision']} recall={m['recall']} "
+            f"f1={m['f1']} roc_auc={m['roc_auc']} (5-fold CV AUC {m['cv_roc_auc_mean']})")
+    best = comparison["selected_model"]
+    path = model.save_model(fitted[best], comparison)
+    model.plot_model_charts(fitted, comparison, test_data)
+    log(f"Selected {best} - saved to {path.relative_to(path.parents[1])}")
+    rows = [{"model": n, **{k: v for k, v in m.items() if k != "confusion_matrix"}}
+            for n, m in comparison["models"].items()]
+    create_table_artifact(key="telco-model-comparison", table=rows,
+                          description=f"Baseline vs Random Forest on the test set - selected: {best}")
+    return comparison
+
+
 @task(name="publish-run-summary", cache_policy=NO_CACHE)
-def publish_summary(info, n_missing, filled, metrics, tenure_rate, assoc, top, chart_files, started):
+def publish_summary(info, n_missing, filled, metrics, tenure_rate, assoc, top, chart_files, comparison,
+                    started):
     duration = round(time.time() - started, 2)
     run_name = flow_run.name or "local-run"
     ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    best = comparison["selected_model"]
+    best_m = comparison["models"][best]
 
     md = f"""# Telco churn pipeline - run summary
 
@@ -206,9 +234,10 @@ def publish_summary(info, n_missing, filled, metrics, tenure_rate, assoc, top, c
 | Columns | {info['columns']} |
 | Missing values found | {n_missing} |
 | Imputation | {filled if filled else 'not needed'} |
-| Check model accuracy | {metrics['accuracy']} |
-| Check model ROC-AUC | {metrics['roc_auc']} |
-| Charts generated | {len(chart_files)} |
+| Feature-importance check model ROC-AUC | {metrics['roc_auc']} |
+| Selected churn model | {best} |
+| Selected model ROC-AUC / F1 | {best_m['roc_auc']} / {best_m['f1']} |
+| Charts generated | {len(chart_files) + 2} |
 
 ### Churn rate by tenure group
 {tenure_rate.to_markdown()}
@@ -222,14 +251,25 @@ def publish_summary(info, n_missing, filled, metrics, tenure_rate, assoc, top, c
     create_markdown_artifact(key="telco-pipeline-run-summary", markdown=md,
                              description="Latest run of the churn data pipeline")
 
+    summary = {
+        "run_name": run_name, "finished_at": ts, "duration_s": duration,
+        "rows": info["rows"], "columns": info["columns"], "duplicate_ids": info["duplicate_ids"],
+        "missing_found": n_missing, "imputed": filled, "charts": len(chart_files) + 2,
+        "selected_model": best, "selected_model_metrics": {k: v for k, v in best_m.items()
+                                                           if k != "confusion_matrix"},
+    }
+    tmp = REPORT_DIR / f".last_run_summary.{os.getpid()}.tmp"
+    tmp.write_text(json.dumps(summary, indent=2))
+    replace_with_retry(tmp, REPORT_DIR / "last_run_summary.json")
+
     new_file = not RUN_HISTORY_FILE.exists()
     with open(RUN_HISTORY_FILE, "a", newline="") as fh:
         w = csv.writer(fh)
         if new_file:
             w.writerow(["timestamp", "run_name", "rows", "missing_found", "accuracy", "roc_auc",
                         "charts", "duration_s"])
-        w.writerow([ts, run_name, info["rows"], n_missing, metrics["accuracy"], metrics["roc_auc"],
-                    len(chart_files), duration])
+        w.writerow([ts, run_name, info["rows"], n_missing, best_m["accuracy"], best_m["roc_auc"],
+                    len(chart_files) + 2, duration])
     log(f"Run finished in {duration} s")
     return duration
 
@@ -241,8 +281,8 @@ def telco_churn_pipeline(source_url: str = DATA_URL):
     started = time.time()
     log("Pipeline started")
 
-    raw = ingest_data(source_url)
-    info = validate_data(raw)
+    raw, source = ingest_data(source_url)
+    info = validate_data(raw, source)
 
     # 1.3 pre-processing
     df = clean_data(raw)
@@ -260,10 +300,14 @@ def telco_churn_pipeline(source_url: str = DATA_URL):
     top, metrics = importance(encoded)
     chart_files = charts(df, pearson, tenure_rate, assoc, top)
 
+    # model training on the cleaned data (encoding/scaling happen inside the model pipeline)
+    comparison = train_models(df)
+
     duration = publish_summary(info, n_missing, filled, metrics, tenure_rate, assoc, top,
-                               chart_files, started)
-    return {"rows": info["rows"], "missing_found": n_missing, "accuracy": metrics["accuracy"],
-            "roc_auc": metrics["roc_auc"], "duration_s": duration}
+                               chart_files, comparison, started)
+    best = comparison["selected_model"]
+    return {"rows": info["rows"], "missing_found": n_missing, "selected_model": best,
+            "roc_auc": comparison["models"][best]["roc_auc"], "duration_s": duration}
 
 
 if __name__ == "__main__":

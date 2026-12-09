@@ -1,230 +1,920 @@
 {
   "info": {
     "name": "Group 107 - Prefect Cloud API (Telco Churn Pipeline)",
-    "description": "Requests used for Sub-objective 2 of Assignment 1 (AIMLCZG549).\n\nSet the environment variables base_url (your Prefect Cloud workspace API URL) and api_key before running. Run the requests in order - the test scripts store flow_id, deployment_id and flow_run_id for the later requests.",
+    "description": "Requests used for Sub-objective 2 of Assignment 1 (AIMLCZG549).\n\nFolder A calls Prefect's built-in REST API (set base_url and api_key). Folder B calls our FastAPI application (set app_url). Run the requests in order - test scripts store flow_id, deployment_id, flow_run_id and app_run_id for the later requests.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
     "type": "bearer",
-    "bearer": [{ "key": "token", "value": "{{api_key}}", "type": "string" }]
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{api_key}}",
+        "type": "string"
+      }
+    ]
   },
   "item": [
     {
-      "name": "01 Get flow by name",
-      "event": [{
-        "listen": "test",
-        "script": { "type": "text/javascript", "exec": [
-          "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
-          "const body = pm.response.json();",
-          "pm.test('Flow name matches', () => pm.expect(body.name).to.eql(pm.environment.get('flow_name')));",
-          "pm.environment.set('flow_id', body.id);"
-        ]}
-      }],
-      "request": {
-        "method": "GET",
-        "url": { "raw": "{{base_url}}/flows/name/{{flow_name}}", "host": ["{{base_url}}"], "path": ["flows", "name", "{{flow_name}}"] }
-      }
+      "name": "A - Prefect REST API (built-in)",
+      "item": [
+        {
+          "name": "01 Get flow by name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Flow name matches', () => pm.expect(body.name).to.eql(pm.environment.get('flow_name')));",
+                  "pm.environment.set('flow_id', body.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/flows/name/{{flow_name}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "flows",
+                "name",
+                "{{flow_name}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "02 List flows",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response is a list', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"limit\": 10,\n  \"sort\": \"CREATED_DESC\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/flows/filter",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "flows",
+                "filter"
+              ]
+            }
+          }
+        },
+        {
+          "name": "03 Get deployment by name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Deployment belongs to our flow', () => pm.expect(body.flow_id).to.eql(pm.environment.get('flow_id')));",
+                  "pm.environment.set('deployment_id', body.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/deployments/name/{{flow_name}}/{{deployment_name}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "deployments",
+                "name",
+                "{{flow_name}}",
+                "{{deployment_name}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "04 Get deployment schedules",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Runs every 2 minutes', () => pm.expect(pm.response.json()[0].schedule.cron).to.eql('*/2 * * * *'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/deployments/{{deployment_id}}/schedules",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "deployments",
+                "{{deployment_id}}",
+                "schedules"
+              ]
+            }
+          }
+        },
+        {
+          "name": "05 Recent flow runs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const runs = pm.response.json();",
+                  "const done = runs.find(r => r.state_type === 'COMPLETED');",
+                  "pm.test('At least one completed run', () => pm.expect(done).to.not.be.undefined);",
+                  "if (done) pm.environment.set('flow_run_id', done.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"flows\": { \"id\": { \"any_\": [\"{{flow_id}}\"] } },\n  \"flow_runs\": { \"state\": { \"type\": { \"not_any_\": [\"SCHEDULED\"] } } },\n  \"sort\": \"START_TIME_DESC\",\n  \"limit\": 10\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/flow_runs/filter",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "flow_runs",
+                "filter"
+              ]
+            }
+          }
+        },
+        {
+          "name": "06 Count completed flow runs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Count is a number', () => pm.expect(pm.response.json()).to.be.a('number'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"flows\": { \"id\": { \"any_\": [\"{{flow_id}}\"] } },\n  \"flow_runs\": { \"state\": { \"type\": { \"any_\": [\"COMPLETED\"] } } }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/flow_runs/count",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "flow_runs",
+                "count"
+              ]
+            }
+          }
+        },
+        {
+          "name": "07 Flow run details",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Run completed', () => pm.expect(pm.response.json().state_type).to.eql('COMPLETED'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/flow_runs/{{flow_run_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "flow_runs",
+                "{{flow_run_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "08 Task runs of a flow run",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pipeline has 16 tasks', () => pm.expect(pm.response.json().length).to.eql(16));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"flow_runs\": { \"id\": { \"any_\": [\"{{flow_run_id}}\"] } },\n  \"sort\": \"EXPECTED_START_TIME_ASC\",\n  \"limit\": 50\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/task_runs/filter",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "task_runs",
+                "filter"
+              ]
+            }
+          }
+        },
+        {
+          "name": "09 Logs of a flow run",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Logs returned', () => pm.expect(pm.response.json().length).to.be.above(0));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"logs\": { \"flow_run_id\": { \"any_\": [\"{{flow_run_id}}\"] } },\n  \"sort\": \"TIMESTAMP_ASC\",\n  \"limit\": 200\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/logs/filter",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "logs",
+                "filter"
+              ]
+            }
+          }
+        },
+        {
+          "name": "10 Latest artifacts",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pipeline artifacts present', () => pm.expect(pm.response.json().length).to.be.at.least(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"artifacts\": { \"key\": { \"like_\": \"telco-\" } },\n  \"limit\": 10\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/artifacts/latest/filter",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "artifacts",
+                "latest",
+                "filter"
+              ]
+            }
+          }
+        },
+        {
+          "name": "11 Trigger a flow run",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201 Created', () => pm.response.to.have.status(201));",
+                  "pm.test('New run is scheduled', () => pm.expect(pm.response.json().state_type).to.eql('SCHEDULED'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tags\": [\"triggered-via-postman\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/deployments/{{deployment_id}}/create_flow_run",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "deployments",
+                "{{deployment_id}}",
+                "create_flow_run"
+              ]
+            }
+          }
+        },
+        {
+          "name": "12 Unknown flow id (expect 404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/flows/00000000-0000-0000-0000-000000000000",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "flows",
+                "00000000-0000-0000-0000-000000000000"
+              ]
+            }
+          }
+        },
+        {
+          "name": "13 Invalid request body (expect 422)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"limit\": \"ten\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/flow_runs/filter",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "flow_runs",
+                "filter"
+              ]
+            }
+          }
+        },
+        {
+          "name": "14 Invalid API key (expect 401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// a local Prefect server has no authentication - this check only applies to Prefect Cloud",
+                  "if ((pm.environment.get('base_url') || '').includes('api.prefect.cloud')) {",
+                  "  pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "} else {",
+                  "  pm.test.skip('Status code is 401 (Prefect Cloud only)', () => {});",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "pnu_invalid_key_for_testing",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/flows/name/{{flow_name}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "flows",
+                "name",
+                "{{flow_name}}"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
-      "name": "02 List flows",
-      "event": [{
-        "listen": "test",
-        "script": { "type": "text/javascript", "exec": [
-          "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
-          "pm.test('Response is a list', () => pm.expect(pm.response.json()).to.be.an('array'));"
-        ]}
-      }],
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\n  \"limit\": 10,\n  \"sort\": \"CREATED_DESC\"\n}" },
-        "url": { "raw": "{{base_url}}/flows/filter", "host": ["{{base_url}}"], "path": ["flows", "filter"] }
-      }
-    },
-    {
-      "name": "03 Get deployment by name",
-      "event": [{
-        "listen": "test",
-        "script": { "type": "text/javascript", "exec": [
-          "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
-          "const body = pm.response.json();",
-          "pm.test('Deployment belongs to our flow', () => pm.expect(body.flow_id).to.eql(pm.environment.get('flow_id')));",
-          "pm.environment.set('deployment_id', body.id);"
-        ]}
-      }],
-      "request": {
-        "method": "GET",
-        "url": { "raw": "{{base_url}}/deployments/name/{{flow_name}}/{{deployment_name}}", "host": ["{{base_url}}"], "path": ["deployments", "name", "{{flow_name}}", "{{deployment_name}}"] }
-      }
-    },
-    {
-      "name": "04 Get deployment schedules",
-      "event": [{
-        "listen": "test",
-        "script": { "type": "text/javascript", "exec": [
-          "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
-          "pm.test('Runs every 2 minutes', () => pm.expect(pm.response.json()[0].schedule.cron).to.eql('*/2 * * * *'));"
-        ]}
-      }],
-      "request": {
-        "method": "GET",
-        "url": { "raw": "{{base_url}}/deployments/{{deployment_id}}/schedules", "host": ["{{base_url}}"], "path": ["deployments", "{{deployment_id}}", "schedules"] }
-      }
-    },
-    {
-      "name": "05 Recent flow runs",
-      "event": [{
-        "listen": "test",
-        "script": { "type": "text/javascript", "exec": [
-          "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
-          "const runs = pm.response.json();",
-          "const done = runs.find(r => r.state_type === 'COMPLETED');",
-          "pm.test('At least one completed run', () => pm.expect(done).to.not.be.undefined);",
-          "if (done) pm.environment.set('flow_run_id', done.id);"
-        ]}
-      }],
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\n  \"flows\": { \"id\": { \"any_\": [\"{{flow_id}}\"] } },\n  \"flow_runs\": { \"state\": { \"type\": { \"not_any_\": [\"SCHEDULED\"] } } },\n  \"sort\": \"START_TIME_DESC\",\n  \"limit\": 10\n}" },
-        "url": { "raw": "{{base_url}}/flow_runs/filter", "host": ["{{base_url}}"], "path": ["flow_runs", "filter"] }
-      }
-    },
-    {
-      "name": "06 Count completed flow runs",
-      "event": [{
-        "listen": "test",
-        "script": { "type": "text/javascript", "exec": [
-          "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
-          "pm.test('Count is a number', () => pm.expect(pm.response.json()).to.be.a('number'));"
-        ]}
-      }],
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\n  \"flows\": { \"id\": { \"any_\": [\"{{flow_id}}\"] } },\n  \"flow_runs\": { \"state\": { \"type\": { \"any_\": [\"COMPLETED\"] } } }\n}" },
-        "url": { "raw": "{{base_url}}/flow_runs/count", "host": ["{{base_url}}"], "path": ["flow_runs", "count"] }
-      }
-    },
-    {
-      "name": "07 Flow run details",
-      "event": [{
-        "listen": "test",
-        "script": { "type": "text/javascript", "exec": [
-          "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
-          "pm.test('Run completed', () => pm.expect(pm.response.json().state_type).to.eql('COMPLETED'));"
-        ]}
-      }],
-      "request": {
-        "method": "GET",
-        "url": { "raw": "{{base_url}}/flow_runs/{{flow_run_id}}", "host": ["{{base_url}}"], "path": ["flow_runs", "{{flow_run_id}}"] }
-      }
-    },
-    {
-      "name": "08 Task runs of a flow run",
-      "event": [{
-        "listen": "test",
-        "script": { "type": "text/javascript", "exec": [
-          "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
-          "pm.test('Pipeline has 15 tasks', () => pm.expect(pm.response.json().length).to.eql(15));"
-        ]}
-      }],
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\n  \"flow_runs\": { \"id\": { \"any_\": [\"{{flow_run_id}}\"] } },\n  \"sort\": \"EXPECTED_START_TIME_ASC\",\n  \"limit\": 50\n}" },
-        "url": { "raw": "{{base_url}}/task_runs/filter", "host": ["{{base_url}}"], "path": ["task_runs", "filter"] }
-      }
-    },
-    {
-      "name": "09 Logs of a flow run",
-      "event": [{
-        "listen": "test",
-        "script": { "type": "text/javascript", "exec": [
-          "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
-          "pm.test('Logs returned', () => pm.expect(pm.response.json().length).to.be.above(0));"
-        ]}
-      }],
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\n  \"logs\": { \"flow_run_id\": { \"any_\": [\"{{flow_run_id}}\"] } },\n  \"sort\": \"TIMESTAMP_ASC\",\n  \"limit\": 200\n}" },
-        "url": { "raw": "{{base_url}}/logs/filter", "host": ["{{base_url}}"], "path": ["logs", "filter"] }
-      }
-    },
-    {
-      "name": "10 Latest artifacts",
-      "event": [{
-        "listen": "test",
-        "script": { "type": "text/javascript", "exec": [
-          "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
-          "pm.test('Pipeline artifacts present', () => pm.expect(pm.response.json().length).to.be.at.least(1));"
-        ]}
-      }],
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\n  \"artifacts\": { \"key\": { \"like_\": \"telco-\" } },\n  \"limit\": 10\n}" },
-        "url": { "raw": "{{base_url}}/artifacts/latest/filter", "host": ["{{base_url}}"], "path": ["artifacts", "latest", "filter"] }
-      }
-    },
-    {
-      "name": "11 Trigger a flow run",
-      "event": [{
-        "listen": "test",
-        "script": { "type": "text/javascript", "exec": [
-          "pm.test('Status code is 201 Created', () => pm.response.to.have.status(201));",
-          "pm.test('New run is scheduled', () => pm.expect(pm.response.json().state_type).to.eql('SCHEDULED'));"
-        ]}
-      }],
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\n  \"tags\": [\"triggered-via-postman\"]\n}" },
-        "url": { "raw": "{{base_url}}/deployments/{{deployment_id}}/create_flow_run", "host": ["{{base_url}}"], "path": ["deployments", "{{deployment_id}}", "create_flow_run"] }
-      }
-    },
-    {
-      "name": "12 Unknown flow id (expect 404)",
-      "event": [{
-        "listen": "test",
-        "script": { "type": "text/javascript", "exec": [
-          "pm.test('Status code is 404', () => pm.response.to.have.status(404));"
-        ]}
-      }],
-      "request": {
-        "method": "GET",
-        "url": { "raw": "{{base_url}}/flows/00000000-0000-0000-0000-000000000000", "host": ["{{base_url}}"], "path": ["flows", "00000000-0000-0000-0000-000000000000"] }
-      }
-    },
-    {
-      "name": "13 Invalid request body (expect 422)",
-      "event": [{
-        "listen": "test",
-        "script": { "type": "text/javascript", "exec": [
-          "pm.test('Status code is 422', () => pm.response.to.have.status(422));"
-        ]}
-      }],
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\n  \"limit\": \"ten\"\n}" },
-        "url": { "raw": "{{base_url}}/flow_runs/filter", "host": ["{{base_url}}"], "path": ["flow_runs", "filter"] }
-      }
-    },
-    {
-      "name": "14 Invalid API key (expect 401)",
-      "event": [{
-        "listen": "test",
-        "script": { "type": "text/javascript", "exec": [
-          "pm.test('Status code is 401', () => pm.response.to.have.status(401));"
-        ]}
-      }],
-      "request": {
-        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "pnu_invalid_key_for_testing", "type": "string" }] },
-        "method": "GET",
-        "url": { "raw": "{{base_url}}/flows/name/{{flow_name}}", "host": ["{{base_url}}"], "path": ["flows", "name", "{{flow_name}}"] }
-      }
+      "name": "B - Application REST API (FastAPI)",
+      "auth": {
+        "type": "noauth"
+      },
+      "item": [
+        {
+          "name": "B01 Health check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Status is ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{app_url}}/health",
+              "host": [
+                "{{app_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "B02 Application details",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test('Deployment name', () => pm.expect(b.deployment.name).to.eql(pm.environment.get('deployment_name')));",
+                  "pm.test('Schedule every 2 minutes', () => pm.expect(b.schedules[0].cron).to.eql('*/2 * * * *'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{app_url}}/api/app/info",
+              "host": [
+                "{{app_url}}"
+              ],
+              "path": [
+                "api",
+                "app",
+                "info"
+              ]
+            }
+          }
+        },
+        {
+          "name": "B03 Pipeline status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test('Has executions', () => pm.expect(b.total_executions).to.be.above(0));",
+                  "pm.test('Next run is scheduled', () => pm.expect(b.next_run).to.not.be.null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{app_url}}/api/pipeline/status",
+              "host": [
+                "{{app_url}}"
+              ],
+              "path": [
+                "api",
+                "pipeline",
+                "status"
+              ]
+            }
+          }
+        },
+        {
+          "name": "B04 Pipeline history",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Up to 5 runs', () => pm.expect(pm.response.json().length).to.be.within(1, 5));",
+                  "const done = pm.response.json().find(r => r.state_type === 'COMPLETED');",
+                  "if (done) pm.environment.set('app_run_id', done.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{app_url}}/api/pipeline/history?limit=5",
+              "host": [
+                "{{app_url}}"
+              ],
+              "path": [
+                "api",
+                "pipeline",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "B05 Task runs of a run",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('16 tasks', () => pm.expect(pm.response.json().length).to.eql(16));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{app_url}}/api/pipeline/runs/{{app_run_id}}/tasks",
+              "host": [
+                "{{app_url}}"
+              ],
+              "path": [
+                "api",
+                "pipeline",
+                "runs",
+                "{{app_run_id}}",
+                "tasks"
+              ]
+            }
+          }
+        },
+        {
+          "name": "B06 Dataset summary",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('7043 rows', () => pm.expect(pm.response.json().rows).to.eql(7043));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{app_url}}/api/dataset/summary",
+              "host": [
+                "{{app_url}}"
+              ],
+              "path": [
+                "api",
+                "dataset",
+                "summary"
+              ]
+            }
+          }
+        },
+        {
+          "name": "B07 EDA results",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Charts listed', () => pm.expect(pm.response.json().charts.length).to.be.at.least(12));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{app_url}}/api/eda",
+              "host": [
+                "{{app_url}}"
+              ],
+              "path": [
+                "api",
+                "eda"
+              ]
+            }
+          }
+        },
+        {
+          "name": "B08 Model metrics",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Selected model present', () => pm.expect(pm.response.json().selected_model).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{app_url}}/api/model/metrics",
+              "host": [
+                "{{app_url}}"
+              ],
+              "path": [
+                "api",
+                "model",
+                "metrics"
+              ]
+            }
+          }
+        },
+        {
+          "name": "B09 Predict churn (valid input)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test('Probability between 0 and 1', () => pm.expect(b.churn_probability).to.be.within(0, 1));",
+                  "pm.test('Risk level returned', () => pm.expect(['Low','Medium','High']).to.include(b.risk_level));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{app_url}}/api/predict",
+              "host": [
+                "{{app_url}}"
+              ],
+              "path": [
+                "api",
+                "predict"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gender\": \"Female\",\n  \"SeniorCitizen\": 0,\n  \"Partner\": \"Yes\",\n  \"Dependents\": \"No\",\n  \"tenure\": 2,\n  \"PhoneService\": \"Yes\",\n  \"MultipleLines\": \"No\",\n  \"InternetService\": \"Fiber optic\",\n  \"OnlineSecurity\": \"No\",\n  \"OnlineBackup\": \"No\",\n  \"DeviceProtection\": \"No\",\n  \"TechSupport\": \"No\",\n  \"StreamingTV\": \"Yes\",\n  \"StreamingMovies\": \"Yes\",\n  \"Contract\": \"Month-to-month\",\n  \"PaperlessBilling\": \"Yes\",\n  \"PaymentMethod\": \"Electronic check\",\n  \"MonthlyCharges\": 95.7,\n  \"TotalCharges\": 189.4\n}"
+            }
+          }
+        },
+        {
+          "name": "B10 Predict churn (invalid input, expect 422)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 422', () => pm.response.to.have.status(422));",
+                  "pm.test('tenure and Contract rejected', () => { const locs = pm.response.json().detail.map(d => d.loc[1]); pm.expect(locs).to.include.members(['tenure','Contract']); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{app_url}}/api/predict",
+              "host": [
+                "{{app_url}}"
+              ],
+              "path": [
+                "api",
+                "predict"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gender\": \"Female\",\n  \"SeniorCitizen\": 0,\n  \"Partner\": \"Yes\",\n  \"Dependents\": \"No\",\n  \"tenure\": -3,\n  \"PhoneService\": \"Yes\",\n  \"MultipleLines\": \"No\",\n  \"InternetService\": \"Fiber optic\",\n  \"OnlineSecurity\": \"No\",\n  \"OnlineBackup\": \"No\",\n  \"DeviceProtection\": \"No\",\n  \"TechSupport\": \"No\",\n  \"StreamingTV\": \"Yes\",\n  \"StreamingMovies\": \"Yes\",\n  \"Contract\": \"Weekly\",\n  \"PaperlessBilling\": \"Yes\",\n  \"PaymentMethod\": \"Electronic check\",\n  \"MonthlyCharges\": 95.7,\n  \"TotalCharges\": 189.4\n}"
+            }
+          }
+        },
+        {
+          "name": "B11 Run pipeline now (expect 202)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 202 Accepted', () => pm.response.to.have.status(202));",
+                  "pm.test('Run created', () => pm.expect(pm.response.json().flow_run_id).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{app_url}}/api/pipeline/run",
+              "host": [
+                "{{app_url}}"
+              ],
+              "path": [
+                "api",
+                "pipeline",
+                "run"
+              ]
+            }
+          }
+        },
+        {
+          "name": "B12 Unknown run id (expect 404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{app_url}}/api/pipeline/runs/00000000-0000-0000-0000-000000000000/tasks",
+              "host": [
+                "{{app_url}}"
+              ],
+              "path": [
+                "api",
+                "pipeline",
+                "runs",
+                "00000000-0000-0000-0000-000000000000",
+                "tasks"
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

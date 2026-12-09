@@ -1,17 +1,17 @@
 {
   "request": {
     "method": "GET",
-    "endpoint": "/deployments/ffe809d2-8305-40fc-90da-409d7c34d835/schedules",
+    "endpoint": "/deployments/6451577a-8f17-42b3-bb0b-e20155920eac/schedules",
     "body": null
   },
   "status_code": 200,
-  "elapsed_ms": 36,
+  "elapsed_ms": 12,
   "response": [
     {
-      "id": "7259da6e-522d-4fc8-8258-e1d7c645cd82",
-      "created": "2026-11-27T10:01:08.161352Z",
-      "updated": "2026-11-27T10:01:08.161387Z",
-      "deployment_id": "ffe809d2-8305-40fc-90da-409d7c34d835",
+      "id": "a827914d-3292-4924-988f-7567084fbfb4",
+      "created": "2026-12-09T03:30:52.814310Z",
+      "updated": "2026-12-09T03:30:52.814320Z",
+      "deployment_id": "6451577a-8f17-42b3-bb0b-e20155920eac",
       "schedule": {
         "cron": "*/2 * * * *",
         "timezone": null,

@@ -7,3 +7,6 @@ seaborn>=0.13
 requests>=2.31
 tabulate>=0.9
 prefect>=3.0
+fastapi>=0.110
+uvicorn>=0.29
+joblib>=1.3

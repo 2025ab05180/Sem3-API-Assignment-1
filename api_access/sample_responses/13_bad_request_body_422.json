@@ -7,7 +7,7 @@
     }
   },
   "status_code": 422,
-  "elapsed_ms": 10,
+  "elapsed_ms": 2,
   "response": {
     "exception_message": "Invalid request received.",
     "exception_detail": [

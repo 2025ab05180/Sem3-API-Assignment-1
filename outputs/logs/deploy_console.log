@@ -1,0 +1,1260 @@
+Your flow 'telco-churn-data-pipeline' is being served and polling for scheduled runs!
+
+To trigger a run for this flow, use the following command:
+
+        $ prefect deployment run 'telco-churn-data-pipeline/telco-churn-every-2-min'
+
+You can also run your flow via the Prefect UI: http://127.0.0.1:4200/deployments/deployment/6451577a-8f17-42b3-bb0b-e20155920eac
+
+09:01:26.569 | INFO    | Flow run 'omniscient-ape' - Beginning flow run 'omniscient-ape' for flow 'telco-churn-data-pipeline'
+09:01:26.576 | INFO    | Flow run 'omniscient-ape' - View at http://127.0.0.1:4200/runs/flow-run/3139191a-2143-4ded-82aa-456bf23da5f0
+09:01:26.578 | INFO    | Flow run 'omniscient-ape' - Pipeline started
+09:01:27.780 | INFO    | Task run 'ingest-data-91e' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:01:27.784 | INFO    | Task run 'ingest-data-91e' - Finished in state Completed()
+09:01:27.821 | INFO    | Task run 'validate-data-c93' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:01:27.825 | INFO    | Task run 'validate-data-c93' - Finished in state Completed()
+09:01:27.903 | INFO    | Task run 'clean-raw-data-511' - TotalCharges converted to numeric, dtype now float64
+09:01:27.908 | INFO    | Task run 'clean-raw-data-511' - Finished in state Completed()
+09:01:27.943 | INFO    | Task run 'summary-statistics-f7b' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:01:27.994 | INFO    | Task run 'summary-statistics-f7b' - Finished in state Completed()
+09:01:28.006 | WARNING | Task run 'check-missing-values-c28' - Found 11 missing values: {'TotalCharges': 11}
+09:01:28.030 | INFO    | Task run 'check-missing-values-c28' - Finished in state Completed()
+09:01:28.036 | INFO    | Task run 'impute-numeric-8ed' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:01:28.040 | INFO    | Task run 'impute-numeric-8ed' - Missing values remaining after imputation: 0
+09:01:28.042 | INFO    | Task run 'impute-numeric-8ed' - Finished in state Completed()
+09:01:28.055 | INFO    | Task run 'data-types-754' - Data types: str=17, int64=2, float64=2
+09:01:28.058 | INFO    | Task run 'data-types-754' - Finished in state Completed()
+09:01:28.150 | INFO    | Task run 'normalize-numeric-0ed' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:01:28.153 | INFO    | Task run 'normalize-numeric-0ed' - Finished in state Completed()
+09:01:28.164 | INFO    | Task run 'correlation-analysis-43b' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:01:28.166 | INFO    | Task run 'correlation-analysis-43b' - Finished in state Completed()
+09:01:28.312 | INFO    | Task run 'categorical-association-579' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:01:28.315 | INFO    | Task run 'categorical-association-579' - Finished in state Completed()
+09:01:28.326 | INFO    | Task run 'binning-e59' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:01:28.330 | INFO    | Task run 'binning-e59' - Finished in state Completed()
+09:01:28.394 | INFO    | Task run 'encoding-ec7' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:01:28.398 | INFO    | Task run 'encoding-ec7' - Finished in state Completed()
+09:01:29.838 | INFO    | Task run 'feature-importance-bab' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:01:29.839 | INFO    | Task run 'feature-importance-bab' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:01:29.854 | INFO    | Task run 'feature-importance-bab' - Finished in state Completed()
+09:01:33.271 | INFO    | Task run 'visualisations-001' - Saved 12 charts to outputs/figures
+09:01:33.274 | INFO    | Task run 'visualisations-001' - Finished in state Completed()
+09:01:36.854 | INFO    | Task run 'train-models-3ef' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:01:36.855 | INFO    | Task run 'train-models-3ef' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:01:37.247 | INFO    | Task run 'train-models-3ef' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:01:37.276 | INFO    | Task run 'train-models-3ef' - Finished in state Completed()
+09:01:37.306 | INFO    | Task run 'publish-run-summary-499' - Run finished in 10.7 s
+09:01:37.308 | INFO    | Task run 'publish-run-summary-499' - Finished in state Completed()
+09:01:37.465 | INFO    | Flow run 'omniscient-ape' - Finished in state Completed()
+09:02:07.339 | INFO    | Flow run 'succinct-ladybug' - Beginning flow run 'succinct-ladybug' for flow 'telco-churn-data-pipeline'
+09:02:07.348 | INFO    | Flow run 'succinct-ladybug' - View at http://127.0.0.1:4200/runs/flow-run/01a258da-a3f7-7240-ad0a-7927a23aed87
+09:02:07.349 | INFO    | Flow run 'succinct-ladybug' - Pipeline started
+09:02:08.834 | INFO    | Task run 'ingest-data-147' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:02:08.838 | INFO    | Task run 'ingest-data-147' - Finished in state Completed()
+09:02:08.870 | INFO    | Task run 'validate-data-d83' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:02:08.874 | INFO    | Task run 'validate-data-d83' - Finished in state Completed()
+09:02:08.957 | INFO    | Task run 'clean-raw-data-458' - TotalCharges converted to numeric, dtype now float64
+09:02:08.962 | INFO    | Task run 'clean-raw-data-458' - Finished in state Completed()
+09:02:09.005 | INFO    | Task run 'summary-statistics-35f' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:02:09.065 | INFO    | Task run 'summary-statistics-35f' - Finished in state Completed()
+09:02:09.082 | WARNING | Task run 'check-missing-values-c5b' - Found 11 missing values: {'TotalCharges': 11}
+09:02:09.135 | INFO    | Task run 'check-missing-values-c5b' - Finished in state Completed()
+09:02:09.144 | INFO    | Task run 'impute-numeric-433' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:02:09.151 | INFO    | Task run 'impute-numeric-433' - Missing values remaining after imputation: 0
+09:02:09.155 | INFO    | Task run 'impute-numeric-433' - Finished in state Completed()
+09:02:09.173 | INFO    | Task run 'data-types-978' - Data types: str=17, int64=2, float64=2
+09:02:09.178 | INFO    | Task run 'data-types-978' - Finished in state Completed()
+09:02:09.354 | INFO    | Task run 'normalize-numeric-ddf' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:02:09.359 | INFO    | Task run 'normalize-numeric-ddf' - Finished in state Completed()
+09:02:09.379 | INFO    | Task run 'correlation-analysis-002' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:02:09.384 | INFO    | Task run 'correlation-analysis-002' - Finished in state Completed()
+09:02:09.617 | INFO    | Task run 'categorical-association-088' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:02:09.622 | INFO    | Task run 'categorical-association-088' - Finished in state Completed()
+09:02:09.642 | INFO    | Task run 'binning-c78' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:02:09.649 | INFO    | Task run 'binning-c78' - Finished in state Completed()
+09:02:09.786 | INFO    | Task run 'encoding-2a9' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:02:09.790 | INFO    | Task run 'encoding-2a9' - Finished in state Completed()
+09:02:11.562 | INFO    | Task run 'feature-importance-a96' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:02:11.564 | INFO    | Task run 'feature-importance-a96' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:02:11.590 | INFO    | Task run 'feature-importance-a96' - Finished in state Completed()
+09:02:15.261 | INFO    | Task run 'visualisations-766' - Saved 12 charts to outputs/figures
+09:02:15.265 | INFO    | Task run 'visualisations-766' - Finished in state Completed()
+09:02:19.109 | INFO    | Task run 'train-models-ad2' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:02:19.110 | INFO    | Task run 'train-models-ad2' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:02:19.550 | INFO    | Task run 'train-models-ad2' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:02:19.581 | INFO    | Task run 'train-models-ad2' - Finished in state Completed()
+09:02:19.621 | INFO    | Task run 'publish-run-summary-46a' - Run finished in 12.24 s
+09:02:19.625 | INFO    | Task run 'publish-run-summary-46a' - Finished in state Completed()
+09:02:19.849 | INFO    | Flow run 'succinct-ladybug' - Finished in state Completed()
+09:02:37.942 | INFO    | prefect.runner - 1 scheduled runs skipped (at capacity)
+09:02:44.790 | INFO    | Flow run 'rare-robin' - Beginning flow run 'rare-robin' for flow 'telco-churn-data-pipeline'
+09:02:44.798 | INFO    | Flow run 'rare-robin' - View at http://127.0.0.1:4200/runs/flow-run/a5d0adb5-afc8-4b4b-a867-7787e859290d
+09:02:44.800 | INFO    | Flow run 'rare-robin' - Pipeline started
+09:02:46.411 | INFO    | Task run 'ingest-data-1bd' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:02:46.414 | INFO    | Task run 'ingest-data-1bd' - Finished in state Completed()
+09:02:46.438 | INFO    | Task run 'validate-data-fd9' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:02:46.440 | INFO    | Task run 'validate-data-fd9' - Finished in state Completed()
+09:02:46.512 | INFO    | Task run 'clean-raw-data-dc7' - TotalCharges converted to numeric, dtype now float64
+09:02:46.516 | INFO    | Task run 'clean-raw-data-dc7' - Finished in state Completed()
+09:02:46.550 | INFO    | Task run 'summary-statistics-db4' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:02:46.566 | INFO    | Task run 'summary-statistics-db4' - Finished in state Completed()
+09:02:46.577 | WARNING | Task run 'check-missing-values-de2' - Found 11 missing values: {'TotalCharges': 11}
+09:02:46.603 | INFO    | Task run 'check-missing-values-de2' - Finished in state Completed()
+09:02:46.609 | INFO    | Task run 'impute-numeric-059' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:02:46.613 | INFO    | Task run 'impute-numeric-059' - Missing values remaining after imputation: 0
+09:02:46.617 | INFO    | Task run 'impute-numeric-059' - Finished in state Completed()
+09:02:46.629 | INFO    | Task run 'data-types-63e' - Data types: str=17, int64=2, float64=2
+09:02:46.632 | INFO    | Task run 'data-types-63e' - Finished in state Completed()
+09:02:46.760 | INFO    | Task run 'normalize-numeric-acf' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:02:46.765 | INFO    | Task run 'normalize-numeric-acf' - Finished in state Completed()
+09:02:46.782 | INFO    | Task run 'correlation-analysis-df4' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:02:46.786 | INFO    | Task run 'correlation-analysis-df4' - Finished in state Completed()
+09:02:47.024 | INFO    | Task run 'categorical-association-e44' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:02:47.028 | INFO    | Task run 'categorical-association-e44' - Finished in state Completed()
+09:02:47.045 | INFO    | Task run 'binning-baa' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:02:47.051 | INFO    | Task run 'binning-baa' - Finished in state Completed()
+09:02:47.135 | INFO    | Task run 'encoding-8f3' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:02:47.142 | INFO    | Task run 'encoding-8f3' - Finished in state Completed()
+09:02:49.151 | INFO    | Task run 'feature-importance-72c' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:02:49.152 | INFO    | Task run 'feature-importance-72c' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:02:49.169 | INFO    | Task run 'feature-importance-72c' - Finished in state Completed()
+C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\seaborn\categorical.py:700: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  artists = ax.bxp(**boxplot_kws)
+C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\seaborn\categorical.py:700: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  artists = ax.bxp(**boxplot_kws)
+C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\seaborn\categorical.py:700: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  artists = ax.bxp(**boxplot_kws)
+09:02:50.209 | INFO    | prefect.runner - 1 scheduled runs skipped (at capacity)
+C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\seaborn\categorical.py:700: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  artists = ax.bxp(**boxplot_kws)
+C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\seaborn\categorical.py:700: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  artists = ax.bxp(**boxplot_kws)
+09:02:52.823 | INFO    | Task run 'visualisations-fdd' - Saved 12 charts to outputs/figures
+09:02:52.827 | INFO    | Task run 'visualisations-fdd' - Finished in state Completed()
+09:02:56.116 | INFO    | Task run 'train-models-a03' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:02:56.117 | INFO    | Task run 'train-models-a03' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:02:56.529 | INFO    | Task run 'train-models-a03' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:02:56.559 | INFO    | Task run 'train-models-a03' - Finished in state Completed()
+09:02:56.593 | INFO    | Task run 'publish-run-summary-fe2' - Run finished in 11.76 s
+09:02:56.596 | INFO    | Task run 'publish-run-summary-fe2' - Finished in state Completed()
+09:02:56.685 | INFO    | Flow run 'rare-robin' - Finished in state Completed()
+09:02:57.825 | INFO    | prefect.runner - 2 scheduled runs skipped (at capacity)
+09:03:04.522 | INFO    | Flow run 'gregarious-sunfish' - Beginning flow run 'gregarious-sunfish' for flow 'telco-churn-data-pipeline'
+09:03:04.529 | INFO    | Flow run 'gregarious-sunfish' - View at http://127.0.0.1:4200/runs/flow-run/5d8721a7-14da-4a82-9479-13d2ba4b5f54
+09:03:04.531 | INFO    | Flow run 'gregarious-sunfish' - Pipeline started
+09:03:05.819 | INFO    | Task run 'ingest-data-ac2' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:03:05.823 | INFO    | Task run 'ingest-data-ac2' - Finished in state Completed()
+09:03:05.859 | INFO    | Task run 'validate-data-425' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:03:05.864 | INFO    | Task run 'validate-data-425' - Finished in state Completed()
+09:03:05.947 | INFO    | Task run 'clean-raw-data-b82' - TotalCharges converted to numeric, dtype now float64
+09:03:05.952 | INFO    | Task run 'clean-raw-data-b82' - Finished in state Completed()
+09:03:05.985 | INFO    | Task run 'summary-statistics-09f' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:03:06.023 | INFO    | Task run 'summary-statistics-09f' - Finished in state Completed()
+09:03:06.037 | WARNING | Task run 'check-missing-values-8f0' - Found 11 missing values: {'TotalCharges': 11}
+09:03:06.054 | INFO    | Task run 'check-missing-values-8f0' - Finished in state Completed()
+09:03:06.061 | INFO    | Task run 'impute-numeric-c59' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:03:06.066 | INFO    | Task run 'impute-numeric-c59' - Missing values remaining after imputation: 0
+09:03:06.069 | INFO    | Task run 'impute-numeric-c59' - Finished in state Completed()
+09:03:06.084 | INFO    | Task run 'data-types-0e5' - Data types: str=17, int64=2, float64=2
+09:03:06.087 | INFO    | Task run 'data-types-0e5' - Finished in state Completed()
+09:03:06.188 | INFO    | Task run 'normalize-numeric-8e9' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:03:06.192 | INFO    | Task run 'normalize-numeric-8e9' - Finished in state Completed()
+09:03:06.207 | INFO    | Task run 'correlation-analysis-4ef' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:03:06.210 | INFO    | Task run 'correlation-analysis-4ef' - Finished in state Completed()
+09:03:06.375 | INFO    | Task run 'categorical-association-dbf' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:03:06.378 | INFO    | Task run 'categorical-association-dbf' - Finished in state Completed()
+09:03:06.391 | INFO    | Task run 'binning-ca2' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:03:06.394 | INFO    | Task run 'binning-ca2' - Finished in state Completed()
+09:03:06.469 | INFO    | Task run 'encoding-6f7' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:03:06.472 | INFO    | Task run 'encoding-6f7' - Finished in state Completed()
+09:03:07.877 | INFO    | prefect.runner - 2 scheduled runs skipped (at capacity)
+09:03:08.056 | INFO    | Task run 'feature-importance-ffd' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:03:08.057 | INFO    | Task run 'feature-importance-ffd' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:03:08.073 | INFO    | Task run 'feature-importance-ffd' - Finished in state Completed()
+09:03:11.658 | INFO    | Task run 'visualisations-eac' - Saved 12 charts to outputs/figures
+09:03:11.662 | INFO    | Task run 'visualisations-eac' - Finished in state Completed()
+09:03:15.512 | INFO    | Task run 'train-models-f1e' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:03:15.513 | INFO    | Task run 'train-models-f1e' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:03:15.981 | INFO    | Task run 'train-models-f1e' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:03:16.016 | INFO    | Task run 'train-models-f1e' - Finished in state Completed()
+09:03:16.061 | INFO    | Task run 'publish-run-summary-9c8' - Run finished in 11.49 s
+09:03:16.064 | INFO    | Task run 'publish-run-summary-9c8' - Finished in state Completed()
+09:03:16.201 | INFO    | Flow run 'gregarious-sunfish' - Finished in state Completed()
+09:03:18.724 | INFO    | prefect.runner - 1 scheduled runs skipped (at capacity)
+09:03:25.688 | INFO    | Flow run 'honored-locust' - Beginning flow run 'honored-locust' for flow 'telco-churn-data-pipeline'
+09:03:25.696 | INFO    | Flow run 'honored-locust' - View at http://127.0.0.1:4200/runs/flow-run/f2235cf3-d0b7-4b93-ad1c-2e41d6e3f368
+09:03:25.699 | INFO    | Flow run 'honored-locust' - Pipeline started
+09:03:26.951 | INFO    | Task run 'ingest-data-46a' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:03:26.955 | INFO    | Task run 'ingest-data-46a' - Finished in state Completed()
+09:03:26.986 | INFO    | Task run 'validate-data-c30' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:03:26.988 | INFO    | Task run 'validate-data-c30' - Finished in state Completed()
+09:03:27.062 | INFO    | Task run 'clean-raw-data-616' - TotalCharges converted to numeric, dtype now float64
+09:03:27.067 | INFO    | Task run 'clean-raw-data-616' - Finished in state Completed()
+09:03:27.105 | INFO    | Task run 'summary-statistics-26b' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:03:27.124 | INFO    | Task run 'summary-statistics-26b' - Finished in state Completed()
+09:03:27.138 | WARNING | Task run 'check-missing-values-c58' - Found 11 missing values: {'TotalCharges': 11}
+09:03:27.152 | INFO    | Task run 'check-missing-values-c58' - Finished in state Completed()
+09:03:27.159 | INFO    | Task run 'impute-numeric-cd1' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:03:27.163 | INFO    | Task run 'impute-numeric-cd1' - Missing values remaining after imputation: 0
+09:03:27.166 | INFO    | Task run 'impute-numeric-cd1' - Finished in state Completed()
+09:03:27.179 | INFO    | Task run 'data-types-0a0' - Data types: str=17, int64=2, float64=2
+09:03:27.181 | INFO    | Task run 'data-types-0a0' - Finished in state Completed()
+09:03:27.273 | INFO    | Task run 'normalize-numeric-aae' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:03:27.276 | INFO    | Task run 'normalize-numeric-aae' - Finished in state Completed()
+09:03:27.289 | INFO    | Task run 'correlation-analysis-b14' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:03:27.291 | INFO    | Task run 'correlation-analysis-b14' - Finished in state Completed()
+09:03:27.429 | INFO    | Task run 'categorical-association-695' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:03:27.431 | INFO    | Task run 'categorical-association-695' - Finished in state Completed()
+09:03:27.443 | INFO    | Task run 'binning-d7c' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:03:27.445 | INFO    | Task run 'binning-d7c' - Finished in state Completed()
+09:03:27.513 | INFO    | Task run 'encoding-02c' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:03:27.517 | INFO    | Task run 'encoding-02c' - Finished in state Completed()
+09:03:27.948 | INFO    | prefect.runner - 1 scheduled runs skipped (at capacity)
+09:03:29.108 | INFO    | Task run 'feature-importance-e66' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:03:29.110 | INFO    | Task run 'feature-importance-e66' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:03:29.133 | INFO    | Task run 'feature-importance-e66' - Finished in state Completed()
+09:03:32.397 | INFO    | Task run 'visualisations-4f8' - Saved 12 charts to outputs/figures
+09:03:32.401 | INFO    | Task run 'visualisations-4f8' - Finished in state Completed()
+09:03:35.564 | INFO    | Task run 'train-models-6a8' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:03:35.566 | INFO    | Task run 'train-models-6a8' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:03:35.937 | INFO    | prefect.runner - 1 scheduled runs skipped (at capacity)
+09:03:36.194 | INFO    | Task run 'train-models-6a8' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:03:36.235 | INFO    | Task run 'train-models-6a8' - Finished in state Completed()
+09:03:36.290 | INFO    | Task run 'publish-run-summary-9bc' - Run finished in 10.54 s
+09:03:36.294 | INFO    | Task run 'publish-run-summary-9bc' - Finished in state Completed()
+09:03:36.402 | INFO    | Flow run 'honored-locust' - Finished in state Completed()
+09:03:50.979 | INFO    | Flow run 'onyx-leech' - Beginning flow run 'onyx-leech' for flow 'telco-churn-data-pipeline'
+09:03:50.986 | INFO    | Flow run 'onyx-leech' - View at http://127.0.0.1:4200/runs/flow-run/9ae254c2-0a64-4232-a43e-78b8d00e0b05
+09:03:50.988 | INFO    | Flow run 'onyx-leech' - Pipeline started
+09:03:52.287 | INFO    | Task run 'ingest-data-6db' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:03:52.292 | INFO    | Task run 'ingest-data-6db' - Finished in state Completed()
+09:03:52.327 | INFO    | Task run 'validate-data-188' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:03:52.330 | INFO    | Task run 'validate-data-188' - Finished in state Completed()
+09:03:52.396 | INFO    | Task run 'clean-raw-data-fc8' - TotalCharges converted to numeric, dtype now float64
+09:03:52.399 | INFO    | Task run 'clean-raw-data-fc8' - Finished in state Completed()
+09:03:52.429 | INFO    | Task run 'summary-statistics-3ba' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:03:52.469 | INFO    | Task run 'summary-statistics-3ba' - Finished in state Completed()
+09:03:52.489 | WARNING | Task run 'check-missing-values-49c' - Found 11 missing values: {'TotalCharges': 11}
+09:03:52.529 | INFO    | Task run 'check-missing-values-49c' - Finished in state Completed()
+09:03:52.539 | INFO    | Task run 'impute-numeric-3d4' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:03:52.544 | INFO    | Task run 'impute-numeric-3d4' - Missing values remaining after imputation: 0
+09:03:52.547 | INFO    | Task run 'impute-numeric-3d4' - Finished in state Completed()
+09:03:52.561 | INFO    | Task run 'data-types-3c9' - Data types: str=17, int64=2, float64=2
+09:03:52.565 | INFO    | Task run 'data-types-3c9' - Finished in state Completed()
+09:03:52.658 | INFO    | Task run 'normalize-numeric-f81' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:03:52.661 | INFO    | Task run 'normalize-numeric-f81' - Finished in state Completed()
+09:03:52.674 | INFO    | Task run 'correlation-analysis-210' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:03:52.677 | INFO    | Task run 'correlation-analysis-210' - Finished in state Completed()
+09:03:52.817 | INFO    | Task run 'categorical-association-4df' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:03:52.821 | INFO    | Task run 'categorical-association-4df' - Finished in state Completed()
+09:03:52.835 | INFO    | Task run 'binning-376' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:03:52.838 | INFO    | Task run 'binning-376' - Finished in state Completed()
+09:03:52.916 | INFO    | Task run 'encoding-560' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:03:52.920 | INFO    | Task run 'encoding-560' - Finished in state Completed()
+09:03:54.451 | INFO    | Task run 'feature-importance-53d' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:03:54.452 | INFO    | Task run 'feature-importance-53d' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:03:54.465 | INFO    | Task run 'feature-importance-53d' - Finished in state Completed()
+09:03:56.462 | INFO    | prefect.runner - 1 scheduled runs skipped (at capacity)
+09:03:58.299 | INFO    | Task run 'visualisations-50d' - Saved 12 charts to outputs/figures
+09:03:58.303 | INFO    | Task run 'visualisations-50d' - Finished in state Completed()
+09:04:01.260 | INFO    | Task run 'train-models-8a2' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:04:01.261 | INFO    | Task run 'train-models-8a2' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:04:01.646 | INFO    | Task run 'train-models-8a2' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:04:01.681 | INFO    | Task run 'train-models-8a2' - Finished in state Completed()
+09:04:01.731 | INFO    | Task run 'publish-run-summary-650' - Run finished in 10.7 s
+09:04:01.734 | INFO    | Task run 'publish-run-summary-650' - Finished in state Completed()
+09:04:01.838 | INFO    | Flow run 'onyx-leech' - Finished in state Completed()
+09:04:11.897 | INFO    | Flow run 'succinct-hare' - Beginning flow run 'succinct-hare' for flow 'telco-churn-data-pipeline'
+09:04:11.907 | INFO    | Flow run 'succinct-hare' - View at http://127.0.0.1:4200/runs/flow-run/01a258da-a3f8-7dd4-82e6-3c5aac0fcd59
+09:04:11.909 | INFO    | Flow run 'succinct-hare' - Pipeline started
+09:04:13.180 | INFO    | Task run 'ingest-data-33c' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:04:13.184 | INFO    | Task run 'ingest-data-33c' - Finished in state Completed()
+09:04:13.208 | INFO    | Task run 'validate-data-64a' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:04:13.211 | INFO    | Task run 'validate-data-64a' - Finished in state Completed()
+09:04:13.275 | INFO    | Task run 'clean-raw-data-407' - TotalCharges converted to numeric, dtype now float64
+09:04:13.278 | INFO    | Task run 'clean-raw-data-407' - Finished in state Completed()
+09:04:13.317 | INFO    | Task run 'summary-statistics-9e2' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:04:13.341 | INFO    | Task run 'summary-statistics-9e2' - Finished in state Completed()
+09:04:13.355 | WARNING | Task run 'check-missing-values-f46' - Found 11 missing values: {'TotalCharges': 11}
+09:04:13.376 | INFO    | Task run 'check-missing-values-f46' - Finished in state Completed()
+09:04:13.382 | INFO    | Task run 'impute-numeric-1b5' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:04:13.387 | INFO    | Task run 'impute-numeric-1b5' - Missing values remaining after imputation: 0
+09:04:13.390 | INFO    | Task run 'impute-numeric-1b5' - Finished in state Completed()
+09:04:13.401 | INFO    | Task run 'data-types-49b' - Data types: str=17, int64=2, float64=2
+09:04:13.404 | INFO    | Task run 'data-types-49b' - Finished in state Completed()
+09:04:13.496 | INFO    | Task run 'normalize-numeric-dc7' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:04:13.499 | INFO    | Task run 'normalize-numeric-dc7' - Finished in state Completed()
+09:04:13.511 | INFO    | Task run 'correlation-analysis-e50' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:04:13.513 | INFO    | Task run 'correlation-analysis-e50' - Finished in state Completed()
+09:04:13.644 | INFO    | Task run 'categorical-association-d4b' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:04:13.649 | INFO    | Task run 'categorical-association-d4b' - Finished in state Completed()
+09:04:13.666 | INFO    | Task run 'binning-f8c' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:04:13.668 | INFO    | Task run 'binning-f8c' - Finished in state Completed()
+09:04:13.747 | INFO    | Task run 'encoding-791' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:04:13.751 | INFO    | Task run 'encoding-791' - Finished in state Completed()
+09:04:15.262 | INFO    | Task run 'feature-importance-793' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:04:15.263 | INFO    | Task run 'feature-importance-793' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:04:15.278 | INFO    | Task run 'feature-importance-793' - Finished in state Completed()
+09:04:18.831 | INFO    | Task run 'visualisations-8b9' - Saved 12 charts to outputs/figures
+09:04:18.835 | INFO    | Task run 'visualisations-8b9' - Finished in state Completed()
+09:04:22.372 | INFO    | Task run 'train-models-0f5' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:04:22.373 | INFO    | Task run 'train-models-0f5' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:04:22.814 | INFO    | Task run 'train-models-0f5' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:04:22.849 | INFO    | Task run 'train-models-0f5' - Finished in state Completed()
+09:04:22.882 | INFO    | Task run 'publish-run-summary-e43' - Run finished in 10.95 s
+09:04:22.885 | INFO    | Task run 'publish-run-summary-e43' - Finished in state Completed()
+09:04:22.970 | INFO    | Flow run 'succinct-hare' - Finished in state Completed()
+09:06:00.332 | INFO    | Flow run 'bold-seahorse' - Beginning flow run 'bold-seahorse' for flow 'telco-churn-data-pipeline'
+09:06:00.339 | INFO    | Flow run 'bold-seahorse' - View at http://127.0.0.1:4200/runs/flow-run/01a258da-a3f8-773c-9ba8-bfada2d6f4dc
+09:06:00.341 | INFO    | Flow run 'bold-seahorse' - Pipeline started
+09:06:01.847 | INFO    | Task run 'ingest-data-a6c' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:06:01.850 | INFO    | Task run 'ingest-data-a6c' - Finished in state Completed()
+09:06:01.874 | INFO    | Task run 'validate-data-4d4' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:06:01.877 | INFO    | Task run 'validate-data-4d4' - Finished in state Completed()
+09:06:01.947 | INFO    | Task run 'clean-raw-data-896' - TotalCharges converted to numeric, dtype now float64
+09:06:01.950 | INFO    | Task run 'clean-raw-data-896' - Finished in state Completed()
+09:06:01.979 | INFO    | Task run 'summary-statistics-448' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:06:02.000 | INFO    | Task run 'summary-statistics-448' - Finished in state Completed()
+09:06:02.013 | WARNING | Task run 'check-missing-values-e25' - Found 11 missing values: {'TotalCharges': 11}
+09:06:02.047 | INFO    | Task run 'check-missing-values-e25' - Finished in state Completed()
+09:06:02.053 | INFO    | Task run 'impute-numeric-e61' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:06:02.058 | INFO    | Task run 'impute-numeric-e61' - Missing values remaining after imputation: 0
+09:06:02.062 | INFO    | Task run 'impute-numeric-e61' - Finished in state Completed()
+09:06:02.075 | INFO    | Task run 'data-types-d85' - Data types: str=17, int64=2, float64=2
+09:06:02.078 | INFO    | Task run 'data-types-d85' - Finished in state Completed()
+09:06:02.202 | INFO    | Task run 'normalize-numeric-c26' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:06:02.206 | INFO    | Task run 'normalize-numeric-c26' - Finished in state Completed()
+09:06:02.219 | INFO    | Task run 'correlation-analysis-1e0' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:06:02.222 | INFO    | Task run 'correlation-analysis-1e0' - Finished in state Completed()
+09:06:02.394 | INFO    | Task run 'categorical-association-830' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:06:02.397 | INFO    | Task run 'categorical-association-830' - Finished in state Completed()
+09:06:02.413 | INFO    | Task run 'binning-876' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:06:02.416 | INFO    | Task run 'binning-876' - Finished in state Completed()
+09:06:02.490 | INFO    | Task run 'encoding-8a0' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:06:02.494 | INFO    | Task run 'encoding-8a0' - Finished in state Completed()
+09:06:03.933 | INFO    | Task run 'feature-importance-681' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:06:03.934 | INFO    | Task run 'feature-importance-681' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:06:03.949 | INFO    | Task run 'feature-importance-681' - Finished in state Completed()
+09:06:06.929 | INFO    | Task run 'visualisations-dd1' - Saved 12 charts to outputs/figures
+09:06:06.932 | INFO    | Task run 'visualisations-dd1' - Finished in state Completed()
+09:06:10.132 | INFO    | Task run 'train-models-2a2' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:06:10.133 | INFO    | Task run 'train-models-2a2' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:06:10.503 | INFO    | Task run 'train-models-2a2' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:06:10.532 | INFO    | Task run 'train-models-2a2' - Finished in state Completed()
+09:06:10.562 | INFO    | Task run 'publish-run-summary-d53' - Run finished in 10.19 s
+09:06:10.564 | INFO    | Task run 'publish-run-summary-d53' - Finished in state Completed()
+09:06:10.707 | INFO    | Flow run 'bold-seahorse' - Finished in state Completed()
+09:08:02.244 | INFO    | Flow run 'cerise-hippo' - Beginning flow run 'cerise-hippo' for flow 'telco-churn-data-pipeline'
+09:08:02.253 | INFO    | Flow run 'cerise-hippo' - View at http://127.0.0.1:4200/runs/flow-run/01a258da-a3f8-7c62-bf56-d5e1ad46c419
+09:08:02.255 | INFO    | Flow run 'cerise-hippo' - Pipeline started
+09:08:03.683 | INFO    | Task run 'ingest-data-6f5' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:08:03.689 | INFO    | Task run 'ingest-data-6f5' - Finished in state Completed()
+09:08:03.725 | INFO    | Task run 'validate-data-09e' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:08:03.728 | INFO    | Task run 'validate-data-09e' - Finished in state Completed()
+09:08:03.801 | INFO    | Task run 'clean-raw-data-217' - TotalCharges converted to numeric, dtype now float64
+09:08:03.805 | INFO    | Task run 'clean-raw-data-217' - Finished in state Completed()
+09:08:03.835 | INFO    | Task run 'summary-statistics-a1e' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:08:03.854 | INFO    | Task run 'summary-statistics-a1e' - Finished in state Completed()
+09:08:03.866 | WARNING | Task run 'check-missing-values-c12' - Found 11 missing values: {'TotalCharges': 11}
+09:08:03.907 | INFO    | Task run 'check-missing-values-c12' - Finished in state Completed()
+09:08:03.914 | INFO    | Task run 'impute-numeric-e66' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:08:03.918 | INFO    | Task run 'impute-numeric-e66' - Missing values remaining after imputation: 0
+09:08:03.920 | INFO    | Task run 'impute-numeric-e66' - Finished in state Completed()
+09:08:03.933 | INFO    | Task run 'data-types-120' - Data types: str=17, int64=2, float64=2
+09:08:03.936 | INFO    | Task run 'data-types-120' - Finished in state Completed()
+09:08:04.021 | INFO    | Task run 'normalize-numeric-c86' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:08:04.024 | INFO    | Task run 'normalize-numeric-c86' - Finished in state Completed()
+09:08:04.036 | INFO    | Task run 'correlation-analysis-074' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:08:04.039 | INFO    | Task run 'correlation-analysis-074' - Finished in state Completed()
+09:08:04.169 | INFO    | Task run 'categorical-association-f75' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:08:04.172 | INFO    | Task run 'categorical-association-f75' - Finished in state Completed()
+09:08:04.184 | INFO    | Task run 'binning-a8b' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:08:04.187 | INFO    | Task run 'binning-a8b' - Finished in state Completed()
+09:08:04.270 | INFO    | Task run 'encoding-7a5' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:08:04.273 | INFO    | Task run 'encoding-7a5' - Finished in state Completed()
+09:08:05.599 | INFO    | Task run 'feature-importance-3dd' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:08:05.600 | INFO    | Task run 'feature-importance-3dd' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:08:05.614 | INFO    | Task run 'feature-importance-3dd' - Finished in state Completed()
+09:08:08.548 | INFO    | Task run 'visualisations-809' - Saved 12 charts to outputs/figures
+09:08:08.551 | INFO    | Task run 'visualisations-809' - Finished in state Completed()
+09:08:11.399 | INFO    | Task run 'train-models-3c7' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:08:11.400 | INFO    | Task run 'train-models-3c7' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:08:11.744 | INFO    | Task run 'train-models-3c7' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:08:11.774 | INFO    | Task run 'train-models-3c7' - Finished in state Completed()
+09:08:11.815 | INFO    | Task run 'publish-run-summary-b66' - Run finished in 9.52 s
+09:08:11.817 | INFO    | Task run 'publish-run-summary-b66' - Finished in state Completed()
+09:08:11.927 | INFO    | Flow run 'cerise-hippo' - Finished in state Completed()
+09:08:27.320 | INFO    | Flow run 'conscious-kittiwake' - Beginning flow run 'conscious-kittiwake' for flow 'telco-churn-data-pipeline'
+09:08:27.349 | INFO    | Flow run 'conscious-kittiwake' - View at http://127.0.0.1:4200/runs/flow-run/5dd7ca6d-5e42-48fa-ae98-fce86ac31e56
+09:08:27.350 | INFO    | Flow run 'conscious-kittiwake' - Pipeline started
+09:08:28.505 | INFO    | Task run 'ingest-data-e6d' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:08:28.509 | INFO    | Task run 'ingest-data-e6d' - Finished in state Completed()
+09:08:28.538 | INFO    | Task run 'validate-data-04d' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:08:28.541 | INFO    | Task run 'validate-data-04d' - Finished in state Completed()
+09:08:28.599 | INFO    | Task run 'clean-raw-data-341' - TotalCharges converted to numeric, dtype now float64
+09:08:28.603 | INFO    | Task run 'clean-raw-data-341' - Finished in state Completed()
+09:08:28.632 | INFO    | Task run 'summary-statistics-636' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:08:28.650 | INFO    | Task run 'summary-statistics-636' - Finished in state Completed()
+09:08:28.664 | WARNING | Task run 'check-missing-values-ee5' - Found 11 missing values: {'TotalCharges': 11}
+09:08:28.683 | INFO    | Task run 'check-missing-values-ee5' - Finished in state Completed()
+09:08:28.689 | INFO    | Task run 'impute-numeric-826' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:08:28.695 | INFO    | Task run 'impute-numeric-826' - Missing values remaining after imputation: 0
+09:08:28.698 | INFO    | Task run 'impute-numeric-826' - Finished in state Completed()
+09:08:28.712 | INFO    | Task run 'data-types-c1f' - Data types: str=17, int64=2, float64=2
+09:08:28.716 | INFO    | Task run 'data-types-c1f' - Finished in state Completed()
+09:08:28.839 | INFO    | Task run 'normalize-numeric-6f7' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:08:28.843 | INFO    | Task run 'normalize-numeric-6f7' - Finished in state Completed()
+09:08:28.856 | INFO    | Task run 'correlation-analysis-2bc' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:08:28.860 | INFO    | Task run 'correlation-analysis-2bc' - Finished in state Completed()
+09:08:29.013 | INFO    | Task run 'categorical-association-0eb' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:08:29.016 | INFO    | Task run 'categorical-association-0eb' - Finished in state Completed()
+09:08:29.030 | INFO    | Task run 'binning-00b' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:08:29.033 | INFO    | Task run 'binning-00b' - Finished in state Completed()
+09:08:29.101 | INFO    | Task run 'encoding-132' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:08:29.104 | INFO    | Task run 'encoding-132' - Finished in state Completed()
+09:08:30.494 | INFO    | Task run 'feature-importance-2e4' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:08:30.495 | INFO    | Task run 'feature-importance-2e4' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:08:30.507 | INFO    | Task run 'feature-importance-2e4' - Finished in state Completed()
+09:08:33.794 | INFO    | Task run 'visualisations-895' - Saved 12 charts to outputs/figures
+09:08:33.797 | INFO    | Task run 'visualisations-895' - Finished in state Completed()
+09:08:37.011 | INFO    | Task run 'train-models-358' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:08:37.012 | INFO    | Task run 'train-models-358' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:08:37.409 | INFO    | Task run 'train-models-358' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:08:37.449 | INFO    | Task run 'train-models-358' - Finished in state Completed()
+09:08:37.489 | INFO    | Task run 'publish-run-summary-86d' - Run finished in 10.1 s
+09:08:37.494 | INFO    | Task run 'publish-run-summary-86d' - Finished in state Completed()
+09:08:37.595 | INFO    | Flow run 'conscious-kittiwake' - Finished in state Completed()
+09:10:00.258 | INFO    | Flow run 'tall-hyena' - Beginning flow run 'tall-hyena' for flow 'telco-churn-data-pipeline'
+09:10:00.277 | INFO    | Flow run 'tall-hyena' - View at http://127.0.0.1:4200/runs/flow-run/01a258da-a3f8-7429-9a8b-db922f003c51
+09:10:00.282 | INFO    | Flow run 'tall-hyena' - Pipeline started
+09:10:01.441 | INFO    | Task run 'ingest-data-1ef' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:10:01.444 | INFO    | Task run 'ingest-data-1ef' - Finished in state Completed()
+09:10:01.465 | INFO    | Task run 'validate-data-9b6' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:10:01.468 | INFO    | Task run 'validate-data-9b6' - Finished in state Completed()
+09:10:01.525 | INFO    | Task run 'clean-raw-data-1e2' - TotalCharges converted to numeric, dtype now float64
+09:10:01.528 | INFO    | Task run 'clean-raw-data-1e2' - Finished in state Completed()
+09:10:01.554 | INFO    | Task run 'summary-statistics-7f9' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:10:01.572 | INFO    | Task run 'summary-statistics-7f9' - Finished in state Completed()
+09:10:01.583 | WARNING | Task run 'check-missing-values-5f9' - Found 11 missing values: {'TotalCharges': 11}
+09:10:01.614 | INFO    | Task run 'check-missing-values-5f9' - Finished in state Completed()
+09:10:01.621 | INFO    | Task run 'impute-numeric-08d' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:10:01.625 | INFO    | Task run 'impute-numeric-08d' - Missing values remaining after imputation: 0
+09:10:01.628 | INFO    | Task run 'impute-numeric-08d' - Finished in state Completed()
+09:10:01.640 | INFO    | Task run 'data-types-3f4' - Data types: str=17, int64=2, float64=2
+09:10:01.643 | INFO    | Task run 'data-types-3f4' - Finished in state Completed()
+09:10:01.729 | INFO    | Task run 'normalize-numeric-d9c' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:10:01.732 | INFO    | Task run 'normalize-numeric-d9c' - Finished in state Completed()
+09:10:01.744 | INFO    | Task run 'correlation-analysis-cff' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:10:01.747 | INFO    | Task run 'correlation-analysis-cff' - Finished in state Completed()
+09:10:01.871 | INFO    | Task run 'categorical-association-60d' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:10:01.874 | INFO    | Task run 'categorical-association-60d' - Finished in state Completed()
+09:10:01.885 | INFO    | Task run 'binning-e13' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:10:01.887 | INFO    | Task run 'binning-e13' - Finished in state Completed()
+09:10:01.949 | INFO    | Task run 'encoding-54b' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:10:01.953 | INFO    | Task run 'encoding-54b' - Finished in state Completed()
+09:10:03.239 | INFO    | Task run 'feature-importance-72c' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:10:03.240 | INFO    | Task run 'feature-importance-72c' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:10:03.255 | INFO    | Task run 'feature-importance-72c' - Finished in state Completed()
+09:10:06.014 | INFO    | Task run 'visualisations-2ea' - Saved 12 charts to outputs/figures
+09:10:06.017 | INFO    | Task run 'visualisations-2ea' - Finished in state Completed()
+09:10:08.503 | INFO    | Task run 'train-models-481' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:10:08.504 | INFO    | Task run 'train-models-481' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:10:08.880 | INFO    | Task run 'train-models-481' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:10:08.916 | INFO    | Task run 'train-models-481' - Finished in state Completed()
+09:10:08.943 | INFO    | Task run 'publish-run-summary-f08' - Run finished in 8.64 s
+09:10:08.946 | INFO    | Task run 'publish-run-summary-f08' - Finished in state Completed()
+09:10:09.085 | INFO    | Flow run 'tall-hyena' - Finished in state Completed()
+09:11:31.527 | INFO    | Flow run 'practical-peccary' - Beginning flow run 'practical-peccary' for flow 'telco-churn-data-pipeline'
+09:11:31.534 | INFO    | Flow run 'practical-peccary' - View at http://127.0.0.1:4200/runs/flow-run/7a144be4-3ff5-4e4c-9152-e2f93ba47cc5
+09:11:31.535 | INFO    | Flow run 'practical-peccary' - Pipeline started
+09:11:32.621 | INFO    | Task run 'ingest-data-b0a' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:11:32.623 | INFO    | Task run 'ingest-data-b0a' - Finished in state Completed()
+09:11:32.645 | INFO    | Task run 'validate-data-b4e' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:11:32.648 | INFO    | Task run 'validate-data-b4e' - Finished in state Completed()
+09:11:32.708 | INFO    | Task run 'clean-raw-data-056' - TotalCharges converted to numeric, dtype now float64
+09:11:32.712 | INFO    | Task run 'clean-raw-data-056' - Finished in state Completed()
+09:11:32.739 | INFO    | Task run 'summary-statistics-4aa' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:11:32.777 | INFO    | Task run 'summary-statistics-4aa' - Finished in state Completed()
+09:11:32.796 | WARNING | Task run 'check-missing-values-365' - Found 11 missing values: {'TotalCharges': 11}
+09:11:32.856 | INFO    | Task run 'check-missing-values-365' - Finished in state Completed()
+09:11:32.868 | INFO    | Task run 'impute-numeric-5c3' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:11:32.873 | INFO    | Task run 'impute-numeric-5c3' - Missing values remaining after imputation: 0
+09:11:32.879 | INFO    | Task run 'impute-numeric-5c3' - Finished in state Completed()
+09:11:32.898 | INFO    | Task run 'data-types-b8e' - Data types: str=17, int64=2, float64=2
+09:11:32.903 | INFO    | Task run 'data-types-b8e' - Finished in state Completed()
+09:11:32.993 | INFO    | Task run 'normalize-numeric-532' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:11:32.995 | INFO    | Task run 'normalize-numeric-532' - Finished in state Completed()
+09:11:33.007 | INFO    | Task run 'correlation-analysis-58d' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:11:33.009 | INFO    | Task run 'correlation-analysis-58d' - Finished in state Completed()
+09:11:33.139 | INFO    | Task run 'categorical-association-8f9' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:11:33.142 | INFO    | Task run 'categorical-association-8f9' - Finished in state Completed()
+09:11:33.153 | INFO    | Task run 'binning-4ec' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:11:33.155 | INFO    | Task run 'binning-4ec' - Finished in state Completed()
+09:11:33.219 | INFO    | Task run 'encoding-e23' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:11:33.221 | INFO    | Task run 'encoding-e23' - Finished in state Completed()
+09:11:34.508 | INFO    | Task run 'feature-importance-22c' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:11:34.509 | INFO    | Task run 'feature-importance-22c' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:11:34.521 | INFO    | Task run 'feature-importance-22c' - Finished in state Completed()
+09:11:37.295 | INFO    | Task run 'visualisations-342' - Saved 12 charts to outputs/figures
+09:11:37.298 | INFO    | Task run 'visualisations-342' - Finished in state Completed()
+09:11:40.045 | INFO    | Task run 'train-models-84e' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:11:40.046 | INFO    | Task run 'train-models-84e' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:11:40.378 | INFO    | Task run 'train-models-84e' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:11:40.409 | INFO    | Task run 'train-models-84e' - Finished in state Completed()
+09:11:40.502 | INFO    | Task run 'publish-run-summary-1fb' - Run finished in 8.88 s
+09:11:40.506 | INFO    | Task run 'publish-run-summary-1fb' - Finished in state Completed()
+09:11:40.711 | INFO    | Flow run 'practical-peccary' - Finished in state Completed()
+09:12:00.480 | INFO    | Flow run 'delicate-cuckoo' - Beginning flow run 'delicate-cuckoo' for flow 'telco-churn-data-pipeline'
+09:12:00.487 | INFO    | Flow run 'delicate-cuckoo' - View at http://127.0.0.1:4200/runs/flow-run/01a258da-a3f8-7289-ab10-dd2a28697822
+09:12:00.489 | INFO    | Flow run 'delicate-cuckoo' - Pipeline started
+09:12:01.830 | INFO    | Task run 'ingest-data-872' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:12:01.834 | INFO    | Task run 'ingest-data-872' - Finished in state Completed()
+09:12:01.858 | INFO    | Task run 'validate-data-043' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:12:01.861 | INFO    | Task run 'validate-data-043' - Finished in state Completed()
+09:12:01.926 | INFO    | Task run 'clean-raw-data-37b' - TotalCharges converted to numeric, dtype now float64
+09:12:01.931 | INFO    | Task run 'clean-raw-data-37b' - Finished in state Completed()
+09:12:01.964 | INFO    | Task run 'summary-statistics-9a9' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:12:01.992 | INFO    | Task run 'summary-statistics-9a9' - Finished in state Completed()
+09:12:02.007 | WARNING | Task run 'check-missing-values-eb7' - Found 11 missing values: {'TotalCharges': 11}
+09:12:02.031 | INFO    | Task run 'check-missing-values-eb7' - Finished in state Completed()
+09:12:02.039 | INFO    | Task run 'impute-numeric-03c' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:12:02.044 | INFO    | Task run 'impute-numeric-03c' - Missing values remaining after imputation: 0
+09:12:02.047 | INFO    | Task run 'impute-numeric-03c' - Finished in state Completed()
+09:12:02.061 | INFO    | Task run 'data-types-2bd' - Data types: str=17, int64=2, float64=2
+09:12:02.065 | INFO    | Task run 'data-types-2bd' - Finished in state Completed()
+09:12:02.173 | INFO    | Task run 'normalize-numeric-b69' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:12:02.177 | INFO    | Task run 'normalize-numeric-b69' - Finished in state Completed()
+09:12:02.189 | INFO    | Task run 'correlation-analysis-27c' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:12:02.193 | INFO    | Task run 'correlation-analysis-27c' - Finished in state Completed()
+09:12:02.371 | INFO    | Task run 'categorical-association-629' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:12:02.374 | INFO    | Task run 'categorical-association-629' - Finished in state Completed()
+09:12:02.387 | INFO    | Task run 'binning-1b2' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:12:02.390 | INFO    | Task run 'binning-1b2' - Finished in state Completed()
+09:12:02.460 | INFO    | Task run 'encoding-d2e' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:12:02.463 | INFO    | Task run 'encoding-d2e' - Finished in state Completed()
+09:12:04.892 | INFO    | Task run 'feature-importance-a94' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:12:04.895 | INFO    | Task run 'feature-importance-a94' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:12:04.924 | INFO    | Task run 'feature-importance-a94' - Finished in state Completed()
+09:12:18.549 | INFO    | Task run 'visualisations-719' - Saved 12 charts to outputs/figures
+09:12:18.560 | INFO    | Task run 'visualisations-719' - Finished in state Completed()
+09:12:25.360 | INFO    | Task run 'train-models-d0b' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:12:25.361 | INFO    | Task run 'train-models-d0b' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:12:26.069 | INFO    | Task run 'train-models-d0b' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:12:26.094 | INFO    | Task run 'train-models-d0b' - Finished in state Completed()
+09:12:26.231 | INFO    | Task run 'publish-run-summary-a2a' - Run finished in 25.61 s
+09:12:26.236 | INFO    | Task run 'publish-run-summary-a2a' - Finished in state Completed()
+09:12:26.438 | INFO    | Flow run 'delicate-cuckoo' - Finished in state Completed()
+09:14:02.149 | INFO    | Flow run 'kind-pogona' - Beginning flow run 'kind-pogona' for flow 'telco-churn-data-pipeline'
+09:14:02.165 | INFO    | Flow run 'kind-pogona' - View at http://127.0.0.1:4200/runs/flow-run/01a258da-a3f8-7b63-9132-f4ba7917e33d
+09:14:02.168 | INFO    | Flow run 'kind-pogona' - Pipeline started
+09:14:04.368 | INFO    | Task run 'ingest-data-765' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:14:04.373 | INFO    | Task run 'ingest-data-765' - Finished in state Completed()
+09:14:04.424 | INFO    | Task run 'validate-data-343' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:14:04.429 | INFO    | Task run 'validate-data-343' - Finished in state Completed()
+09:14:04.512 | INFO    | Task run 'clean-raw-data-087' - TotalCharges converted to numeric, dtype now float64
+09:14:04.516 | INFO    | Task run 'clean-raw-data-087' - Finished in state Completed()
+09:14:04.564 | INFO    | Task run 'summary-statistics-3d5' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:14:04.605 | INFO    | Task run 'summary-statistics-3d5' - Finished in state Completed()
+09:14:04.624 | WARNING | Task run 'check-missing-values-d8b' - Found 11 missing values: {'TotalCharges': 11}
+09:14:04.667 | INFO    | Task run 'check-missing-values-d8b' - Finished in state Completed()
+09:14:04.677 | INFO    | Task run 'impute-numeric-cbe' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:14:04.683 | INFO    | Task run 'impute-numeric-cbe' - Missing values remaining after imputation: 0
+09:14:04.689 | INFO    | Task run 'impute-numeric-cbe' - Finished in state Completed()
+09:14:04.707 | INFO    | Task run 'data-types-46c' - Data types: str=17, int64=2, float64=2
+09:14:04.712 | INFO    | Task run 'data-types-46c' - Finished in state Completed()
+09:14:04.867 | INFO    | Task run 'normalize-numeric-829' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:14:04.872 | INFO    | Task run 'normalize-numeric-829' - Finished in state Completed()
+09:14:04.891 | INFO    | Task run 'correlation-analysis-857' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:14:04.896 | INFO    | Task run 'correlation-analysis-857' - Finished in state Completed()
+09:14:05.122 | INFO    | Task run 'categorical-association-9d2' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:14:05.127 | INFO    | Task run 'categorical-association-9d2' - Finished in state Completed()
+09:14:05.147 | INFO    | Task run 'binning-85b' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:14:05.152 | INFO    | Task run 'binning-85b' - Finished in state Completed()
+09:14:05.318 | INFO    | Task run 'encoding-7d6' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:14:05.324 | INFO    | Task run 'encoding-7d6' - Finished in state Completed()
+09:14:08.070 | INFO    | Task run 'feature-importance-522' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:14:08.072 | INFO    | Task run 'feature-importance-522' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:14:08.097 | INFO    | Task run 'feature-importance-522' - Finished in state Completed()
+09:14:16.901 | INFO    | Task run 'visualisations-600' - Saved 12 charts to outputs/figures
+09:14:16.913 | INFO    | Task run 'visualisations-600' - Finished in state Completed()
+09:14:22.291 | INFO    | Task run 'train-models-1ed' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:14:22.298 | INFO    | Task run 'train-models-1ed' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:14:23.319 | INFO    | Task run 'train-models-1ed' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:14:23.363 | INFO    | Task run 'train-models-1ed' - Finished in state Completed()
+09:14:23.457 | INFO    | Task run 'publish-run-summary-b05' - Run finished in 21.2 s
+09:14:23.463 | INFO    | Task run 'publish-run-summary-b05' - Finished in state Completed()
+09:14:23.612 | INFO    | Flow run 'kind-pogona' - Finished in state Completed()
+09:16:02.309 | INFO    | Flow run 'melodic-crow' - Beginning flow run 'melodic-crow' for flow 'telco-churn-data-pipeline'
+09:16:02.320 | INFO    | Flow run 'melodic-crow' - View at http://127.0.0.1:4200/runs/flow-run/01a258da-a3f8-7f56-ab16-36792503a2c3
+09:16:02.323 | INFO    | Flow run 'melodic-crow' - Pipeline started
+09:16:04.163 | INFO    | Task run 'ingest-data-eae' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:16:04.168 | INFO    | Task run 'ingest-data-eae' - Finished in state Completed()
+09:16:04.208 | INFO    | Task run 'validate-data-e21' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:16:04.214 | INFO    | Task run 'validate-data-e21' - Finished in state Completed()
+09:16:04.296 | INFO    | Task run 'clean-raw-data-c4a' - TotalCharges converted to numeric, dtype now float64
+09:16:04.301 | INFO    | Task run 'clean-raw-data-c4a' - Finished in state Completed()
+09:16:04.352 | INFO    | Task run 'summary-statistics-4db' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:16:04.401 | INFO    | Task run 'summary-statistics-4db' - Finished in state Completed()
+09:16:04.418 | WARNING | Task run 'check-missing-values-93b' - Found 11 missing values: {'TotalCharges': 11}
+09:16:04.466 | INFO    | Task run 'check-missing-values-93b' - Finished in state Completed()
+09:16:04.474 | INFO    | Task run 'impute-numeric-ba7' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:16:04.480 | INFO    | Task run 'impute-numeric-ba7' - Missing values remaining after imputation: 0
+09:16:04.485 | INFO    | Task run 'impute-numeric-ba7' - Finished in state Completed()
+09:16:04.504 | INFO    | Task run 'data-types-d92' - Data types: str=17, int64=2, float64=2
+09:16:04.509 | INFO    | Task run 'data-types-d92' - Finished in state Completed()
+09:16:04.653 | INFO    | Task run 'normalize-numeric-417' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:16:04.658 | INFO    | Task run 'normalize-numeric-417' - Finished in state Completed()
+09:16:04.678 | INFO    | Task run 'correlation-analysis-725' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:16:04.682 | INFO    | Task run 'correlation-analysis-725' - Finished in state Completed()
+09:16:04.920 | INFO    | Task run 'categorical-association-282' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:16:04.924 | INFO    | Task run 'categorical-association-282' - Finished in state Completed()
+09:16:04.941 | INFO    | Task run 'binning-d87' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:16:04.947 | INFO    | Task run 'binning-d87' - Finished in state Completed()
+09:16:05.054 | INFO    | Task run 'encoding-8f8' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:16:05.059 | INFO    | Task run 'encoding-8f8' - Finished in state Completed()
+09:16:07.501 | INFO    | Task run 'feature-importance-cd7' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:16:07.503 | INFO    | Task run 'feature-importance-cd7' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:16:07.571 | INFO    | Task run 'feature-importance-cd7' - Finished in state Completed()
+09:16:14.620 | INFO    | Task run 'visualisations-edf' - Saved 12 charts to outputs/figures
+09:16:14.634 | INFO    | Task run 'visualisations-edf' - Finished in state Completed()
+09:16:19.627 | INFO    | Task run 'train-models-e09' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:16:19.628 | INFO    | Task run 'train-models-e09' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:16:20.419 | INFO    | Task run 'train-models-e09' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:16:20.469 | INFO    | Task run 'train-models-e09' - Finished in state Completed()
+09:16:20.545 | INFO    | Task run 'publish-run-summary-ca1' - Run finished in 18.16 s
+09:16:20.550 | INFO    | Task run 'publish-run-summary-ca1' - Finished in state Completed()
+09:16:20.710 | INFO    | Flow run 'melodic-crow' - Finished in state Completed()
+09:18:06.008 | INFO    | Flow run 'rare-sambar' - Beginning flow run 'rare-sambar' for flow 'telco-churn-data-pipeline'
+09:18:06.026 | INFO    | Flow run 'rare-sambar' - View at http://127.0.0.1:4200/runs/flow-run/01a258da-a3f8-7dbb-9053-4e0c66e7a366
+09:18:06.029 | INFO    | Flow run 'rare-sambar' - Pipeline started
+09:18:08.399 | INFO    | Task run 'ingest-data-3a1' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:18:08.405 | INFO    | Task run 'ingest-data-3a1' - Finished in state Completed()
+09:18:08.447 | INFO    | Task run 'validate-data-644' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:18:08.452 | INFO    | Task run 'validate-data-644' - Finished in state Completed()
+09:18:08.538 | INFO    | Task run 'clean-raw-data-892' - TotalCharges converted to numeric, dtype now float64
+09:18:08.542 | INFO    | Task run 'clean-raw-data-892' - Finished in state Completed()
+09:18:08.595 | INFO    | Task run 'summary-statistics-130' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:18:08.660 | INFO    | Task run 'summary-statistics-130' - Finished in state Completed()
+09:18:08.679 | WARNING | Task run 'check-missing-values-cc4' - Found 11 missing values: {'TotalCharges': 11}
+09:18:08.714 | INFO    | Task run 'check-missing-values-cc4' - Finished in state Completed()
+09:18:08.723 | INFO    | Task run 'impute-numeric-ff2' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:18:08.731 | INFO    | Task run 'impute-numeric-ff2' - Missing values remaining after imputation: 0
+09:18:08.736 | INFO    | Task run 'impute-numeric-ff2' - Finished in state Completed()
+09:18:08.755 | INFO    | Task run 'data-types-b74' - Data types: str=17, int64=2, float64=2
+09:18:08.759 | INFO    | Task run 'data-types-b74' - Finished in state Completed()
+09:18:08.901 | INFO    | Task run 'normalize-numeric-6c9' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:18:08.906 | INFO    | Task run 'normalize-numeric-6c9' - Finished in state Completed()
+09:18:08.924 | INFO    | Task run 'correlation-analysis-0b6' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:18:08.930 | INFO    | Task run 'correlation-analysis-0b6' - Finished in state Completed()
+09:18:09.191 | INFO    | Task run 'categorical-association-801' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:18:09.204 | INFO    | Task run 'categorical-association-801' - Finished in state Completed()
+09:18:09.242 | INFO    | Task run 'binning-025' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:18:09.252 | INFO    | Task run 'binning-025' - Finished in state Completed()
+09:18:09.371 | INFO    | Task run 'encoding-00f' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:18:09.375 | INFO    | Task run 'encoding-00f' - Finished in state Completed()
+09:18:12.476 | INFO    | Task run 'feature-importance-9e4' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:18:12.480 | INFO    | Task run 'feature-importance-9e4' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:18:12.505 | INFO    | Task run 'feature-importance-9e4' - Finished in state Completed()
+09:18:19.921 | INFO    | Task run 'visualisations-788' - Saved 12 charts to outputs/figures
+09:18:19.934 | INFO    | Task run 'visualisations-788' - Finished in state Completed()
+09:18:24.620 | INFO    | Task run 'train-models-570' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:18:24.624 | INFO    | Task run 'train-models-570' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:18:24.739 | ERROR   | Task run 'train-models-570' - Task run failed with exception: PermissionError(13, 'Access is denied')
+Traceback (most recent call last):
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\prefect\task_engine.py", line 1072, in run_context
+    yield self
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\prefect\task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\prefect\task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "<dynamic-code>", line 207, in train_models
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\pipeline\model.py", line 129, in save_model
+    os.replace(tmp, MODEL_FILE)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\aganesan2\\Downloads\\Sem3-API-Assignment-1\\models\\.churn_model.joblib.41324.tmp' -> 'C:\\Users\\aganesan2\\Downloads\\Sem3-API-Assignment-1\\models\\churn_model.joblib'
+09:18:24.751 | ERROR   | Task run 'train-models-570' - Finished in state Failed("Task run encountered an exception PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\aganesan2\\\\Downloads\\\\Sem3-API-Assignment-1\\\\models\\\\.churn_model.joblib.41324.tmp' -> 'C:\\\\Users\\\\aganesan2\\\\Downloads\\\\Sem3-API-Assignment-1\\\\models\\\\churn_model.joblib'")
+09:18:24.754 | ERROR   | Flow run 'rare-sambar' - Encountered exception during execution: PermissionError(13, 'Access is denied')
+Traceback (most recent call last):
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\prefect\flow_engine.py", line 1449, in run_context
+    yield self
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\prefect\flow_engine.py", line 2337, in run_flow_sync
+    engine.call_flow_fn()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\prefect\flow_engine.py", line 1471, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "<dynamic-code>", line 303, in telco_churn_pipeline
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+        task=self,
+    ...<2 lines>...
+        return_type=return_type,
+    )
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\prefect\task_engine.py", line 2046, in run_task
+    return run_task_sync(**kwargs)
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\prefect\task_engine.py", line 1780, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ~~~~~~~~~~~~~^^
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\prefect\task_engine.py", line 636, in result
+    raise self._raised
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\prefect\task_engine.py", line 1072, in run_context
+    yield self
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\prefect\task_engine.py", line 1777, in run_task_sync
+    engine.call_task_fn(txn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\prefect\task_engine.py", line 1093, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "<dynamic-code>", line 207, in train_models
+  File "C:\Users\aganesan2\Downloads\Sem3-API-Assignment-1\pipeline\model.py", line 129, in save_model
+    os.replace(tmp, MODEL_FILE)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\aganesan2\\Downloads\\Sem3-API-Assignment-1\\models\\.churn_model.joblib.41324.tmp' -> 'C:\\Users\\aganesan2\\Downloads\\Sem3-API-Assignment-1\\models\\churn_model.joblib'
+09:18:24.816 | INFO    | Flow run 'rare-sambar' - Finished in state Failed("Flow run encountered an exception: PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\aganesan2\\\\Downloads\\\\Sem3-API-Assignment-1\\\\models\\\\.churn_model.joblib.41324.tmp' -> 'C:\\\\Users\\\\aganesan2\\\\Downloads\\\\Sem3-API-Assignment-1\\\\models\\\\churn_model.joblib'")
+09:20:04.046 | INFO    | Flow run 'organic-newt' - Beginning flow run 'organic-newt' for flow 'telco-churn-data-pipeline'
+09:20:04.072 | INFO    | Flow run 'organic-newt' - View at http://127.0.0.1:4200/runs/flow-run/01a258da-a3f8-7cf3-80e6-6a1c2f8301cf
+09:20:04.078 | INFO    | Flow run 'organic-newt' - Pipeline started
+09:20:06.062 | INFO    | Task run 'ingest-data-b0c' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:20:06.075 | INFO    | Task run 'ingest-data-b0c' - Finished in state Completed()
+09:20:06.121 | INFO    | Task run 'validate-data-a37' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:20:06.126 | INFO    | Task run 'validate-data-a37' - Finished in state Completed()
+09:20:06.210 | INFO    | Task run 'clean-raw-data-959' - TotalCharges converted to numeric, dtype now float64
+09:20:06.217 | INFO    | Task run 'clean-raw-data-959' - Finished in state Completed()
+09:20:06.266 | INFO    | Task run 'summary-statistics-ed1' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:20:06.316 | INFO    | Task run 'summary-statistics-ed1' - Finished in state Completed()
+09:20:06.336 | WARNING | Task run 'check-missing-values-d3f' - Found 11 missing values: {'TotalCharges': 11}
+09:20:06.388 | INFO    | Task run 'check-missing-values-d3f' - Finished in state Completed()
+09:20:06.396 | INFO    | Task run 'impute-numeric-57d' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:20:06.403 | INFO    | Task run 'impute-numeric-57d' - Missing values remaining after imputation: 0
+09:20:06.408 | INFO    | Task run 'impute-numeric-57d' - Finished in state Completed()
+09:20:06.424 | INFO    | Task run 'data-types-414' - Data types: str=17, int64=2, float64=2
+09:20:06.428 | INFO    | Task run 'data-types-414' - Finished in state Completed()
+09:20:06.578 | INFO    | Task run 'normalize-numeric-f5d' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:20:06.584 | INFO    | Task run 'normalize-numeric-f5d' - Finished in state Completed()
+09:20:06.601 | INFO    | Task run 'correlation-analysis-5b8' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:20:06.606 | INFO    | Task run 'correlation-analysis-5b8' - Finished in state Completed()
+09:20:06.847 | INFO    | Task run 'categorical-association-9cc' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:20:06.852 | INFO    | Task run 'categorical-association-9cc' - Finished in state Completed()
+09:20:06.872 | INFO    | Task run 'binning-64d' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:20:06.878 | INFO    | Task run 'binning-64d' - Finished in state Completed()
+09:20:06.980 | INFO    | Task run 'encoding-7f8' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:20:06.986 | INFO    | Task run 'encoding-7f8' - Finished in state Completed()
+09:20:09.212 | INFO    | Task run 'feature-importance-253' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:20:09.214 | INFO    | Task run 'feature-importance-253' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:20:09.238 | INFO    | Task run 'feature-importance-253' - Finished in state Completed()
+09:20:14.730 | INFO    | Task run 'visualisations-d53' - Saved 12 charts to outputs/figures
+09:20:14.736 | INFO    | Task run 'visualisations-d53' - Finished in state Completed()
+09:20:19.379 | INFO    | Task run 'train-models-cf2' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:20:19.380 | INFO    | Task run 'train-models-cf2' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:20:20.425 | INFO    | Task run 'train-models-cf2' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:20:20.448 | INFO    | Task run 'train-models-cf2' - Finished in state Completed()
+09:20:20.512 | INFO    | Task run 'publish-run-summary-c1f' - Run finished in 16.38 s
+09:20:20.518 | INFO    | Task run 'publish-run-summary-c1f' - Finished in state Completed()
+09:20:20.574 | INFO    | Flow run 'organic-newt' - Finished in state Completed()
+09:22:00.245 | INFO    | Flow run 'calculating-tiger' - Beginning flow run 'calculating-tiger' for flow 'telco-churn-data-pipeline'
+09:22:00.262 | INFO    | Flow run 'calculating-tiger' - View at http://127.0.0.1:4200/runs/flow-run/01a258da-a3f8-71a5-9637-ed4854d5361a
+09:22:00.267 | INFO    | Flow run 'calculating-tiger' - Pipeline started
+09:22:02.343 | INFO    | Task run 'ingest-data-ebf' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:22:02.348 | INFO    | Task run 'ingest-data-ebf' - Finished in state Completed()
+09:22:02.407 | INFO    | Task run 'validate-data-30e' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:22:02.411 | INFO    | Task run 'validate-data-30e' - Finished in state Completed()
+09:22:02.499 | INFO    | Task run 'clean-raw-data-f4d' - TotalCharges converted to numeric, dtype now float64
+09:22:02.502 | INFO    | Task run 'clean-raw-data-f4d' - Finished in state Completed()
+09:22:02.559 | INFO    | Task run 'summary-statistics-8ad' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:22:02.584 | INFO    | Task run 'summary-statistics-8ad' - Finished in state Completed()
+09:22:02.602 | WARNING | Task run 'check-missing-values-11c' - Found 11 missing values: {'TotalCharges': 11}
+09:22:02.649 | INFO    | Task run 'check-missing-values-11c' - Finished in state Completed()
+09:22:02.662 | INFO    | Task run 'impute-numeric-aed' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:22:02.674 | INFO    | Task run 'impute-numeric-aed' - Missing values remaining after imputation: 0
+09:22:02.680 | INFO    | Task run 'impute-numeric-aed' - Finished in state Completed()
+09:22:02.699 | INFO    | Task run 'data-types-74c' - Data types: str=17, int64=2, float64=2
+09:22:02.705 | INFO    | Task run 'data-types-74c' - Finished in state Completed()
+09:22:02.890 | INFO    | Task run 'normalize-numeric-776' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:22:02.896 | INFO    | Task run 'normalize-numeric-776' - Finished in state Completed()
+09:22:02.920 | INFO    | Task run 'correlation-analysis-598' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:22:02.925 | INFO    | Task run 'correlation-analysis-598' - Finished in state Completed()
+09:22:03.250 | INFO    | Task run 'categorical-association-54d' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:22:03.255 | INFO    | Task run 'categorical-association-54d' - Finished in state Completed()
+09:22:03.282 | INFO    | Task run 'binning-a6f' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:22:03.290 | INFO    | Task run 'binning-a6f' - Finished in state Completed()
+09:22:03.478 | INFO    | Task run 'encoding-4a9' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:22:03.490 | INFO    | Task run 'encoding-4a9' - Finished in state Completed()
+09:22:06.288 | INFO    | Task run 'feature-importance-65f' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:22:06.290 | INFO    | Task run 'feature-importance-65f' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:22:06.311 | INFO    | Task run 'feature-importance-65f' - Finished in state Completed()
+09:22:12.006 | INFO    | Task run 'visualisations-b88' - Saved 12 charts to outputs/figures
+09:22:12.011 | INFO    | Task run 'visualisations-b88' - Finished in state Completed()
+09:22:16.360 | INFO    | Task run 'train-models-d5c' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:22:16.362 | INFO    | Task run 'train-models-d5c' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:22:17.056 | INFO    | Task run 'train-models-d5c' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:22:17.085 | INFO    | Task run 'train-models-d5c' - Finished in state Completed()
+09:22:17.339 | INFO    | Task run 'publish-run-summary-01f' - Run finished in 16.83 s
+09:22:17.343 | INFO    | Task run 'publish-run-summary-01f' - Finished in state Completed()
+09:22:17.418 | INFO    | Flow run 'calculating-tiger' - Finished in state Completed()
+09:24:06.452 | INFO    | Flow run 'logical-saiga' - Beginning flow run 'logical-saiga' for flow 'telco-churn-data-pipeline'
+09:24:06.464 | INFO    | Flow run 'logical-saiga' - View at http://127.0.0.1:4200/runs/flow-run/01a258da-a3f8-75ad-825b-2b974ae56af5
+09:24:06.467 | INFO    | Flow run 'logical-saiga' - Pipeline started
+09:24:08.453 | INFO    | Task run 'ingest-data-39c' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:24:08.459 | INFO    | Task run 'ingest-data-39c' - Finished in state Completed()
+09:24:08.499 | INFO    | Task run 'validate-data-bfb' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:24:08.503 | INFO    | Task run 'validate-data-bfb' - Finished in state Completed()
+09:24:08.595 | INFO    | Task run 'clean-raw-data-9b7' - TotalCharges converted to numeric, dtype now float64
+09:24:08.599 | INFO    | Task run 'clean-raw-data-9b7' - Finished in state Completed()
+09:24:08.650 | INFO    | Task run 'summary-statistics-1e6' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:24:08.672 | INFO    | Task run 'summary-statistics-1e6' - Finished in state Completed()
+09:24:08.690 | WARNING | Task run 'check-missing-values-6b1' - Found 11 missing values: {'TotalCharges': 11}
+09:24:08.798 | INFO    | Task run 'check-missing-values-6b1' - Finished in state Completed()
+09:24:08.806 | INFO    | Task run 'impute-numeric-23b' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:24:08.812 | INFO    | Task run 'impute-numeric-23b' - Missing values remaining after imputation: 0
+09:24:08.816 | INFO    | Task run 'impute-numeric-23b' - Finished in state Completed()
+09:24:08.835 | INFO    | Task run 'data-types-a66' - Data types: str=17, int64=2, float64=2
+09:24:08.839 | INFO    | Task run 'data-types-a66' - Finished in state Completed()
+09:24:08.993 | INFO    | Task run 'normalize-numeric-62a' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:24:08.998 | INFO    | Task run 'normalize-numeric-62a' - Finished in state Completed()
+09:24:09.015 | INFO    | Task run 'correlation-analysis-e82' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:24:09.020 | INFO    | Task run 'correlation-analysis-e82' - Finished in state Completed()
+09:24:09.291 | INFO    | Task run 'categorical-association-26c' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:24:09.302 | INFO    | Task run 'categorical-association-26c' - Finished in state Completed()
+09:24:09.330 | INFO    | Task run 'binning-01a' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:24:09.335 | INFO    | Task run 'binning-01a' - Finished in state Completed()
+09:24:09.438 | INFO    | Task run 'encoding-cee' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:24:09.445 | INFO    | Task run 'encoding-cee' - Finished in state Completed()
+09:24:11.843 | INFO    | Task run 'feature-importance-1b5' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:24:11.844 | INFO    | Task run 'feature-importance-1b5' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:24:11.864 | INFO    | Task run 'feature-importance-1b5' - Finished in state Completed()
+09:24:18.383 | INFO    | Task run 'visualisations-860' - Saved 12 charts to outputs/figures
+09:24:18.388 | INFO    | Task run 'visualisations-860' - Finished in state Completed()
+09:24:23.481 | INFO    | Task run 'train-models-2f9' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:24:23.482 | INFO    | Task run 'train-models-2f9' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:24:24.325 | INFO    | Task run 'train-models-2f9' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:24:24.346 | INFO    | Task run 'train-models-2f9' - Finished in state Completed()
+09:24:24.455 | INFO    | Task run 'publish-run-summary-71a' - Run finished in 17.89 s
+09:24:24.463 | INFO    | Task run 'publish-run-summary-71a' - Finished in state Completed()
+09:24:24.645 | INFO    | Flow run 'logical-saiga' - Finished in state Completed()
+09:25:37.175 | INFO    | prefect.runner - 1 scheduled runs skipped (at capacity)
+09:25:48.627 | INFO    | prefect.runner - 1 scheduled runs skipped (at capacity)
+09:25:49.645 | INFO    | Flow run 'acrid-junglefowl' - Beginning flow run 'acrid-junglefowl' for flow 'telco-churn-data-pipeline'
+09:25:49.662 | INFO    | Flow run 'acrid-junglefowl' - View at http://127.0.0.1:4200/runs/flow-run/e171b104-964c-4270-8e9a-13ecfd6c134f
+09:25:49.665 | INFO    | Flow run 'acrid-junglefowl' - Pipeline started
+09:25:51.912 | INFO    | Task run 'ingest-data-91b' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:25:51.918 | INFO    | Task run 'ingest-data-91b' - Finished in state Completed()
+09:25:51.964 | INFO    | Task run 'validate-data-711' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:25:51.969 | INFO    | Task run 'validate-data-711' - Finished in state Completed()
+09:25:52.057 | INFO    | Task run 'clean-raw-data-3f0' - TotalCharges converted to numeric, dtype now float64
+09:25:52.064 | INFO    | Task run 'clean-raw-data-3f0' - Finished in state Completed()
+09:25:52.127 | INFO    | Task run 'summary-statistics-f78' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:25:52.207 | INFO    | Task run 'summary-statistics-f78' - Finished in state Completed()
+09:25:52.233 | WARNING | Task run 'check-missing-values-81a' - Found 11 missing values: {'TotalCharges': 11}
+09:25:52.363 | INFO    | Task run 'check-missing-values-81a' - Finished in state Completed()
+09:25:52.374 | INFO    | Task run 'impute-numeric-074' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:25:52.383 | INFO    | Task run 'impute-numeric-074' - Missing values remaining after imputation: 0
+09:25:52.388 | INFO    | Task run 'impute-numeric-074' - Finished in state Completed()
+09:25:52.413 | INFO    | Task run 'data-types-d1e' - Data types: str=17, int64=2, float64=2
+09:25:52.418 | INFO    | Task run 'data-types-d1e' - Finished in state Completed()
+09:25:52.651 | INFO    | Task run 'normalize-numeric-ff5' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:25:52.657 | INFO    | Task run 'normalize-numeric-ff5' - Finished in state Completed()
+09:25:52.685 | INFO    | Task run 'correlation-analysis-327' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:25:52.690 | INFO    | Task run 'correlation-analysis-327' - Finished in state Completed()
+09:25:52.952 | INFO    | Task run 'categorical-association-4b3' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:25:52.956 | INFO    | Task run 'categorical-association-4b3' - Finished in state Completed()
+09:25:52.980 | INFO    | Task run 'binning-a89' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:25:52.985 | INFO    | Task run 'binning-a89' - Finished in state Completed()
+09:25:53.102 | INFO    | Task run 'encoding-779' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:25:53.107 | INFO    | Task run 'encoding-779' - Finished in state Completed()
+09:25:55.633 | INFO    | Task run 'feature-importance-61a' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:25:55.635 | INFO    | Task run 'feature-importance-61a' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:25:55.657 | INFO    | Task run 'feature-importance-61a' - Finished in state Completed()
+09:25:56.630 | INFO    | prefect.runner - 2 scheduled runs skipped (at capacity)
+09:26:01.229 | INFO    | Task run 'visualisations-4d0' - Saved 12 charts to outputs/figures
+09:26:01.234 | INFO    | Task run 'visualisations-4d0' - Finished in state Completed()
+09:26:06.004 | INFO    | Task run 'train-models-054' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:26:06.005 | INFO    | Task run 'train-models-054' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:26:06.594 | INFO    | prefect.runner - 2 scheduled runs skipped (at capacity)
+09:26:06.706 | INFO    | Task run 'train-models-054' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:26:06.749 | INFO    | Task run 'train-models-054' - Finished in state Completed()
+09:26:06.806 | INFO    | Task run 'publish-run-summary-db5' - Run finished in 17.09 s
+09:26:06.813 | INFO    | Task run 'publish-run-summary-db5' - Finished in state Completed()
+09:26:07.083 | INFO    | Flow run 'acrid-junglefowl' - Finished in state Completed()
+09:26:14.416 | INFO    | prefect.runner - 1 scheduled runs skipped (at capacity)
+09:26:21.507 | INFO    | Flow run 'hopeful-mosquito' - Beginning flow run 'hopeful-mosquito' for flow 'telco-churn-data-pipeline'
+09:26:21.523 | INFO    | Flow run 'hopeful-mosquito' - View at http://127.0.0.1:4200/runs/flow-run/8188ca5b-8a14-4cc9-8796-11af49df2b19
+09:26:21.525 | INFO    | Flow run 'hopeful-mosquito' - Pipeline started
+09:26:22.012 | INFO    | prefect.runner - 1 scheduled runs skipped (at capacity)
+09:26:22.866 | INFO    | Task run 'ingest-data-587' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:26:22.869 | INFO    | Task run 'ingest-data-587' - Finished in state Completed()
+09:26:22.894 | INFO    | Task run 'validate-data-615' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:26:22.896 | INFO    | Task run 'validate-data-615' - Finished in state Completed()
+09:26:22.971 | INFO    | Task run 'clean-raw-data-0a2' - TotalCharges converted to numeric, dtype now float64
+09:26:22.976 | INFO    | Task run 'clean-raw-data-0a2' - Finished in state Completed()
+09:26:23.008 | INFO    | Task run 'summary-statistics-86d' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:26:23.034 | INFO    | Task run 'summary-statistics-86d' - Finished in state Completed()
+09:26:23.050 | WARNING | Task run 'check-missing-values-b8c' - Found 11 missing values: {'TotalCharges': 11}
+09:26:23.088 | INFO    | Task run 'check-missing-values-b8c' - Finished in state Completed()
+09:26:23.094 | INFO    | Task run 'impute-numeric-b7a' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:26:23.098 | INFO    | Task run 'impute-numeric-b7a' - Missing values remaining after imputation: 0
+09:26:23.101 | INFO    | Task run 'impute-numeric-b7a' - Finished in state Completed()
+09:26:23.114 | INFO    | Task run 'data-types-92b' - Data types: str=17, int64=2, float64=2
+09:26:23.118 | INFO    | Task run 'data-types-92b' - Finished in state Completed()
+09:26:23.234 | INFO    | Task run 'normalize-numeric-14e' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:26:23.237 | INFO    | Task run 'normalize-numeric-14e' - Finished in state Completed()
+09:26:23.251 | INFO    | Task run 'correlation-analysis-c0c' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:26:23.254 | INFO    | Task run 'correlation-analysis-c0c' - Finished in state Completed()
+09:26:23.451 | INFO    | Task run 'categorical-association-cb4' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:26:23.454 | INFO    | Task run 'categorical-association-cb4' - Finished in state Completed()
+09:26:23.476 | INFO    | Task run 'binning-1ca' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:26:23.482 | INFO    | Task run 'binning-1ca' - Finished in state Completed()
+09:26:23.569 | INFO    | Task run 'encoding-c2f' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:26:23.571 | INFO    | Task run 'encoding-c2f' - Finished in state Completed()
+09:26:25.174 | INFO    | Task run 'feature-importance-12f' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:26:25.175 | INFO    | Task run 'feature-importance-12f' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:26:25.192 | INFO    | Task run 'feature-importance-12f' - Finished in state Completed()
+09:26:28.472 | INFO    | Task run 'visualisations-eb8' - Saved 12 charts to outputs/figures
+09:26:28.476 | INFO    | Task run 'visualisations-eb8' - Finished in state Completed()
+09:26:32.092 | INFO    | Task run 'train-models-d4a' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:26:32.093 | INFO    | Task run 'train-models-d4a' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:26:32.573 | INFO    | Task run 'train-models-d4a' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:26:32.618 | INFO    | Task run 'train-models-d4a' - Finished in state Completed()
+09:26:32.683 | INFO    | Task run 'publish-run-summary-e09' - Run finished in 11.1 s
+09:26:32.686 | INFO    | Task run 'publish-run-summary-e09' - Finished in state Completed()
+09:26:32.798 | INFO    | Flow run 'hopeful-mosquito' - Finished in state Completed()
+09:26:41.993 | INFO    | Flow run 'jumping-dragonfly' - Beginning flow run 'jumping-dragonfly' for flow 'telco-churn-data-pipeline'
+09:26:42.004 | INFO    | Flow run 'jumping-dragonfly' - View at http://127.0.0.1:4200/runs/flow-run/01a258da-a3f8-7f66-9215-5620cca4dc35
+09:26:42.006 | INFO    | Flow run 'jumping-dragonfly' - Pipeline started
+09:26:43.614 | INFO    | Task run 'ingest-data-967' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:26:43.617 | INFO    | Task run 'ingest-data-967' - Finished in state Completed()
+09:26:43.649 | INFO    | Task run 'validate-data-9ea' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:26:43.652 | INFO    | Task run 'validate-data-9ea' - Finished in state Completed()
+09:26:43.725 | INFO    | Task run 'clean-raw-data-8ad' - TotalCharges converted to numeric, dtype now float64
+09:26:43.730 | INFO    | Task run 'clean-raw-data-8ad' - Finished in state Completed()
+09:26:43.772 | INFO    | Task run 'summary-statistics-c74' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:26:43.799 | INFO    | Task run 'summary-statistics-c74' - Finished in state Completed()
+09:26:43.813 | WARNING | Task run 'check-missing-values-e36' - Found 11 missing values: {'TotalCharges': 11}
+09:26:43.839 | INFO    | Task run 'check-missing-values-e36' - Finished in state Completed()
+09:26:43.848 | INFO    | Task run 'impute-numeric-0ee' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:26:43.856 | INFO    | Task run 'impute-numeric-0ee' - Missing values remaining after imputation: 0
+09:26:43.860 | INFO    | Task run 'impute-numeric-0ee' - Finished in state Completed()
+09:26:43.873 | INFO    | Task run 'data-types-9d0' - Data types: str=17, int64=2, float64=2
+09:26:43.877 | INFO    | Task run 'data-types-9d0' - Finished in state Completed()
+09:26:43.992 | INFO    | Task run 'normalize-numeric-aa2' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:26:43.995 | INFO    | Task run 'normalize-numeric-aa2' - Finished in state Completed()
+09:26:44.007 | INFO    | Task run 'correlation-analysis-f0d' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:26:44.010 | INFO    | Task run 'correlation-analysis-f0d' - Finished in state Completed()
+09:26:44.233 | INFO    | Task run 'categorical-association-1d3' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:26:44.237 | INFO    | Task run 'categorical-association-1d3' - Finished in state Completed()
+09:26:44.254 | INFO    | Task run 'binning-eae' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:26:44.257 | INFO    | Task run 'binning-eae' - Finished in state Completed()
+09:26:44.337 | INFO    | Task run 'encoding-569' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:26:44.341 | INFO    | Task run 'encoding-569' - Finished in state Completed()
+09:26:46.124 | INFO    | Task run 'feature-importance-304' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:26:46.125 | INFO    | Task run 'feature-importance-304' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:26:46.153 | INFO    | Task run 'feature-importance-304' - Finished in state Completed()
+09:26:51.741 | INFO    | Task run 'visualisations-ca5' - Saved 12 charts to outputs/figures
+09:26:51.749 | INFO    | Task run 'visualisations-ca5' - Finished in state Completed()
+09:26:56.551 | INFO    | Task run 'train-models-02b' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:26:56.552 | INFO    | Task run 'train-models-02b' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:26:57.208 | INFO    | Task run 'train-models-02b' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:26:57.232 | INFO    | Task run 'train-models-02b' - Finished in state Completed()
+09:26:57.282 | INFO    | Task run 'publish-run-summary-d7e' - Run finished in 15.23 s
+09:26:57.287 | INFO    | Task run 'publish-run-summary-d7e' - Finished in state Completed()
+09:26:57.460 | INFO    | Flow run 'jumping-dragonfly' - Finished in state Completed()
+09:28:03.791 | INFO    | Flow run 'overjoyed-gorilla' - Beginning flow run 'overjoyed-gorilla' for flow 'telco-churn-data-pipeline'
+09:28:03.800 | INFO    | Flow run 'overjoyed-gorilla' - View at http://127.0.0.1:4200/runs/flow-run/01a258da-a3f8-7e55-8521-273a6de392c3
+09:28:03.802 | INFO    | Flow run 'overjoyed-gorilla' - Pipeline started
+09:28:04.927 | INFO    | Task run 'ingest-data-b87' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:28:04.931 | INFO    | Task run 'ingest-data-b87' - Finished in state Completed()
+09:28:04.952 | INFO    | Task run 'validate-data-985' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:28:04.955 | INFO    | Task run 'validate-data-985' - Finished in state Completed()
+09:28:05.015 | INFO    | Task run 'clean-raw-data-0d1' - TotalCharges converted to numeric, dtype now float64
+09:28:05.018 | INFO    | Task run 'clean-raw-data-0d1' - Finished in state Completed()
+09:28:05.043 | INFO    | Task run 'summary-statistics-2a4' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:28:05.060 | INFO    | Task run 'summary-statistics-2a4' - Finished in state Completed()
+09:28:05.071 | WARNING | Task run 'check-missing-values-e9f' - Found 11 missing values: {'TotalCharges': 11}
+09:28:05.090 | INFO    | Task run 'check-missing-values-e9f' - Finished in state Completed()
+09:28:05.095 | INFO    | Task run 'impute-numeric-ccc' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:28:05.100 | INFO    | Task run 'impute-numeric-ccc' - Missing values remaining after imputation: 0
+09:28:05.103 | INFO    | Task run 'impute-numeric-ccc' - Finished in state Completed()
+09:28:05.116 | INFO    | Task run 'data-types-679' - Data types: str=17, int64=2, float64=2
+09:28:05.118 | INFO    | Task run 'data-types-679' - Finished in state Completed()
+09:28:05.219 | INFO    | Task run 'normalize-numeric-174' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:28:05.223 | INFO    | Task run 'normalize-numeric-174' - Finished in state Completed()
+09:28:05.236 | INFO    | Task run 'correlation-analysis-da7' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:28:05.238 | INFO    | Task run 'correlation-analysis-da7' - Finished in state Completed()
+09:28:05.383 | INFO    | Task run 'categorical-association-540' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:28:05.386 | INFO    | Task run 'categorical-association-540' - Finished in state Completed()
+09:28:05.396 | INFO    | Task run 'binning-8f8' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:28:05.398 | INFO    | Task run 'binning-8f8' - Finished in state Completed()
+09:28:05.460 | INFO    | Task run 'encoding-0cd' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:28:05.463 | INFO    | Task run 'encoding-0cd' - Finished in state Completed()
+09:28:06.732 | INFO    | Task run 'feature-importance-355' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:28:06.733 | INFO    | Task run 'feature-importance-355' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:28:06.745 | INFO    | Task run 'feature-importance-355' - Finished in state Completed()
+09:28:09.440 | INFO    | Task run 'visualisations-810' - Saved 12 charts to outputs/figures
+09:28:09.443 | INFO    | Task run 'visualisations-810' - Finished in state Completed()
+09:28:12.070 | INFO    | Task run 'train-models-462' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:28:12.071 | INFO    | Task run 'train-models-462' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:28:12.411 | INFO    | Task run 'train-models-462' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:28:12.497 | INFO    | Task run 'train-models-462' - Finished in state Completed()
+09:28:12.585 | INFO    | Task run 'publish-run-summary-45c' - Run finished in 8.7 s
+09:28:12.590 | INFO    | Task run 'publish-run-summary-45c' - Finished in state Completed()
+09:28:12.725 | INFO    | Flow run 'overjoyed-gorilla' - Finished in state Completed()
+09:30:00.049 | INFO    | Flow run 'shapeless-inchworm' - Beginning flow run 'shapeless-inchworm' for flow 'telco-churn-data-pipeline'
+09:30:00.056 | INFO    | Flow run 'shapeless-inchworm' - View at http://127.0.0.1:4200/runs/flow-run/01a258da-a3f8-7438-be66-743e4f9a9a6d
+09:30:00.058 | INFO    | Flow run 'shapeless-inchworm' - Pipeline started
+09:30:01.116 | INFO    | Task run 'ingest-data-1c1' - Loaded 7043 rows x 21 columns from https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+09:30:01.118 | INFO    | Task run 'ingest-data-1c1' - Finished in state Completed()
+09:30:01.139 | INFO    | Task run 'validate-data-62a' - Validation passed: {'rows': 7043, 'columns': 21, 'duplicate_ids': 0}
+09:30:01.142 | INFO    | Task run 'validate-data-62a' - Finished in state Completed()
+09:30:01.194 | INFO    | Task run 'clean-raw-data-342' - TotalCharges converted to numeric, dtype now float64
+09:30:01.197 | INFO    | Task run 'clean-raw-data-342' - Finished in state Completed()
+09:30:01.223 | INFO    | Task run 'summary-statistics-28e' - Numeric summary:
+                 count      mean       std    min     25%       50%       75%      max   skew
+SeniorCitizen   7043.0     0.162     0.369   0.00    0.00     0.000     0.000     1.00  1.834
+tenure          7043.0    32.371    24.559   0.00    9.00    29.000    55.000    72.00  0.240
+MonthlyCharges  7043.0    64.762    30.090  18.25   35.50    70.350    89.850   118.75 -0.221
+TotalCharges    7032.0  2283.300  2266.771  18.80  401.45  1397.475  3794.738  8684.80  0.962
+09:30:01.243 | INFO    | Task run 'summary-statistics-28e' - Finished in state Completed()
+09:30:01.254 | WARNING | Task run 'check-missing-values-83d' - Found 11 missing values: {'TotalCharges': 11}
+09:30:01.268 | INFO    | Task run 'check-missing-values-83d' - Finished in state Completed()
+09:30:01.273 | INFO    | Task run 'impute-numeric-db1' - Imputation done (median): {'TotalCharges': {'rows_filled': 11, 'fill_value': 1397.475}}
+09:30:01.277 | INFO    | Task run 'impute-numeric-db1' - Missing values remaining after imputation: 0
+09:30:01.280 | INFO    | Task run 'impute-numeric-db1' - Finished in state Completed()
+09:30:01.290 | INFO    | Task run 'data-types-107' - Data types: str=17, int64=2, float64=2
+09:30:01.293 | INFO    | Task run 'data-types-107' - Finished in state Completed()
+09:30:01.376 | INFO    | Task run 'normalize-numeric-12f' - Min-max scaling applied:
+                min_before  max_before  mean_before  min_after  max_after  mean_after
+tenure                0.00       72.00       32.371        0.0        1.0       0.450
+MonthlyCharges       18.25      118.75       64.762        0.0        1.0       0.463
+TotalCharges         18.80     8684.80     2281.917        0.0        1.0       0.261
+09:30:01.378 | INFO    | Task run 'normalize-numeric-12f' - Finished in state Completed()
+09:30:01.389 | INFO    | Task run 'correlation-analysis-138' - Pearson correlation with churn: {'tenure': -0.352, 'MonthlyCharges': 0.193, 'TotalCharges': -0.199, 'SeniorCitizen': 0.151}
+09:30:01.392 | INFO    | Task run 'correlation-analysis-138' - Finished in state Completed()
+09:30:01.515 | INFO    | Task run 'categorical-association-472' - Strongest categorical associations with churn: [{'feature': 'Contract', 'cramers_v': 0.41}, {'feature': 'OnlineSecurity', 'cramers_v': 0.347}, {'feature': 'TechSupport', 'cramers_v': 0.343}]
+09:30:01.517 | INFO    | Task run 'categorical-association-472' - Finished in state Completed()
+09:30:01.528 | INFO    | Task run 'binning-b21' - Churn rate by tenure group: {'0-12 m': 47.44, '13-24 m': 28.71, '25-48 m': 20.39, '49-72 m': 9.51}
+09:30:01.531 | INFO    | Task run 'binning-b21' - Finished in state Completed()
+09:30:01.589 | INFO    | Task run 'encoding-9e0' - Label encoded 5 cols, one-hot encoded 12 cols -> 49 columns
+09:30:01.591 | INFO    | Task run 'encoding-9e0' - Finished in state Completed()
+09:30:02.830 | INFO    | Task run 'feature-importance-e90' - Random forest check model: accuracy=0.753, roc_auc=0.8432
+09:30:02.831 | INFO    | Task run 'feature-importance-e90' - Top 5 features: Contract_Month-to-month, tenure, TotalCharges, OnlineSecurity_No, Contract_Two year
+09:30:02.845 | INFO    | Task run 'feature-importance-e90' - Finished in state Completed()
+09:30:05.532 | INFO    | Task run 'visualisations-689' - Saved 12 charts to outputs/figures
+09:30:05.534 | INFO    | Task run 'visualisations-689' - Finished in state Completed()
+09:30:07.919 | INFO    | Task run 'train-models-56e' - LogisticRegression: accuracy=0.7381 precision=0.5043 recall=0.7834 f1=0.6136 roc_auc=0.8416 (5-fold CV AUC 0.8459)
+09:30:07.920 | INFO    | Task run 'train-models-56e' - RandomForestClassifier: accuracy=0.7601 precision=0.5323 recall=0.7941 f1=0.6373 roc_auc=0.8434 (5-fold CV AUC 0.8465)
+09:30:08.260 | INFO    | Task run 'train-models-56e' - Selected RandomForestClassifier - saved to models\churn_model.joblib
+09:30:08.311 | INFO    | Task run 'train-models-56e' - Finished in state Completed()
+09:30:08.350 | INFO    | Task run 'publish-run-summary-f35' - Run finished in 8.26 s
+09:30:08.352 | INFO    | Task run 'publish-run-summary-f35' - Finished in state Completed()
+09:30:08.543 | INFO    | Flow run 'shapeless-inchworm' - Finished in state Completed()
